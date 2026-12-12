@@ -176,13 +176,17 @@ class _GeminiPhotoVerdict(BaseModel):
     reason: str = Field(description="Short, friendly Romanian explanation (max 120 chars) from Nibi")
 
 
-def _compress_photo_for_vision(raw_bytes: bytes, max_side: int = 768) -> tuple[bytes, str]:
-    """Normalize orientation and downscale photo to <=768px JPEG for ~2s Gemini Vision latency."""
+def _compress_photo_for_vision(raw_bytes: bytes, max_side: int = 640) -> tuple[bytes, str]:
+    """Fast EXIF-safe downscale to <=640px JPEG so even 10MB phone photos finish well under 8s."""
     img = Image.open(io.BytesIO(raw_bytes))
+    try:
+        img.draft("RGB", (max_side * 2, max_side * 2))
+    except Exception:
+        pass
     img = ImageOps.exif_transpose(img).convert("RGB")
-    img.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+    img.thumbnail((max_side, max_side), Image.Resampling.BILINEAR)
     buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=78, optimize=True)
+    img.save(buf, format="JPEG", quality=72, optimize=False)
     return buf.getvalue(), "image/jpeg"
 
 
@@ -393,36 +397,104 @@ Propune 2 quests flash distincte (`quests`: 2 elemente) care rezolvă concret si
 # --- 3. POST /trivia ---
 
 
-class _GeminiTriviaPayload(BaseModel):
-    questions: list[TriviaItem] = Field(default_factory=list)
+class _GeminiTriviaSelection(BaseModel):
+    selected_ids: list[int] = Field(
+        default_factory=list,
+        description="Distinct numeric IDs chosen from the provided verified trivia list",
+    )
 
 
-def _load_extra_trivia_bank() -> list[dict]:
-    items = list(FALLBACK_TRIVIA_BANK)
+def _load_verified_trivia_bank() -> list[dict]:
+    """Load the hand-verified Romanian trivia catalog (zero hallucinations)."""
+    items: list[dict] = []
+    seen: set[str] = set()
     if SEED_DATA_PATH.exists():
         try:
             seed = json.loads(SEED_DATA_PATH.read_text(encoding="utf-8"))
             for q in seed.get("trivia_backup", []):
-                if q.get("q") and len(q.get("options", [])) == 4:
-                    items.append(q)
-        except Exception:
-            pass
+                q_text = (q.get("q") or "").strip()
+                opts = q.get("options") or []
+                ans = q.get("answer")
+                if q_text and len(opts) == 4 and isinstance(ans, int) and 0 <= ans <= 3:
+                    key = q_text.lower()
+                    if key not in seen:
+                        seen.add(key)
+                        items.append(
+                            {
+                                "topic": str(q.get("topic") or "festival"),
+                                "q": q_text,
+                                "options": [str(o).strip() for o in opts],
+                                "answer": ans,
+                            }
+                        )
+        except Exception as exc:
+            logger.warning("Failed to load trivia_backup from seed JSON: %s", exc)
+
+    if not items:
+        for q in FALLBACK_TRIVIA_BANK:
+            key = q["q"].lower().strip()
+            if key not in seen:
+                seen.add(key)
+                items.append({"topic": "festival", **q})
     return items
 
 
-def _fallback_trivia(n: int, exclude_qs: set[str] | None = None) -> list[TriviaItem]:
+def _shuffle_options(entry: dict) -> TriviaItem:
+    """Randomize the 4 answer choices while preserving the exact correct answer index."""
+    opts = list(entry["options"])
+    correct_value = opts[entry["answer"]]
+    random.shuffle(opts)
+    return TriviaItem(
+        q=entry["q"],
+        options=opts,
+        answer=opts.index(correct_value),
+    )
+
+
+def _select_candidate_pool(bank: list[dict], artists: list[str], n: int) -> list[dict]:
+    """Build a balanced, shuffled candidate shortlist matching requested artists + festival."""
+    wanted = {a.lower().strip() for a in artists if a.strip()}
+    artist_items = [it for it in bank if it.get("topic", "").lower() in wanted]
+    festival_items = [it for it in bank if it.get("topic", "").lower() == "festival"]
+    other_items = [it for it in bank if it not in artist_items and it not in festival_items]
+
+    random.shuffle(artist_items)
+    random.shuffle(festival_items)
+    random.shuffle(other_items)
+
+    target_pool = max(16, n * 3)
+    fest_quota = min(len(festival_items), max(3, target_pool // 3))
+    artist_quota = min(len(artist_items), target_pool - fest_quota)
+
+    pool = artist_items[:artist_quota] + festival_items[:fest_quota]
+    if len(pool) < target_pool:
+        remainder = artist_items[artist_quota:] + festival_items[fest_quota:] + other_items
+        pool.extend(remainder[: target_pool - len(pool)])
+
+    random.shuffle(pool)
+    return pool
+
+
+def _fallback_trivia(n: int, pool: list[dict] | None = None, exclude_qs: set[str] | None = None) -> list[TriviaItem]:
     exclude = {q.lower().strip() for q in (exclude_qs or set())}
-    bank = [
-        TriviaItem.model_validate(item)
-        for item in _load_extra_trivia_bank()
-        if item["q"].lower().strip() not in exclude
-    ]
-    random.shuffle(bank)
-    return bank[:n]
+    source = list(pool) if pool is not None else _load_verified_trivia_bank()
+    random.shuffle(source)
+    picked: list[TriviaItem] = []
+    for item in source:
+        if item["q"].lower().strip() in exclude:
+            continue
+        picked.append(_shuffle_options(item))
+        if len(picked) >= n:
+            break
+    return picked
 
 
 def generate_trivia(req: TriviaRequest) -> TriviaResponse:
-    """Generate n fast Romanian trivia questions (4 options, answer 0-3) about Beach, Please! & artists."""
+    """Select and shuffle n 100%-verified Romanian trivia questions using Gemini as curator.
+
+    Uses a hand-verified fact bank so Gemini can NEVER hallucinate fake albums or artists,
+    while still curating a balanced, fun progression tailored to req.artists.
+    """
     artists = [a.strip() for a in req.artists if a.strip()] or [
         "Lil Uzi Vert",
         "Yeat",
@@ -430,48 +502,47 @@ def generate_trivia(req: TriviaRequest) -> TriviaResponse:
         "Trippie Redd",
         "Ken Carson",
     ]
-    artists_str = ", ".join(artists[:8])
+    bank = _load_verified_trivia_bank()
+    candidates = _select_candidate_pool(bank, artists, req.n)
+    catalog_lines = "\n".join(
+        f"[{idx}] ({it['topic']}) {it['q']}" for idx, it in enumerate(candidates)
+    )
 
     system_instruction = (
-        "Ești creator de întrebări trivia pentru duelurile 1v1 din Beach, Please! Quests (Costinești, NIBIRU, 2027). "
-        "Scrii întrebări scurte, corecte factual, distractive, în română, cu EXACT 4 variante scurte și 1 singur răspuns corect (index 0-3). "
-        "Nu inventa fapte false despre artiști; folosește doar albume, hituri și date reale."
+        "Ești curator de dueluri trivia pentru Beach, Please! Quests (Costinești, NIBIRU, 2027). "
+        "NU inventa întrebări noi. Alege EXCLUSIV ID-uri numerice din lista verificată primită, "
+        "combinând 1-2 întrebări despre festival cu întrebări variate despre artiștii ceruți (fără să repeți același artist consecutiv)."
     )
-    prompt = f"""Generează EXACT {req.n} întrebări trivia diferite în română pentru un duel live la Beach, Please! 2027.
-Artiști de inclus (mix cu 1-2 întrebări despre festivalul Beach, Please! / NIBIRU): {artists_str}.
-
-Cerințe stricte:
-- Fiecare întrebare are `q` (scurtă, max 95 caractere), `options` (EXACT 4 variante distincte, scurte) și `answer` (index 0, 1, 2 sau 3).
-- Variază indexul `answer` (nu pune toate răspunsurile pe 0!).
-"""
+    prompt = (
+        f"Artiști ceruți pentru duel: {', '.join(artists[:8])}\n"
+        f"Alege EXACT {req.n} ID-uri distincte din lista de mai jos (de la ușor spre greu):\n\n"
+        f"{catalog_lines}"
+    )
 
     try:
-        payload = generate_structured_fast(
+        selection = generate_structured_fast(
             contents=prompt,
-            response_schema=_GeminiTriviaPayload,
+            response_schema=_GeminiTriviaSelection,
             system_instruction=system_instruction,
-            temperature=0.7,
+            temperature=0.5,
         )
-        valid: list[TriviaItem] = []
+        chosen: list[TriviaItem] = []
+        seen_ids: set[int] = set()
         seen_qs: set[str] = set()
-        for item in payload.questions:
-            q_text = item.q.strip()
-            opts = [o.strip() for o in item.options if o.strip()]
-            if not q_text or len(opts) != 4 or len(set(o.lower() for o in opts)) != 4:
+
+        for idx in selection.selected_ids:
+            if idx in seen_ids or not (0 <= idx < len(candidates)):
                 continue
-            if not (0 <= item.answer <= 3):
-                continue
-            key = q_text.lower()
-            if key in seen_qs:
-                continue
-            seen_qs.add(key)
-            valid.append(TriviaItem(q=q_text, options=opts, answer=item.answer))
-            if len(valid) >= req.n:
+            entry = candidates[idx]
+            seen_ids.add(idx)
+            seen_qs.add(entry["q"].lower().strip())
+            chosen.append(_shuffle_options(entry))
+            if len(chosen) >= req.n:
                 break
 
-        if len(valid) < req.n:
-            valid.extend(_fallback_trivia(req.n - len(valid), exclude_qs=seen_qs))
-        return TriviaResponse(questions=valid[: req.n])
+        if len(chosen) < req.n:
+            chosen.extend(_fallback_trivia(req.n - len(chosen), pool=candidates, exclude_qs=seen_qs))
+        return TriviaResponse(questions=chosen[: req.n])
     except Exception as exc:
-        logger.warning("Gemini /trivia failed (%s); returning curated offline trivia bank", exc)
-        return TriviaResponse(questions=_fallback_trivia(req.n))
+        logger.warning("Gemini /trivia curation failed (%s); returning shuffled verified bank", exc)
+        return TriviaResponse(questions=_fallback_trivia(req.n, pool=candidates))

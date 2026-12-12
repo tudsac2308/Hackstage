@@ -200,39 +200,33 @@ def test_quest_master_fallback_when_all_unsafe(monkeypatch) -> None:
 
 
 def test_trivia_endpoint_and_fallback(monkeypatch) -> None:
-    partial_payload = quests_ai._GeminiTriviaPayload(
-        questions=[
-            TriviaItem(
-                q="Ce piesă celebră a lansat Lil Uzi Vert în 2017?",
-                options=["XO Tour Llif3", "Sicko Mode", "Humble", "Hotline Bling"],
-                answer=0,
-            ),
-            # Duplicate should be deduplicated and topped up from offline bank
-            TriviaItem(
-                q="Ce piesă celebră a lansat Lil Uzi Vert în 2017?",
-                options=["XO Tour Llif3", "Sicko Mode", "Humble", "Hotline Bling"],
-                answer=0,
-            ),
-        ]
-    )
-    monkeypatch.setattr(quests_ai, "generate_structured_fast", lambda **_kw: partial_payload)
+    verified_qs = {item["q"] for item in quests_ai._load_verified_trivia_bank()}
+
+    # Simulate Gemini returning duplicate & out-of-range IDs; Brain must deduplicate,
+    # top up to n=5 strictly from the verified catalog, and shuffle options cleanly.
+    partial_selection = quests_ai._GeminiTriviaSelection(selected_ids=[0, 0, 2, 999, -1])
+    monkeypatch.setattr(quests_ai, "generate_structured_fast", lambda **_kw: partial_selection)
     resp = client.post(
         "/trivia",
-        json={"artists": ["Lil Uzi Vert", "Yeat", "Swae Lee"], "n": 5},
+        json={"artists": ["Lil Uzi Vert", "Yeat", "Swae Lee", "Trippie Redd", "Ken Carson"], "n": 5},
     )
     assert resp.status_code == 200
     questions = resp.json()["questions"]
     assert len(questions) == 5
+    assert len({item["q"] for item in questions}) == 5
     for item in questions:
+        assert item["q"] in verified_qs, "Trivia returned an unverified/hallucinated question!"
         assert len(item["options"]) == 4
         assert len(set(item["options"])) == 4
         assert 0 <= item["answer"] <= 3
 
-    # Full Gemini failure -> offline curated bank
+    # Full Gemini failure -> shuffled verified catalog
     monkeypatch.setattr(quests_ai, "generate_structured_fast", lambda **_kw: (_ for _ in ()).throw(RuntimeError("down")))
     resp2 = client.post("/trivia", json={"artists": ["Yeat"], "n": 5})
     assert resp2.status_code == 200
-    assert len(resp2.json()["questions"]) == 5
+    questions2 = resp2.json()["questions"]
+    assert len(questions2) == 5
+    assert all(item["q"] in verified_qs for item in questions2)
 
 
 def test_seed_data_and_nibi_svgs_integrity() -> None:
@@ -251,7 +245,7 @@ def test_seed_data_and_nibi_svgs_integrity() -> None:
             assert not pat.search(blob), f"Unsafe pattern matched in quest {q['id']}: {pat.pattern}"
 
     assert len(seed["rewards"]) == 8
-    assert len(seed["trivia_backup"]) >= 30
+    assert len(seed["trivia_backup"]) >= 50
     for item in seed["trivia_backup"]:
         assert len(item["options"]) == 4
         assert len(set(item["options"])) == 4

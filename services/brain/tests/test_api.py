@@ -158,9 +158,12 @@ def test_concepts_sanitization_and_contract() -> None:
     assert len(set(items[0]["broll"])) == len(items[0]["broll"])
     assert all(not tag.startswith("#") for tag in items[0]["hashtags"])
 
-    # reaction_split must have empty broll and valid reaction_face from the active index
+    # reaction_split must have empty broll and valid reaction_face when reaction clips exist
     assert items[1]["broll"] == []
-    assert items[1]["reaction_face"] in valid_reaction_ids
+    if valid_reaction_ids:
+        assert items[1]["reaction_face"] in valid_reaction_ids
+    else:
+        assert items[1].get("reaction_face") is None
 
 
 def test_next_wave_scoring_and_wave_increment() -> None:
