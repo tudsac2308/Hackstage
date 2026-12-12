@@ -7,6 +7,7 @@ HookLab generează automat clipuri UGC verticale (TikTok/Reels) pentru o piesă:
 - `docs/CONTRACTS.md`: tipuri + API. **Sursa de adevăr. Nu schimba contractele fără acordul P1.**
 - `docs/TEAM.md`: cine deține ce director.
 - `contracts/fixtures/*.json`: date mock, valide conform contractelor.
+- Quests (proiectul actual): `docs/QUESTS_PLAN.md`, `docs/QUESTS_CONTRACTS.md`; predarea P1: `docs/HANDOFF_P1.md`.
 
 ## Structură și owneri
 | Director | Owner | Stack | Port |
