@@ -96,7 +96,7 @@ export async function trivia(n = 5): Promise<Fallback<TriviaItem[]>> {
   try {
     const r = await call<{ questions: TriviaItem[] }>(
       "/trivia",
-      json({ artists: ["Lil Uzi Vert", "Yeat", "Swae Lee", "Trippie Redd", "Ken Carson"], n }),
+      json({ artists: config.questsArtists, n }),
     );
     const ok = r.questions.filter((q) => q.options?.length === 4 && q.answer >= 0 && q.answer < 4);
     if (ok.length < n) throw new Error("not enough questions");

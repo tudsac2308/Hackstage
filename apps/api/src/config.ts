@@ -28,6 +28,11 @@ export const config = {
   // Beach, Please! Quests: staff/admin PIN (x-staff-pin) and HMAC secret for rotating station QRs.
   staffPin: process.env.STAFF_PIN || "1234",
   questsSecret: process.env.QUESTS_SECRET || "hackstage-dev-secret",
+  // Line-up used for duel trivia (comma-separated in .env).
+  questsArtists: (process.env.QUESTS_ARTISTS || "Lil Uzi Vert,Yeat,Swae Lee,Trippie Redd,Ken Carson")
+    .split(",")
+    .map((a) => a.trim())
+    .filter(Boolean),
 };
 
 type X264Preset =
