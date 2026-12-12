@@ -38,7 +38,10 @@ def get_client() -> genai.Client | None:
     if not GEMINI_API_KEY:
         return None
     if _client is None:
-        _client = genai.Client(api_key=GEMINI_API_KEY)
+        _client = genai.Client(
+            api_key=GEMINI_API_KEY,
+            http_options=types.HttpOptions(timeout=50_000),
+        )
     return _client
 
 
@@ -57,28 +60,45 @@ def generate_structured(
     temperature: float = 0.7,
     model: str | None = None,
 ) -> T:
-    """Invoke Gemini and parse structured JSON strictly into response_schema."""
+    """Invoke Gemini and parse structured JSON strictly into response_schema.
+
+    Automatically falls back from GEMINI_MODEL to gemini-3.5-flash-lite on transient 503/429.
+    """
     client = get_client()
     if client is None:
         raise RuntimeError("GEMINI_API_KEY is not configured in environment")
 
-    config = types.GenerateContentConfig(
-        response_mime_type="application/json",
-        response_schema=response_schema,
-        temperature=temperature,
-        system_instruction=system_instruction,
-    )
-    response = client.models.generate_content(
-        model=model or GEMINI_MODEL,
-        contents=contents,
-        config=config,
-    )
+    primary = model or GEMINI_MODEL
+    models_to_try = [primary]
+    for fallback in ("gemini-3.5-flash-lite", "gemini-3.5-flash"):
+        if fallback not in models_to_try:
+            models_to_try.append(fallback)
 
-    if response.parsed is not None:
-        return response_schema.model_validate(response.parsed)
-    if response.text:
-        return response_schema.model_validate_json(response.text)
-    raise RuntimeError("Gemini returned an empty response")
+    last_exc: Exception | None = None
+    for idx, mdl in enumerate(models_to_try):
+        try:
+            config = types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=response_schema,
+                temperature=temperature,
+                system_instruction=system_instruction,
+            )
+            response = client.models.generate_content(
+                model=mdl,
+                contents=contents,
+                config=config,
+            )
+            if response.parsed is not None:
+                return response_schema.model_validate(response.parsed)
+            if response.text:
+                return response_schema.model_validate_json(response.text)
+            raise RuntimeError("Gemini returned an empty response")
+        except Exception as exc:
+            last_exc = exc
+            if idx + 1 < len(models_to_try):
+                logger.warning("Model %s failed (%s); retrying with %s", mdl, exc, models_to_try[idx + 1])
+    assert last_exc is not None
+    raise last_exc
 
 
 def generate_structured_with_audio(

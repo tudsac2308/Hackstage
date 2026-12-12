@@ -145,13 +145,20 @@ def test_concepts_sanitization_and_contract() -> None:
         assert "id" not in item
         assert "project_id" not in item
 
-    # POV broll should be repaired to a valid broll ID, hashtags stripped of '#'
-    assert items[0]["broll"] == ["car_window_rain_02"]
+    # POV broll should be repaired to a valid broll ID from the active index, hashtags stripped of '#'
+    from broll import load_broll_index
+
+    active_index = load_broll_index()
+    valid_broll_ids = {item.id for item in active_index if item.kind == "broll"}
+    valid_reaction_ids = {item.id for item in active_index if item.kind == "reaction"}
+
+    assert len(items[0]["broll"]) == 1
+    assert items[0]["broll"][0] in valid_broll_ids
     assert all(not tag.startswith("#") for tag in items[0]["hashtags"])
 
-    # reaction_split must have empty broll and valid reaction_face
+    # reaction_split must have empty broll and valid reaction_face from the active index
     assert items[1]["broll"] == []
-    assert items[1]["reaction_face"] == "reaction_shock_01"
+    assert items[1]["reaction_face"] in valid_reaction_ids
 
 
 def test_next_wave_scoring_and_wave_increment() -> None:

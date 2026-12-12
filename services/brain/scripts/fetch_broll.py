@@ -153,6 +153,7 @@ def _auto_tag_frame(frame_path: Path, title_hint: str = "") -> _FrameTagging:
             contents=[img_part, prompt],
             response_schema=_FrameTagging,
             temperature=0.2,
+            model="gemini-3.5-flash-lite",
         )
     except Exception as exc:
         logger.warning("Gemini auto-tagging failed (%s), using default tags", exc)

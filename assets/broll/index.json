@@ -1,0 +1,264 @@
+[
+  {
+    "id": "tiktok_gr_red_carpet_event_01",
+    "file": "assets/broll/tiktok_gr_red_carpet_event_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "eveniment",
+      "vedete",
+      "stil",
+      "petrecere",
+      "fotografii",
+      "globalrecords"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_gr_woman_singing_live_01",
+    "file": "assets/broll/tiktok_gr_woman_singing_live_01.mp4",
+    "kind": "reaction",
+    "tags": [
+      "concert",
+      "muzica",
+      "cantareata",
+      "emotie",
+      "scena",
+      "live",
+      "globalrecords"
+    ],
+    "duration": 6.97,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_gr_singer_with_guitar_01",
+    "file": "assets/broll/tiktok_gr_singer_with_guitar_01.mp4",
+    "kind": "reaction",
+    "tags": [
+      "muzică",
+      "live",
+      "chitară",
+      "cântăreț",
+      "emoție",
+      "globalrecords"
+    ],
+    "duration": 6.97,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_gr_giant_man_city_01",
+    "file": "assets/broll/tiktok_gr_giant_man_city_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "oraș",
+      "sureal",
+      "muzică",
+      "artist",
+      "clădiri",
+      "globalrecords"
+    ],
+    "duration": 6.97,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_artist_studio_dance_01",
+    "file": "assets/broll/tiktok_artist_studio_dance_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "studio",
+      "muzică",
+      "dans",
+      "distracție",
+      "repetiție",
+      "globalrecords"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_artist_studio_discussion_01",
+    "file": "assets/broll/tiktok_artist_studio_discussion_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "studiou",
+      "conversatie",
+      "tineri",
+      "muzica",
+      "gluma",
+      "globalrecords"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_artist_clip_01",
+    "file": "assets/broll/tiktok_artist_clip_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "muzică",
+      "vibe",
+      "vertical",
+      "estetic",
+      "globalrecords"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_artist_singing_into_mic_01",
+    "file": "assets/broll/tiktok_artist_singing_into_mic_01.mp4",
+    "kind": "reaction",
+    "tags": [
+      "cântăreț",
+      "voce",
+      "microfon",
+      "muzică",
+      "studiou",
+      "pasiune",
+      "globalrecords"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_artist_clip_02",
+    "file": "assets/broll/tiktok_artist_clip_02.mp4",
+    "kind": "broll",
+    "tags": [
+      "muzică",
+      "vibe",
+      "vertical",
+      "estetic",
+      "globalrecords"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_artist_live_concert_duet_01",
+    "file": "assets/broll/tiktok_artist_live_concert_duet_01.mp4",
+    "kind": "reaction",
+    "tags": [
+      "concert",
+      "live",
+      "scena",
+      "artist",
+      "muzica",
+      "globalrecords"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_artist_concert_stage_01",
+    "file": "assets/broll/tiktok_artist_concert_stage_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "concert",
+      "artist",
+      "energie",
+      "petrecere",
+      "muzica",
+      "globalrecords"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "tiktok_artist_concert_noapte_01",
+    "file": "assets/broll/tiktok_artist_concert_noapte_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "concert",
+      "noapte",
+      "scena",
+      "lumini",
+      "multime",
+      "globalrecords"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_clip_01",
+    "file": "assets/broll/broll_vibe_clip_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "muzică",
+      "vibe",
+      "vertical",
+      "estetic"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_rain_reflection_01",
+    "file": "assets/broll/broll_vibe_rain_reflection_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "noapte",
+      "ploaie",
+      "strada",
+      "cyberpunk",
+      "reflexie"
+    ],
+    "duration": 6.3,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_car_night_01",
+    "file": "assets/broll/broll_vibe_car_night_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "noapte",
+      "oras",
+      "masina",
+      "geam",
+      "iluminat"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_sunset_beach_01",
+    "file": "assets/broll/broll_vibe_sunset_beach_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "apus",
+      "mare",
+      "plaja",
+      "valuri",
+      "liniște"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_sea_sunset_waves_01",
+    "file": "assets/broll/broll_vibe_sea_sunset_waves_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "mare",
+      "valuri",
+      "apus",
+      "plaja",
+      "liniste"
+    ],
+    "duration": 7.0,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_clip_02",
+    "file": "assets/broll/broll_vibe_clip_02.mp4",
+    "kind": "broll",
+    "tags": [
+      "muzică",
+      "vibe",
+      "vertical",
+      "estetic"
+    ],
+    "duration": 6.97,
+    "source": "other"
+  }
+]

@@ -15,7 +15,7 @@ load_dotenv(REPO_ROOT / ".env")
 load_dotenv(BRAIN_DIR / ".env", override=True)
 
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip() or "gemini-3.5-flash"
+GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip() or "gemini-3.5-flash-lite"
 
 _raw_data_dir = os.getenv("HOOKLAB_DATA_DIR", "./data")
 DATA_DIR: Path = (
