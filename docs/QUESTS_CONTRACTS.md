@@ -221,7 +221,7 @@ interface QuestDraft {
 }
 ```
 Reguli brain: nicio misiune cu alcool, apă/mare, noapte pe plajă sau aglomerare; zonele doar din lista primită.
-Timeout din API: 8 s. Dacă brain-ul pică: `/verify-photo` -> `{ok:true, confidence:0, reason:"Verificare AI indisponibilă, aprobat provizoriu"}`,
+Timeout din API: 8 s (15 s pentru `/verify-photo`). Dacă brain-ul pică: `/verify-photo` -> `{ok:true, confidence:0, reason:"Verificare AI indisponibilă, aprobat provizoriu"}`,
 `/quest-master` și `/trivia` -> fixture-uri. Header de răspuns `x-quests-fallback: fixture`.
 
 ## 4. Valori de pornire (de calibrat)

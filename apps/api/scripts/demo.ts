@@ -91,6 +91,16 @@ async function main() {
     Ctrl+C oprește tot.
 `);
   if (!brainOk) console.log("  ! Fără brain, API-ul folosește răspunsuri de rezervă (poze aprobate provizoriu).\n");
+  // Warm Gemini up: the first call after start is the slow one, keep it out of the live demo.
+  if (brainOk) {
+    const t0 = Date.now();
+    await fetch(`${config.brainUrl}/trivia`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ artists: [], n: 1 }),
+    }).catch(() => undefined);
+    console.log(`  AI încălzit în ${((Date.now() - t0) / 1000).toFixed(1)} s.\n`);
+  }
 
   if (args.sim && apiOk) start("sim", 33, process.execPath, ["--import", "tsx", "scripts/quests-sim.ts", "--web", web], resolve(REPO_ROOT, "apps/api"));
 }

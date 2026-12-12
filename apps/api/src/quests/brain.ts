@@ -2,17 +2,19 @@ import { config } from "../config.js";
 import type { QuestDraft, TriviaQuestion, Zone } from "./types.js";
 
 // services/brain client for Quests (docs/QUESTS_CONTRACTS.md §3).
-// Every call has an 8 s timeout and a fixture fallback so the live demo never blocks on AI.
+// Every call has a timeout and a fixture fallback so the live demo never blocks on AI.
+// Photo checks get longer: a slow answer must not turn into "approved provisionally".
 
 const TIMEOUT = 8_000;
+const PHOTO_TIMEOUT = 15_000;
 
 export interface Fallback<T> {
   value: T;
   fallback: boolean;
 }
 
-async function call<T>(path: string, init: RequestInit): Promise<T> {
-  const res = await fetch(`${config.brainUrl}${path}`, { ...init, signal: AbortSignal.timeout(TIMEOUT) });
+async function call<T>(path: string, init: RequestInit, timeout = TIMEOUT): Promise<T> {
+  const res = await fetch(`${config.brainUrl}${path}`, { ...init, signal: AbortSignal.timeout(timeout) });
   if (!res.ok) throw new Error(`brain ${path} -> ${res.status}`);
   return (await res.json()) as T;
 }
@@ -28,7 +30,7 @@ export async function verifyPhoto(photo: Buffer, mime: string, prompt: string): 
     const form = new FormData();
     form.append("photo", new Blob([new Uint8Array(photo)], { type: mime }), "photo.jpg");
     form.append("prompt", prompt);
-    return { value: await call<PhotoVerdict>("/verify-photo", { method: "POST", body: form }), fallback: false };
+    return { value: await call<PhotoVerdict>("/verify-photo", { method: "POST", body: form }, PHOTO_TIMEOUT), fallback: false };
   } catch {
     return {
       value: { ok: true, confidence: 0, reason: "Verificare AI indisponibilă, aprobat provizoriu." },
