@@ -6,8 +6,8 @@
 //
 // Uses the public HTTP API only (staff PIN from .env STAFF_PIN, default 1234).
 
-import { networkInterfaces } from "node:os";
 import { parseArgs } from "node:util";
+import { lanIp } from "./lan.js";
 import { config } from "../src/config.js";
 
 const { values: args } = parseArgs({
@@ -35,11 +35,6 @@ async function call<T>(path: string, init: RequestInit & { player?: string } = {
   return data;
 }
 
-function lanIp() {
-  for (const list of Object.values(networkInterfaces()))
-    for (const i of list ?? []) if (i.family === "IPv4" && !i.internal) return i.address;
-  return "localhost";
-}
 
 interface Q { id: string; verification: string; station_id?: string; done?: boolean }
 interface Done { quest: { title: string }; completion: { xp: number } }

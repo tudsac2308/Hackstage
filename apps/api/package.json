@@ -9,6 +9,7 @@
     "seed": "tsx scripts/seed-demo.ts",
     "showcase": "tsx scripts/render-showcase.ts",
     "quests:sim": "tsx scripts/quests-sim.ts",
+    "demo": "tsx scripts/demo.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
