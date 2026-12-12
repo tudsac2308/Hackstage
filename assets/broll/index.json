@@ -1,33 +1,5 @@
 [
   {
-    "id": "broll_vibe_clip_01",
-    "file": "assets/broll/broll_vibe_clip_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "oraș",
-      "viitor",
-      "cyberpunk",
-      "noapte",
-      "ploaie"
-    ],
-    "duration": 7.0,
-    "source": "other"
-  },
-  {
-    "id": "broll_vibe_rain_reflection_01",
-    "file": "assets/broll/broll_vibe_rain_reflection_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "noapte",
-      "ploaie",
-      "strada",
-      "cyberpunk",
-      "reflexie"
-    ],
-    "duration": 6.3,
-    "source": "other"
-  },
-  {
     "id": "broll_vibe_car_night_01",
     "file": "assets/broll/broll_vibe_car_night_01.mp4",
     "kind": "broll",
@@ -84,153 +56,115 @@
     "source": "other"
   },
   {
-    "id": "nb_reaction_shock_01",
-    "file": "assets/broll/nb_reaction_shock_01.mp4",
-    "kind": "reaction",
-    "tags": [
-      "șoc",
-      "surpriză",
-      "drop",
-      "căști",
-      "neon",
-      "wow"
-    ],
-    "duration": 7.0,
-    "source": "nano_banana"
-  },
-  {
-    "id": "nb_reaction_emotional_01",
-    "file": "assets/broll/nb_reaction_emotional_01.mp4",
-    "kind": "reaction",
-    "tags": [
-      "melancolie",
-      "dor",
-      "emoție",
-      "tristețe",
-      "lacrimi",
-      "căști"
-    ],
-    "duration": 7.0,
-    "source": "nano_banana"
-  },
-  {
-    "id": "nb_reaction_stankface_01",
-    "file": "assets/broll/nb_reaction_stankface_01.mp4",
-    "kind": "reaction",
-    "tags": [
-      "drop",
-      "bass",
-      "hard",
-      "trap",
-      "energie",
-      "căști"
-    ],
-    "duration": 7.0,
-    "source": "nano_banana"
-  },
-  {
-    "id": "nb_reaction_chills_car_01",
-    "file": "assets/broll/nb_reaction_chills_car_01.mp4",
-    "kind": "reaction",
-    "tags": [
-      "fiori",
-      "surpriză",
-      "refren",
-      "ploaie",
-      "mașină",
-      "emoție"
-    ],
-    "duration": 7.0,
-    "source": "nano_banana"
-  },
-  {
-    "id": "nb_bedroom_3am_01",
-    "file": "assets/broll/nb_bedroom_3am_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "cameră",
-      "noapte",
-      "telefon",
-      "dor",
-      "insomnie",
-      "singurătate"
-    ],
-    "duration": 7.0,
-    "source": "nano_banana"
-  },
-  {
-    "id": "nb_car_rain_night_01",
-    "file": "assets/broll/nb_car_rain_night_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "mașină",
-      "ploaie",
-      "noapte",
-      "geam",
-      "melancolie",
-      "oraș"
-    ],
-    "duration": 7.0,
-    "source": "nano_banana"
-  },
-  {
-    "id": "nb_city_neon_rain_01",
-    "file": "assets/broll/nb_city_neon_rain_01.mp4",
+    "id": "real_walking_in_rain_01",
+    "file": "assets/broll/real_walking_in_rain_01.mp4",
     "kind": "broll",
     "tags": [
       "oraș",
       "noapte",
-      "neon",
       "ploaie",
       "stradă",
-      "singurătate"
+      "bocanci"
     ],
-    "duration": 7.0,
-    "source": "nano_banana"
+    "duration": 6.47,
+    "source": "other"
   },
   {
-    "id": "nb_backstage_artist_01",
-    "file": "assets/broll/nb_backstage_artist_01.mp4",
+    "id": "real_rain_night_drive_01",
+    "file": "assets/broll/real_rain_night_drive_01.mp4",
     "kind": "broll",
     "tags": [
-      "backstage",
-      "concert",
-      "artist",
-      "scenă",
-      "lumini",
-      "muzică"
-    ],
-    "duration": 7.0,
-    "source": "nano_banana"
-  },
-  {
-    "id": "nb_car_melancholy_01",
-    "file": "assets/broll/nb_car_melancholy_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "mașină",
       "ploaie",
-      "gânduri",
-      "dor",
-      "melancolie",
+      "noapte",
+      "oraș",
+      "mașină",
+      "stradă"
+    ],
+    "duration": 6.47,
+    "source": "other"
+  },
+  {
+    "id": "real_concert_crowd_01",
+    "file": "assets/broll/real_concert_crowd_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "concert",
+      "muzică",
+      "mulțime",
+      "lumină",
       "noapte"
     ],
-    "duration": 7.0,
-    "source": "nano_banana"
+    "duration": 6.47,
+    "source": "other"
   },
   {
-    "id": "nb_beach_sunset_01",
-    "file": "assets/broll/nb_beach_sunset_01.mp4",
+    "id": "real_react_girl_headphones_beach_01",
+    "file": "assets/broll/real_react_girl_headphones_beach_01.mp4",
     "kind": "broll",
     "tags": [
-      "vară",
-      "mare",
-      "apus",
       "plajă",
-      "nostalgie",
-      "libertate"
+      "apus",
+      "muzică",
+      "relaxare",
+      "mare"
     ],
-    "duration": 7.0,
-    "source": "nano_banana"
+    "duration": 6.5,
+    "source": "other"
+  },
+  {
+    "id": "real_react_woman_dancing_smoke_01",
+    "file": "assets/broll/real_react_woman_dancing_smoke_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "dans",
+      "fum",
+      "lumină",
+      "studiou",
+      "noapte"
+    ],
+    "duration": 6.5,
+    "source": "other"
+  },
+  {
+    "id": "real_react_shocked_man_reaction_01",
+    "file": "assets/broll/real_react_shocked_man_reaction_01.mp4",
+    "kind": "reaction",
+    "tags": [
+      "șocat",
+      "reacție",
+      "surpriză",
+      "portret",
+      "expresiv"
+    ],
+    "duration": 6.1,
+    "source": "other"
+  },
+  {
+    "id": "real_react_shocked_face_reaction_01",
+    "file": "assets/broll/real_react_shocked_face_reaction_01.mp4",
+    "kind": "reaction",
+    "tags": [
+      "femeie",
+      "surprinsă",
+      "reacție",
+      "studio",
+      "șoc"
+    ],
+    "duration": 6.5,
+    "source": "other"
+  },
+  {
+    "id": "real_react_surprised_man_phone_01",
+    "file": "assets/broll/real_react_surprised_man_phone_01.mp4",
+    "kind": "reaction",
+    "tags": [
+      "reactie",
+      "surpriza",
+      "telefon",
+      "interior",
+      "om"
+    ],
+    "duration": 6.5,
+    "source": "other"
   }
 ]

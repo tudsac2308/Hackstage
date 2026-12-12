@@ -38,6 +38,8 @@ INDEX_PATH = BROLL_DIR / "index.json"
 if str(BRAIN_DIR) not in sys.path:
     sys.path.insert(0, str(BRAIN_DIR))
 
+from PIL import Image
+import numpy as np
 from google.genai import types  # noqa: E402
 from gemini_client import generate_structured  # noqa: E402
 
@@ -47,7 +49,13 @@ logger = logging.getLogger("hooklab.fetch_broll")
 
 class _FrameTagging(BaseModel):
     kind: Literal["broll", "reaction"] = Field(
-        description="Use 'reaction' if a close-up person's expressive face dominates the frame; otherwise 'broll'."
+        description="Use 'reaction' if a close-up person's face/upper body reacting or listening to music dominates the frame; otherwise 'broll'."
+    )
+    has_burned_in_text: bool = Field(
+        description="True if there is ANY visible text, captions, subtitles, TikTok UI, logos, or watermarks overlaid on the video frame."
+    )
+    is_cinematic_real_video: bool = Field(
+        description="True if it looks like genuine real-world camera footage (not a meme screenshot, graphic slide, or ugly collage)."
     )
     tags: list[str] = Field(
         description="4-6 short lowercase Romanian mood/scene tags, e.g. ['oraș', 'noapte', 'club', 'energie']"
@@ -86,6 +94,7 @@ def _normalize_clip(src: Path, dst: Path, clip_duration: float = 7.0) -> float:
     vf = (
         "scale=720:1280:force_original_aspect_ratio=increase,"
         "crop=720:1280,"
+        "eq=contrast=1.05:saturation=1.08,"
         "fps=30,"
         "format=yuv420p"
     )
@@ -106,7 +115,7 @@ def _normalize_clip(src: Path, dst: Path, clip_duration: float = 7.0) -> float:
         "-preset",
         "fast",
         "-crf",
-        "23",
+        "22",
         "-movflags",
         "+faststart",
         str(dst),
@@ -115,15 +124,13 @@ def _normalize_clip(src: Path, dst: Path, clip_duration: float = 7.0) -> float:
     return _probe_duration(dst)
 
 
-def _extract_mid_frame(video_path: Path, frame_path: Path) -> None:
-    dur = _probe_duration(video_path)
-    ts = round(dur * 0.45, 2)
+def _extract_frame_at(video_path: Path, ts: float, frame_path: Path) -> None:
     subprocess.run(
         [
             "ffmpeg",
             "-y",
             "-ss",
-            str(ts),
+            f"{ts:.2f}",
             "-i",
             str(video_path),
             "-frames:v",
@@ -138,26 +145,51 @@ def _extract_mid_frame(video_path: Path, frame_path: Path) -> None:
     )
 
 
+def _extract_mid_frame(video_path: Path, frame_path: Path) -> None:
+    dur = _probe_duration(video_path)
+    _extract_frame_at(video_path, dur * 0.45, frame_path)
+
+
+def _measure_motion(video_path: Path, tmp_dir: Path) -> float:
+    """Measure real motion between 20% and 75% timestamps (rejects static slideshows)."""
+    dur = _probe_duration(video_path)
+    f1 = tmp_dir / f"m1_{video_path.stem}.jpg"
+    f2 = tmp_dir / f"m2_{video_path.stem}.jpg"
+    _extract_frame_at(video_path, dur * 0.2, f1)
+    _extract_frame_at(video_path, dur * 0.75, f2)
+    a1 = np.asarray(Image.open(f1).convert("RGB").resize((180, 320)), dtype=np.float32)
+    a2 = np.asarray(Image.open(f2).convert("RGB").resize((180, 320)), dtype=np.float32)
+    return float(np.mean(np.abs(a1 - a2)))
+
+
 def _auto_tag_frame(frame_path: Path, title_hint: str = "") -> _FrameTagging:
     img_part = types.Part.from_bytes(data=frame_path.read_bytes(), mime_type="image/jpeg")
     prompt = (
-        f"Analizează acest frame dintr-un clip vertical 9:16 pentru TikTok UGC. "
-        f"Titlu/context sursă: {title_hint or 'necunoscut'}.\n"
-        "Întoarce:\n"
-        "- `kind`: 'reaction' doar dacă e un close-up expresiv pe fața unei persoane (ideal pt reaction_split), altfel 'broll'.\n"
-        "- `tags`: 4-6 tag-uri scurte în română (mood, locație, atmosferă, ex: ['concert', 'energie', 'noapte', 'lumini', 'artist']).\n"
-        "- `short_slug`: 2-3 cuvinte ASCII snake_case (fără diacritice) pentru numele fișierului."
+        f"Ești un video editor profesionist care curăță o bibliotecă de b-roll 9:16 pentru TikTok. "
+        f"Titlu sursă: {title_hint or 'necunoscut'}.\n"
+        "Inspectează strict acest frame:\n"
+        "- `has_burned_in_text`: true dacă există ORICE text suprapus, subtitrări, logo, watermark sau interfață pe imagine.\n"
+        "- `is_cinematic_real_video`: true doar dacă e filmare reală estetică (nu screenshot, nu meme, nu grafică plată).\n"
+        "- `kind`: 'reaction' dacă e un close-up cu o persoană reală ascultând muzică / reacționând / dansând, altfel 'broll'.\n"
+        "- `tags`: 4-6 tag-uri scurte în română (mood, locație, atmosferă).\n"
+        "- `short_slug`: 2-3 cuvinte ASCII snake_case pentru numele fișierului."
     )
     try:
         return generate_structured(
             contents=[img_part, prompt],
             response_schema=_FrameTagging,
-            temperature=0.2,
+            temperature=0.1,
             model="gemini-3.5-flash-lite",
         )
     except Exception as exc:
-        logger.warning("Gemini auto-tagging failed (%s), using default tags", exc)
-        return _FrameTagging(kind="broll", tags=["muzică", "vibe", "vertical", "estetic"], short_slug="clip")
+        logger.warning("Gemini auto-tagging failed (%s), skipping clip", exc)
+        return _FrameTagging(
+            kind="broll",
+            has_burned_in_text=True,
+            is_cinematic_real_video=False,
+            tags=[],
+            short_slug="reject",
+        )
 
 
 def _sanitize_slug(text: str) -> str:
@@ -261,9 +293,24 @@ def main() -> int:
                     tmp_norm = sub_dir / f"norm_{raw_mp4.name}"
                     dur = _normalize_clip(raw_mp4, tmp_norm, clip_duration=args.duration)
 
+                    # Editorial quality gate 1: real motion check (rejects static photo slideshows)
+                    motion_score = _measure_motion(tmp_norm, sub_dir)
+                    if motion_score < 6.0:
+                        logger.info("REJECT %s: too static (motion=%.1f < 6.0)", raw_mp4.name, motion_score)
+                        continue
+
+                    # Editorial quality gate 2: zero burned-in text / watermarks, real video footage
                     frame_jpg = sub_dir / f"frame_{raw_mp4.stem}.jpg"
                     _extract_mid_frame(tmp_norm, frame_jpg)
                     tag_info = _auto_tag_frame(frame_jpg, title_hint=title_hint)
+                    if tag_info.has_burned_in_text or not tag_info.is_cinematic_real_video:
+                        logger.info(
+                            "REJECT %s: burned_text=%s cinematic=%s",
+                            raw_mp4.name,
+                            tag_info.has_burned_in_text,
+                            tag_info.is_cinematic_real_video,
+                        )
+                        continue
 
                     kind = tag_info.kind if args.kind == "auto" else args.kind
                     slug = _sanitize_slug(tag_info.short_slug)

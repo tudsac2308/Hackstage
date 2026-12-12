@@ -152,8 +152,8 @@ def test_concepts_sanitization_and_contract() -> None:
     valid_broll_ids = {item.id for item in active_index if item.kind == "broll"}
     valid_reaction_ids = {item.id for item in active_index if item.kind == "reaction"}
 
-    expected_pov_count = 2 if len(valid_broll_ids) >= 2 else 1
-    assert len(items[0]["broll"]) == expected_pov_count
+    expected_pov_min = min(3, max(1, len(valid_broll_ids)))
+    assert expected_pov_min <= len(items[0]["broll"]) <= 4
     assert all(bid in valid_broll_ids for bid in items[0]["broll"])
     assert len(set(items[0]["broll"])) == len(items[0]["broll"])
     assert all(not tag.startswith("#") for tag in items[0]["hashtags"])

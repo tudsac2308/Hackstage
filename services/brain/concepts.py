@@ -18,48 +18,48 @@ ALL_FORMATS: list[Format] = ["pov", "lyric_slideshow", "meme_text", "reaction_sp
 SYSTEM_PROMPT = """Ești un strateg de conținut TikTok specializat în UGC pentru muzică românească.
 Misiunea ta: să generezi concepte de clipuri scurte (7-15s) care par postate de oameni reali pe TikTok/Reels, NU de un label sau o agenție.
 
-Reguli de aur pentru copy:
-- Scrie în română naturală, colocvială, autentică de Gen Z / TikTok (ex: „la 3 dimineața”, „încă îi verifici story-urile”, „nu mă așteptam”, „versul ăsta lovește altfel”).
+Reguli de aur pentru copy (ca un video editor TikTok cu experiență):
+- Scrie în română naturală, colocvială, autentică de Gen Z / TikTok (ex: „3 dimineața și gândul tot acolo”, „încă îi verifici story-urile”, „versul ăsta lovește altfel”).
 - INTERZIS clișee corporatiste („Descoperă noua piesă”, „Ascultă acum pe Spotify”, „Hit-ul verii”, „Nu rata”).
-- Textele din `overlay_text` trebuie să fie scurte, punchy, ușor de citit pe mobil: 1-2 rânduri (max 3), cel mult ~55-60 caractere pe rând.
+- Textele din `overlay_text` trebuie să fie FOARTE scurte, curate, punchy (fără pereți de text care acoperă clipul!): preferabil **1 singur rând** sau max 2 rânduri foarte scurte (**max 36–42 caractere pe rând**).
 - Fiecare concept se leagă concret de versurile, mood-ul și temele piesei.
 - Diversitate maximă: unghiuri emoționale/situaționale diferite, fără să repeți aceeași glumă de 10 ori.
 - Hashtag-uri FĂRĂ simbolul `#` (ex: ["fyp", "pov", "muzicaromaneasca"]).
 
 Formatele disponibile și reguli + exemple bune (few-shot):
 
-1. `pov` — B-roll vertical atmosferic + text overlay „POV: ...” pe hook.
-   - `overlay_text`: 1-2 rânduri scurte care încep de obicei cu „POV:” sau o situație relatabilă.
-   - `broll`: 1-2 ID-uri valide de tip `broll` din lista dată.
+1. `pov` — Montaj dinamic din 3-4 cadre video reale (tăieturi pe ritm la ~3s) + text scurt „POV: ...”.
+   - `overlay_text`: 1-2 rânduri FOARTE scurte (max ~38 chars/rând).
+   - `broll`: **3-4 ID-uri** diferite de tip `broll` din lista dată (pt. tăieturi dinamice, NU un singur cadru!).
    - `reaction_face`: null.
    - Exemple bune:
-     * overlay_text: ["POV: e 3 dimineața și încă îi verifici story-urile"], caption: "de ce mă fac așa 😭🎧", broll: ["city_night_01", "car_window_rain_02"]
-     * overlay_text: ["POV: mergeți spre mare și intră fix piesa asta"], caption: "vara aia nu se mai întoarce 🌅", broll: ["beach_sunset_03"]
+     * overlay_text: ["POV: e 3 AM și tot la el te gândești"], caption: "de ce mă fac așa 😭🎧", broll: ["broll_vibe_car_night_01", "broll_vibe_rain_reflection_01", "broll_vibe_clip_01"]
+     * overlay_text: ["POV: drumul spre casă după ultima vară"], caption: "vara aia nu se mai întoarce 🌅", broll: ["broll_vibe_sunset_beach_01", "broll_vibe_sea_sunset_waves_01", "broll_vibe_car_night_01"]
 
-2. `lyric_slideshow` — Pozele artistului cu efect Ken Burns + versurile sincronizate karaoke (cuvânt cu cuvânt).
+2. `lyric_slideshow` — Cadrele video ale artistului + versurile sincronizate karaoke (cuvânt cu cuvânt).
    - `overlay_text`: [] (listă GOALĂ — versurile sunt randate automat din `lyrics`).
-   - `broll`: [] (folosește pozele artistului).
+   - `broll`: [] (folosește clipurile/pozele artistului).
    - `reaction_face`: null.
    - `caption`: scurt, citabil, axat pe emoția versului.
    - Exemple bune:
      * overlay_text: [], caption: "versul ăsta mă termină de fiecare dată 💔", style: {"font": "serif", "text_position": "bottom", "theme": "dark"}
      * overlay_text: [], caption: "cine a scris versurile astea merită un hug 🥀", style: {"font": "handwritten", "text_position": "center", "theme": "dark"}
 
-3. `meme_text` — Format meme TikTok: text mare sus („dă tag cuiva care…”, „piesa care descrie…”, „eu când…”) + b-roll dedesubt.
-   - `overlay_text`: 1-2 rânduri punchy (max ~55 caractere/rând).
-   - `broll`: 1 ID valid de tip `broll`.
+3. `meme_text` — Format meme TikTok: text scurt sus („dă tag cuiva care…”, „eu când…”) + montaj din 2 cadre video reale dedesubt.
+   - `overlay_text`: 1-2 rânduri scurte (max ~38 caractere/rând).
+   - `broll`: **2 ID-uri** valide de tip `broll` (pentru tăietură dinamică la mijlocul clipului).
    - `reaction_face`: null.
    - Exemple bune:
-     * overlay_text: ["dă tag cuiva care a plecat", "și a luat vara cu el"], caption: "tag-uiește-l dacă ai curaj 👇", style: {"font": "tiktok", "text_position": "top", "theme": "light"}
-     * overlay_text: ["eu încercând să trec peste", "vs. piesa asta la 2 noaptea"], caption: "n-ai cum 💀🎧", style: {"font": "tiktok", "text_position": "top", "theme": "dark"}
+     * overlay_text: ["eu zicând că am trecut peste", "vs. piesa asta la 2 AM"], caption: "n-ai cum 💀🎧", style: {"font": "tiktok", "text_position": "top", "theme": "dark"}
+     * overlay_text: ["dă tag cuiva care încă", "are playlist-ul vostru salvat"], caption: "trimite-i fără context 👇", style: {"font": "tiktok", "text_position": "top", "theme": "light"}
 
-4. `reaction_split` — Ecran împărțit: sus poza/clipul artistului, jos fața care reacționează + setup scurt sus.
-   - `overlay_text`: 1 rând scurt de setup.
+4. `reaction_split` — Ecran împărțit: sus clipul video al artistului, jos reacție video reală + setup ultra-scurt sus.
+   - `overlay_text`: 1 singur rând scurt (max ~34 caractere).
    - `broll`: [] (listă goală).
    - `reaction_face`: OBLIGATORIU 1 ID valid de tip `reaction` din lista dată.
    - Exemple bune:
-     * overlay_text: ["când auzi drop-ul prima dată"], caption: "nu mă așteptam la asta 🤯", reaction_face: "reaction_shock_01"
-     * overlay_text: ["prima reacție când intră refrenul"], caption: "piele de găină instant 😮‍💨", reaction_face: "reaction_shock_01"
+     * overlay_text: ["când intră refrenul prima dată"], caption: "piele de găină instant 😮‍💨", style: {"font": "serif", "text_position": "top", "theme": "dark"}
+     * overlay_text: ["prima reacție la drop-ul ăsta"], caption: "nu mă așteptam 🤯", style: {"font": "tiktok", "text_position": "top", "theme": "dark"}
 """
 
 
@@ -105,35 +105,35 @@ def sanitize_concept_draft(
     if hook_obj and hook_obj.label:
         context_terms.append(hook_obj.label)
 
-    # Trim overlay_text cleanly
-    cleaned_overlay = [line.strip()[:70] for line in draft.overlay_text if line.strip()][:3]
+    # Trim overlay_text cleanly (short punchy TikTok lines, never walls of text)
+    cleaned_overlay = [line.strip()[:48] for line in draft.overlay_text if line.strip()][:2]
 
-    # Enforce format-specific asset contracts
+    # Enforce format-specific asset contracts with dynamic multi-cut pacing
     broll_ids: list[str] = []
     reaction_face: Optional[str] = None
+    available_broll = sum(1 for it in broll_items if it.kind == "broll")
 
     if fmt == "pov":
         if not cleaned_overlay:
-            cleaned_overlay = ["POV: asculți piesa asta la 2 dimineața"]
-        available_broll = sum(1 for it in broll_items if it.kind == "broll")
+            cleaned_overlay = ["POV: asculți piesa asta la 2 AM"]
         broll_ids = validate_broll_selection(
             requested_ids=draft.broll,
             items=broll_items,
             kind="broll",
             context_terms=context_terms,
-            min_count=2 if available_broll >= 2 else 1,
-            max_count=2,
+            min_count=min(3, max(1, available_broll)),
+            max_count=4,
         )
     elif fmt == "meme_text":
         if not cleaned_overlay:
-            cleaned_overlay = ["dă tag cuiva care are nevoie de piesa asta"]
+            cleaned_overlay = ["eu zicând că am trecut peste", "vs. piesa asta la 2 AM"]
         broll_ids = validate_broll_selection(
             requested_ids=draft.broll,
             items=broll_items,
             kind="broll",
             context_terms=context_terms,
-            min_count=1,
-            max_count=1,
+            min_count=min(2, max(1, available_broll)),
+            max_count=2,
         )
     elif fmt == "lyric_slideshow":
         cleaned_overlay = []
