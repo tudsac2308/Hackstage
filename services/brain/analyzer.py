@@ -37,9 +37,9 @@ class HookCandidate:
 # --- Gemini structured output schema for /analyze ---
 
 
-class _GeminiLyricLine(BaseModel):
-    start: float
-    end: float
+class _GeminiHookLine(BaseModel):
+    offset_start: float = Field(description="Line start in seconds relative to start of this candidate segment (0..segment_len)")
+    offset_end: float = Field(description="Line end in seconds relative to start of this candidate segment (0..segment_len)")
     text: str
 
 
@@ -47,16 +47,17 @@ class _GeminiHookEval(BaseModel):
     candidate_index: int = Field(description="0-based index of the candidate hook")
     label: str = Field(description="Short Romanian label: refren, drop, bridge, intro vocal, strofă")
     catchiness_score: float = Field(ge=0.0, le=1.0, description="TikTok viral catchiness 0..1")
-    lyrics: str = Field(default="", description="Lyrics heard in this hook interval")
-    refined_start: Optional[float] = None
-    refined_end: Optional[float] = None
+    lyrics: str = Field(default="", description="Exact lyrics heard in this hook interval")
+    lines: list[_GeminiHookLine] = Field(
+        default_factory=list,
+        description="Lyric lines inside this candidate with timestamps relative to the candidate start (0..duration)",
+    )
 
 
 class _GeminiAnalysisPayload(BaseModel):
     language: str = Field(default="ro", description="2-letter ISO code, e.g. ro, en")
     mood: list[str] = Field(default_factory=list, description="2-4 Romanian mood adjectives")
     themes: list[str] = Field(default_factory=list, description="2-4 short Romanian themes")
-    lyrics: list[_GeminiLyricLine] = Field(default_factory=list)
     hook_evaluations: list[_GeminiHookEval] = Field(default_factory=list)
 
 
@@ -265,32 +266,66 @@ def _fallback_label(idx: int, candidate: HookCandidate, duration: float) -> str:
     return "refren 2" if candidate.repetition_score >= 0.6 else "bridge"
 
 
-def _compress_audio_for_gemini(audio_file: Path, out_mp3: Path) -> Path:
-    """Transcode audio to lightweight 16kHz mono 48kbps MP3 for fast Gemini ingestion."""
-    try:
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-i",
-                str(audio_file),
-                "-ac",
-                "1",
-                "-ar",
-                "16000",
-                "-b:a",
-                "48k",
-                str(out_mp3),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
+def _splice_candidates_for_gemini(
+    audio_file: Path,
+    candidates: list[HookCandidate],
+    out_mp3: Path,
+    gap_sec: float = 0.5,
+) -> tuple[Path, list[tuple[float, float]]]:
+    """Extract and concatenate only the candidate hook windows into one tiny 16kHz mono MP3.
+
+    Sending ~48s of candidate audio instead of a full 4-minute track makes Gemini ~5x faster
+    and dramatically improves lyric timestamp accuracy inside each hook.
+    """
+    filter_parts: list[str] = []
+    concat_inputs: list[str] = []
+    splice_windows: list[tuple[float, float]] = []
+    cursor = 0.0
+
+    for i, c in enumerate(candidates):
+        seg_len = max(1.0, c.end - c.start)
+        filter_parts.append(
+            f"[0:a]atrim=start={c.start:.2f}:end={c.end:.2f},asetpts=PTS-STARTPTS,"
+            f"aformat=sample_rates=16000:channel_layouts=mono[s{i}]"
         )
-        if out_mp3.exists() and out_mp3.stat().st_size > 0:
-            return out_mp3
-    except Exception as exc:
-        logger.debug("Audio compression skipped (%s); using original file", exc)
-    return audio_file
+        concat_inputs.append(f"[s{i}]")
+        splice_windows.append((round(cursor, 2), round(cursor + seg_len, 2)))
+        cursor += seg_len
+
+        if i + 1 < len(candidates):
+            filter_parts.append(
+                f"anullsrc=r=16000:cl=mono:d={gap_sec:.2f}[g{i}]"
+            )
+            concat_inputs.append(f"[g{i}]")
+            cursor += gap_sec
+
+    n_inputs = len(concat_inputs)
+    filter_parts.append(f"{''.join(concat_inputs)}concat=n={n_inputs}:v=0:a=1[aout]")
+    filter_complex = ";".join(filter_parts)
+
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(audio_file),
+            "-filter_complex",
+            filter_complex,
+            "-map",
+            "[aout]",
+            "-ac",
+            "1",
+            "-ar",
+            "16000",
+            "-b:a",
+            "48k",
+            str(out_mp3),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    return out_mp3, splice_windows
 
 
 def _run_gemini_audio_analysis(
@@ -300,43 +335,43 @@ def _run_gemini_audio_analysis(
     candidates: list[HookCandidate],
     lyrics_text: Optional[str],
 ) -> _GeminiAnalysisPayload:
-    cand_lines = "\n".join(
-        f"- Candidate {i}: {c.start:.1f}s -> {c.end:.1f}s "
-        f"(energy={c.energy_score:.2f}, repetition={c.repetition_score:.2f})"
-        for i, c in enumerate(candidates)
-    )
     lyrics_hint = (
-        f"\nVersuri furnizate de utilizator (folosește-le ca referință exactă pentru transcriere și sincronizare):\n{lyrics_text.strip()}\n"
+        f"\nVersuri furnizate de utilizator (folosește-le ca referință exactă):\n{lyrics_text.strip()}\n"
         if lyrics_text and lyrics_text.strip()
-        else "\nNu au fost furnizate versuri; transcrie tu versurile din audio cu timestamp-uri cât mai exacte.\n"
+        else "\nNu au fost furnizate versuri; transcrie exact ce se aude în fiecare segment.\n"
     )
 
     system_instruction = (
         "Ești un analist muzical și strateg TikTok pentru muzică românească și internațională. "
-        "Analizezi piese audio și returnezi DOAR JSON conform schemei cerute. "
+        "Analizezi segmente audio dintr-o piesă și returnezi DOAR JSON conform schemei cerute. "
         "Toate etichetele (mood, themes, hook label) trebuie să fie în limba română naturală."
     )
-    prompt = f"""Analizează această piesă audio (durată: {duration:.1f}s, BPM estimat: {bpm:.0f}).
-{lyrics_hint}
-Candidați de hook detectați acustic (fiecare între 7 și 15 secunde):
-{cand_lines}
 
+    with tempfile.TemporaryDirectory(prefix="hooklab_audio_") as tmp:
+        spliced_mp3, splice_windows = _splice_candidates_for_gemini(
+            audio_file, candidates, Path(tmp) / "hooks_splice.mp3"
+        )
+        cand_lines = "\n".join(
+            f"- Candidate {i}: în fișierul audio atașat se află între {sw[0]:.1f}s și {sw[1]:.1f}s "
+            f"(durată segment {c.end - c.start:.1f}s, energy={c.energy_score:.2f}, repetition={c.repetition_score:.2f})"
+            for i, (c, sw) in enumerate(zip(candidates, splice_windows))
+        )
+        prompt = f"""Fișierul audio atașat conține {len(candidates)} segmente candidate de hook tăiate dintr-o piesă (durată totală piesă: {duration:.1f}s, BPM: {bpm:.0f}), lipite unul după altul cu pauză scurtă de 0.5s între ele:
+{cand_lines}
+{lyrics_hint}
 Cerințe stricte:
 1. `language`: cod ISO de 2 litere al limbii piesei (ex: "ro", "en").
-2. `mood`: 2-4 adjective în română (ex: ["melancolic", "nostalgic", "dansabil"]).
-3. `themes`: 2-4 teme scurte în română (ex: ["dragoste pierdută", "nopți de vară", "dor"]).
-4. `lyrics`: transcrie versurile piesei pe rânduri (`start`, `end`, `text` — secunde float, max ~40 rânduri principale, mai ales în zonele de hook și refren). Nu depăși durata {duration:.1f}s.
-5. `hook_evaluations`: evaluează FIECARE candidat (0..{len(candidates) - 1}) cu:
+2. `mood`: 2-4 adjective în română (ex: ["melancolic", "nostalgic", "emoționant"]).
+3. `themes`: 2-4 teme scurte în română (ex: ["dragoste pierdută", "dor", "nopți de vară"]).
+4. `hook_evaluations`: evaluează FIECARE candidat (0..{len(candidates) - 1}) cu:
    - `candidate_index`
    - `label`: etichetă scurtă în română ("refren", "drop", "intro vocal", "bridge", "strofă")
-   - `catchiness_score`: 0..1 cât de viral / memorabil e pe TikTok (refrenul principal merită cel mai mare scor!)
-   - `lyrics`: versurile exacte din acel interval (sau "" dacă e instrumental/drop)
-   - `refined_start` și `refined_end`: ajustează fin începutul/sfârșitul pe o frază vocală/beat (păstrând 7-15s).
+   - `catchiness_score`: 0..1 cât de viral / memorabil e pe TikTok (refrenul principal merită scorul cel mai mare!)
+   - `lyrics`: versurile exacte din acel segment (sau "" dacă e instrumental)
+   - `lines`: 2-5 rânduri de versuri din acel segment, cu `offset_start` și `offset_end` ÎN SECUNDE RELATIVE LA ÎNCEPUTUL ACELUI CANDIDAT (de la 0.0 până la durata segmentului, ex: 0.0..12.0).
 """
-    with tempfile.TemporaryDirectory(prefix="hooklab_audio_") as tmp:
-        light_audio = _compress_audio_for_gemini(audio_file, Path(tmp) / "light.mp3")
         return generate_structured_with_audio(
-            audio_path=light_audio,
+            audio_path=spliced_mp3,
             prompt=prompt,
             response_schema=_GeminiAnalysisPayload,
             system_instruction=system_instruction,
@@ -385,8 +420,8 @@ def analyze_song(audio_path: str, lyrics_text: Optional[str] = None) -> SongAnal
     rms = librosa.feature.rms(y=y, hop_length=hop_length)[0]
     waveform = _compute_waveform(rms, num_points=WAVEFORM_POINTS)
 
-    # Librosa top-5 hook candidates
-    candidates = _extract_hook_candidates(y, sr, duration, rms, hop_length, top_k=5)
+    # Librosa top-4 non-overlapping hook candidates (keeps spliced audio ~48s for fast Gemini analysis)
+    candidates = _extract_hook_candidates(y, sr, duration, rms, hop_length, top_k=4)
 
     # Gemini multimodal refinement (graceful fallback to librosa-only if Gemini fails)
     gemini_result: Optional[_GeminiAnalysisPayload] = None
@@ -436,44 +471,47 @@ def analyze_song(audio_path: str, lyrics_text: Optional[str] = None) -> SongAnal
             hooks=hooks,
         )
 
-    # Convert Gemini lyrics safely, clamping timestamps to [0, duration] and generating karaoke words[]
-    lyrics_lines: list[LyricLine] = []
-    for ln in gemini_result.lyrics:
-        text = ln.text.strip()
-        if not text:
-            continue
-        l_start = round(float(np.clip(ln.start, 0.0, duration)), 2)
-        l_end = round(float(np.clip(ln.end, l_start, duration)), 2)
-        if l_end <= l_start:
-            l_end = round(min(duration, l_start + 2.5), 2)
-        words = _interpolate_words(text, l_start, l_end)
-        lyrics_lines.append(LyricLine(start=l_start, end=l_end, text=text, words=words))
-    lyrics_lines.sort(key=lambda item: item.start)
-
-    # Merge librosa score (0.5) + Gemini catchiness score (0.5)
+    # Map Gemini segment-relative lyric lines back to full-song timestamps + karaoke words[]
     eval_by_idx = {ev.candidate_index: ev for ev in gemini_result.hook_evaluations}
+    lyrics_lines: list[LyricLine] = []
     merged_hooks: list[Hook] = []
+
     for idx, cand in enumerate(candidates):
         ev = eval_by_idx.get(idx)
+        seg_len = max(1.0, cand.end - cand.start)
         if ev is not None:
             combined_score = round(
                 float(np.clip(0.5 * cand.librosa_score + 0.5 * ev.catchiness_score, 0.0, 1.0)),
                 3,
             )
-            h_start, h_end = _clamp_hook_window(
-                ev.refined_start if ev.refined_start is not None else cand.start,
-                ev.refined_end if ev.refined_end is not None else cand.end,
-                cand.start,
-                cand.end,
-                duration,
-            )
+            h_start, h_end = cand.start, cand.end
             h_label = ev.label.strip() or _fallback_label(idx, cand, duration)
+
+            for ln in ev.lines:
+                text = ln.text.strip()
+                if not text:
+                    continue
+                rel_start = float(np.clip(ln.offset_start, 0.0, seg_len))
+                rel_end = float(np.clip(ln.offset_end, rel_start, seg_len))
+                if rel_end <= rel_start:
+                    rel_end = min(seg_len, rel_start + 2.5)
+                l_start = round(min(duration, cand.start + rel_start), 2)
+                l_end = round(min(duration, cand.start + rel_end), 2)
+                lyrics_lines.append(
+                    LyricLine(
+                        start=l_start,
+                        end=l_end,
+                        text=text,
+                        words=_interpolate_words(text, l_start, l_end),
+                    )
+                )
+
             h_lyrics = ev.lyrics.strip() or _extract_lyrics_for_interval(lyrics_lines, h_start, h_end)
         else:
             combined_score = round(0.5 * cand.librosa_score + 0.25, 3)
             h_start, h_end = cand.start, cand.end
             h_label = _fallback_label(idx, cand, duration)
-            h_lyrics = _extract_lyrics_for_interval(lyrics_lines, h_start, h_end)
+            h_lyrics = ""
 
         merged_hooks.append(
             Hook(
@@ -490,6 +528,32 @@ def analyze_song(audio_path: str, lyrics_text: Optional[str] = None) -> SongAnal
     top_hooks: list[Hook] = []
     for rank, h in enumerate(merged_hooks[:3], start=1):
         top_hooks.append(h.model_copy(update={"id": f"h{rank}"}))
+
+    # Guarantee every hook that has lyrics also has overlapping LyricLine + words[] entries
+    # so apps/render's lyric_slideshow karaoke never renders an empty screen.
+    for h in top_hooks:
+        if not h.lyrics.strip():
+            continue
+        has_overlap = any(
+            ln.end > h.start and ln.start < h.end for ln in lyrics_lines
+        )
+        if not has_overlap:
+            segments = [s.strip() for s in h.lyrics.replace("\n", "/").split("/") if s.strip()]
+            if not segments:
+                segments = [h.lyrics.strip()]
+            seg_dur = max(0.5, (h.end - h.start) / len(segments))
+            for s_idx, seg_text in enumerate(segments):
+                s_start = round(h.start + s_idx * seg_dur, 2)
+                s_end = round(min(h.end, s_start + seg_dur), 2)
+                lyrics_lines.append(
+                    LyricLine(
+                        start=s_start,
+                        end=s_end,
+                        text=seg_text,
+                        words=_interpolate_words(seg_text, s_start, s_end),
+                    )
+                )
+    lyrics_lines.sort(key=lambda item: item.start)
 
     mood = [m.strip() for m in gemini_result.mood if m.strip()][:5] or ["melancolic", "nostalgic"]
     themes = [t.strip() for t in gemini_result.themes if t.strip()][:5] or ["emoție", "vibe"]

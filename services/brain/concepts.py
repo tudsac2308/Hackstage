@@ -115,12 +115,13 @@ def sanitize_concept_draft(
     if fmt == "pov":
         if not cleaned_overlay:
             cleaned_overlay = ["POV: asculți piesa asta la 2 dimineața"]
+        available_broll = sum(1 for it in broll_items if it.kind == "broll")
         broll_ids = validate_broll_selection(
             requested_ids=draft.broll,
             items=broll_items,
             kind="broll",
             context_terms=context_terms,
-            min_count=1,
+            min_count=2 if available_broll >= 2 else 1,
             max_count=2,
         )
     elif fmt == "meme_text":

@@ -32,6 +32,14 @@ AUDIO_MIME_FALLBACKS = {
 }
 
 
+FALLBACK_MODELS: tuple[str, ...] = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.1-flash-lite",
+)
+
+
 def get_client() -> genai.Client | None:
     """Return a cached Gemini client if GEMINI_API_KEY is configured."""
     global _client
@@ -40,7 +48,10 @@ def get_client() -> genai.Client | None:
     if _client is None:
         _client = genai.Client(
             api_key=GEMINI_API_KEY,
-            http_options=types.HttpOptions(timeout=50_000),
+            http_options=types.HttpOptions(
+                timeout=65_000,
+                retry_options=types.HttpRetryOptions(attempts=1),
+            ),
         )
     return _client
 
@@ -62,7 +73,7 @@ def generate_structured(
 ) -> T:
     """Invoke Gemini and parse structured JSON strictly into response_schema.
 
-    Automatically falls back from GEMINI_MODEL to gemini-3.5-flash-lite on transient 503/429.
+    Fails over quickly across multiple healthy Flash models on 503/504/429 spikes.
     """
     client = get_client()
     if client is None:
@@ -70,7 +81,7 @@ def generate_structured(
 
     primary = model or GEMINI_MODEL
     models_to_try = [primary]
-    for fallback in ("gemini-3.5-flash-lite", "gemini-3.5-flash"):
+    for fallback in FALLBACK_MODELS:
         if fallback not in models_to_try:
             models_to_try.append(fallback)
 

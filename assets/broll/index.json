@@ -93,12 +93,13 @@
   {
     "id": "tiktok_artist_clip_01",
     "file": "assets/broll/tiktok_artist_clip_01.mp4",
-    "kind": "broll",
+    "kind": "reaction",
     "tags": [
-      "muzică",
-      "vibe",
-      "vertical",
-      "estetic",
+      "artist",
+      "strada",
+      "muzica",
+      "energie",
+      "urban",
       "globalrecords"
     ],
     "duration": 7.0,
@@ -125,10 +126,11 @@
     "file": "assets/broll/tiktok_artist_clip_02.mp4",
     "kind": "broll",
     "tags": [
-      "muzică",
-      "vibe",
-      "vertical",
-      "estetic",
+      "culise",
+      "echipă",
+      "muncă",
+      "studiou",
+      "activitate",
       "globalrecords"
     ],
     "duration": 7.0,
@@ -184,10 +186,11 @@
     "file": "assets/broll/broll_vibe_clip_01.mp4",
     "kind": "broll",
     "tags": [
-      "muzică",
-      "vibe",
-      "vertical",
-      "estetic"
+      "oraș",
+      "viitor",
+      "cyberpunk",
+      "noapte",
+      "ploaie"
     ],
     "duration": 7.0,
     "source": "other"
@@ -253,10 +256,11 @@
     "file": "assets/broll/broll_vibe_clip_02.mp4",
     "kind": "broll",
     "tags": [
-      "muzică",
-      "vibe",
-      "vertical",
-      "estetic"
+      "concert",
+      "lumini",
+      "noapte",
+      "club",
+      "energie"
     ],
     "duration": 6.97,
     "source": "other"
