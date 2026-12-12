@@ -55,7 +55,7 @@ Brain-ul are nevoie de `services/brain/.venv` cu dependențele (`uv pip install 
 3. **Integrează ce urcă P2 și P3.** Verifică des (la ~30 min) cu `git fetch --all --prune` și `git log --oneline main..origin/<branch>` pentru fiecare branch `p2/*` și `p3/*`. La merge:
    - păstrează versiunea din main pentru `docs/QUESTS_*.md` și `contracts/fixtures/quests/*` dacă branch-ul lor are copii vechi;
    - de la P3 ia doar codul, fără clipuri `gr_*`/`real_*`, crawler sau `trends.json` (`git checkout origin/<branch> -- <fișiere>` pe un branch `p1/merge-...`);
-   - rulează `npm run build` în `apps/web` și `pytest tests/test_quests.py` în `services/brain` înainte de merge. Un test vechi pică deja: `test_api.py::test_concepts_sanitization_and_contract` (HookLab).
+   - rulează `npm run build` în `apps/web` și `pytest tests/test_quests.py` în `services/brain` înainte de merge.
 4. **Dacă rămâne timp:** pe ecranul mare (`apps/api/public/ops/screen.html`), arată în feed clipurile gata (evenimentul `clip`) cu thumbnail-ul (`clip.thumb_url`).
 
 **Freeze la H+18 (13 dec 05:00):** după ora asta doar fix-uri de bug-uri, fără funcții noi.
@@ -63,7 +63,7 @@ Brain-ul are nevoie de `services/brain/.venv` cu dependențele (`uv pip install 
 ## Ce mai așteptăm de la ceilalți (nu le face tu)
 
 - P2: reparat eroarea `tsc` din `apps/web/src/quests/game.tsx:53`, ecranele de dueluri / premii / clasament, `EventSource('/api/events')`, flow-ul quest-ului de clip.
-- P3: trivia fără întrebări inventate, test `/verify-photo` cu poze reale (sub 8 s).
+- P3: trivia pe fapte verificate și `/verify-photo` pentru poze mari sunt deja în main (`p3/quests-polish`). Toate cele 13 teste brain trec.
 
 ## Când te oprești
 
