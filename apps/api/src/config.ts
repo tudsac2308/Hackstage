@@ -25,6 +25,9 @@ export const config = {
   // 0 = split CPU threads evenly across parallel clips.
   renderFrameConcurrency: Number(process.env.RENDER_FRAME_CONCURRENCY ?? 0),
   renderX264Preset: (process.env.RENDER_X264_PRESET ?? "medium") as X264Preset,
+  // Beach, Please! Quests: staff/admin PIN (x-staff-pin) and HMAC secret for rotating station QRs.
+  staffPin: process.env.STAFF_PIN || "1234",
+  questsSecret: process.env.QUESTS_SECRET || "hackstage-dev-secret",
 };
 
 type X264Preset =
