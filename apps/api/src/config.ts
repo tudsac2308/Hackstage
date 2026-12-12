@@ -1,0 +1,24 @@
+import { existsSync } from "node:fs";
+import { dirname, isAbsolute, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+// Repo root = apps/api/src/../../..
+export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+
+// Load the shared .env from the repo root (Node 21.7+). Missing file is fine.
+const envFile = resolve(REPO_ROOT, ".env");
+if (existsSync(envFile)) process.loadEnvFile(envFile);
+
+const fromRoot = (p: string) => (isAbsolute(p) ? p : resolve(REPO_ROOT, p));
+
+export const config = {
+  port: Number(process.env.API_PORT ?? 4000),
+  dataDir: fromRoot(process.env.HOOKLAB_DATA_DIR ?? "./data"),
+  assetsDir: fromRoot("./assets"),
+  fixturesDir: fromRoot("./contracts/fixtures"),
+  brainUrl: process.env.BRAIN_URL ?? "http://localhost:8000",
+  // API_MOCK=1 (default for now): every route answers from contracts/fixtures.
+  mock: (process.env.API_MOCK ?? "1") === "1",
+  webOrigin: process.env.WEB_ORIGIN ?? "http://localhost:3000",
+  renderConcurrency: Number(process.env.RENDER_CONCURRENCY ?? 2),
+};

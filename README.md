@@ -14,9 +14,18 @@ Urci o piesă și primești în 2 minute zeci de clipuri UGC gata de TikTok/Reel
 
 > Codul se scrie doar după startul oficial. Până atunci repo-ul conține doar planuri, contracte și fixture-uri.
 
-## Rulare (se completează la H+0)
+## Rulare
+Cerințe: Node 20+ (testat pe 24), npm 11. Copiază `.env.example` în `.env` la rădăcină.
+
+```powershell
+# API (P1) -> http://localhost:4000  (API_MOCK=1: toate rutele răspund din contracts/fixtures)
+cd apps/api; npm install; npm run dev
+
+# Render (P1) -> preview Remotion
+cd apps/render; npm install; npm run studio   # sau: npm run still
+
+# Web (P2)   -> http://localhost:3000   (de adăugat în apps/web)
+# Brain (P3) -> http://localhost:8000   (de adăugat în services/brain)
 ```
-# api + render (P1)      -> http://localhost:4000
-# web (P2)               -> http://localhost:3000
-# brain (P3)             -> http://localhost:8000
-```
+
+La primul `npm install` în `apps/render`, npm 11 poate cere aprobarea scriptului lui esbuild: `npm install-scripts approve esbuild`.
