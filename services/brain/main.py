@@ -6,7 +6,8 @@ import logging
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, File, Form, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 
 from analyzer import analyze_song
@@ -23,6 +24,14 @@ from models import (
     SongAnalysis,
 )
 from next_wave import generate_next_wave
+from quests_ai import generate_trivia, run_quest_master, verify_photo
+from quests_models import (
+    QuestMasterRequest,
+    QuestMasterResponse,
+    TriviaRequest,
+    TriviaResponse,
+    VerifyPhotoResponse,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -113,6 +122,41 @@ def post_next_wave(req: NextWaveRequest) -> NextWaveResponse:
         clips=req.clips,
         n=req.n,
     )
+
+
+# --- Beach, Please! Quests endpoints (docs/QUESTS_CONTRACTS.md §3) ---
+
+
+@app.post("/verify-photo", response_model=VerifyPhotoResponse)
+async def post_verify_photo(
+    photo: UploadFile = File(...),
+    prompt: str = Form(""),
+) -> VerifyPhotoResponse:
+    photo_bytes = await photo.read()
+    logger.info(
+        "POST /verify-photo filename=%s bytes=%d prompt_len=%d",
+        photo.filename,
+        len(photo_bytes),
+        len(prompt),
+    )
+    return await run_in_threadpool(verify_photo, photo_bytes, prompt)
+
+
+@app.post("/quest-master", response_model=QuestMasterResponse, response_model_exclude_none=True)
+def post_quest_master(req: QuestMasterRequest) -> QuestMasterResponse:
+    logger.info(
+        "POST /quest-master situation=%r zones=%d artists=%d",
+        req.situation[:80],
+        len(req.zones),
+        len(req.artists_now),
+    )
+    return run_quest_master(req)
+
+
+@app.post("/trivia", response_model=TriviaResponse)
+def post_trivia(req: TriviaRequest) -> TriviaResponse:
+    logger.info("POST /trivia artists=%s n=%d", req.artists, req.n)
+    return generate_trivia(req)
 
 
 if __name__ == "__main__":
