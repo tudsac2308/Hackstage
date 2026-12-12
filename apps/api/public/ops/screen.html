@@ -58,6 +58,30 @@
   .flash .t { font: 400 3vw var(--head); text-transform: uppercase; flex: 1; }
   .flash .d { font: 600 1.2vw var(--body); }
   .flash .cd { font: 400 4vw var(--head); }
+
+  .side { grid-template-rows: auto 1fr auto; }
+  .duel { display: none; padding: 1.2vw 1.4vw; border: 2px solid var(--epic, #A855F7); background: rgba(168,85,247,.1); }
+  .duel.on { display: block; animation: slide .5s cubic-bezier(.2,.8,.2,1); }
+  .duel .lbl { font: 400 1.5vw var(--head); color: #c084fc; letter-spacing: .1vw; }
+  .duel .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1vw; margin-top: .6vw; }
+  .duel .p { display: flex; flex-direction: column; gap: .3vw; min-width: 0; }
+  .duel .p.r { align-items: flex-end; text-align: right; }
+  .duel .n { font: 800 1.4vw var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .duel .sc { font: 400 4.4vw var(--head); line-height: 1; }
+  .duel .x { font: 400 2vw var(--head); color: var(--muted); }
+  .duel .pips { display: flex; gap: .3vw; }
+  .duel .pips i { width: .9vw; height: .9vw; border-radius: 50%; background: var(--line); }
+  .duel .pips i.y { background: var(--green); }
+  .duel .win { margin-top: .6vw; font: 400 1.8vw var(--head); color: var(--legendary); text-align: center; }
+
+  .clipcard {
+    position: fixed; right: 2vw; top: 6vw; width: 17vw; z-index: 9; background: #000; border: 3px solid var(--green);
+    border-radius: 1.2vw; overflow: hidden; transform: translateX(130%); transition: transform .6s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 0 3vw rgba(0,255,0,.35);
+  }
+  .clipcard.on { transform: translateX(0); }
+  .clipcard video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+  .clipcard .cap { font: 400 1.5vw var(--head); color: var(--green); padding: .6vw .9vw; }
 </style>
 </head>
 <body>
@@ -73,6 +97,7 @@
   </section>
 
   <section class="side">
+    <div class="duel card" id="duel"></div>
     <div class="feed">
       <h2 class="head">Ce se întâmplă acum</h2>
       <div id="feed"></div>
@@ -87,6 +112,11 @@
   </section>
 </div>
 
+<div class="clipcard" id="clipcard">
+  <video id="clipVideo" muted loop playsinline></video>
+  <div class="cap">🎬 Clip nou de festival</div>
+</div>
+
 <div class="flash" id="flash">
   <span class="tag">FLASH</span>
   <div style="flex:1">
@@ -97,7 +127,7 @@
 </div>
 
 <script type="module">
-  import { api, events, qrSrc, esc, WEB, countdown } from "./ops.js";
+  import { api, events, qrSrc, esc, WEB, countdown, API } from "./ops.js";
 
   document.getElementById("joinQr").src = qrSrc(WEB + "/");
   document.getElementById("joinUrl").textContent = WEB.replace(/^https?:\/\//, "");
@@ -179,6 +209,57 @@
     } else document.getElementById("flashCd").textContent = countdown(flash.ends_at);
   }, 250);
 
+
+  // ---- live duel: the latest active duel, its score, then the winner for a few seconds ----
+  const duelEl = document.getElementById("duel");
+  let duelId = null;
+  let duelHide = null;
+  function pips(d, id) {
+    const a = d.answers?.[id] ?? [];
+    return d.questions.map((_, i) => `<i class="${a[i] !== null && a[i] !== undefined ? "y" : ""}"></i>`).join("");
+  }
+  function showDuel(d) {
+    if (d.status === "pending" || d.status === "declined") return;
+    if (duelId && d.id !== duelId && d.status === "done") return; // keep showing the one on screen
+    duelId = d.id;
+    clearTimeout(duelHide);
+    const c = d.challenger, o = d.opponent;
+    const sc = (p) => d.scores?.[p.id] ?? 0;
+    const winner = d.status === "done" ? (d.winner_id === c.id ? c : d.winner_id === o.id ? o : null) : null;
+    duelEl.innerHTML = `<div class="lbl">⚔️ DUEL LIVE${d.stake ? ` · MIZĂ ${d.stake} 🐚` : ""}</div>
+      <div class="vs">
+        <div class="p"><span class="n">${esc(c.avatar)} ${esc(c.nickname)}</span><span class="sc">${sc(c)}</span><span class="pips">${pips(d, c.id)}</span></div>
+        <span class="x">VS</span>
+        <div class="p r"><span class="n">${esc(o.nickname)} ${esc(o.avatar)}</span><span class="sc">${sc(o)}</span><span class="pips">${pips(d, o.id)}</span></div>
+      </div>
+      ${d.status === "done" ? `<div class="win">${winner ? `🏆 ${esc(winner.nickname)} câștigă!` : "Egalitate!"}</div>` : ""}`;
+    duelEl.classList.add("on");
+    if (d.status === "done") {
+      duelHide = setTimeout(() => {
+        duelEl.classList.remove("on");
+        duelId = null;
+        renderBoard(lastTop);
+      }, 9000);
+    }
+    renderBoard(lastTop);
+  }
+
+  // ---- finished clip: slide in and play for a while ----
+  const clipEl = document.getElementById("clipcard");
+  const clipVideo = document.getElementById("clipVideo");
+  let clipHide = null;
+  function showClip(ev) {
+    if (ev.clip?.status !== "done" || !ev.clip.video_url) return;
+    clipVideo.src = API + ev.clip.video_url;
+    clipVideo.play().catch(() => undefined);
+    clipEl.classList.add("on");
+    clearTimeout(clipHide);
+    clipHide = setTimeout(() => {
+      clipEl.classList.remove("on");
+      clipVideo.pause();
+    }, 20000);
+  }
+
   async function load() {
     const [lb, feed, quests] = await Promise.all([api("/api/leaderboard?scope=day"), api("/api/feed"), api("/api/quests")]);
     renderBoard(lb.top);
@@ -191,6 +272,8 @@
     leaderboard: (d) => renderBoard(d.top),
     feed: (f) => addFeed(f),
     flash: (q) => showFlash(q),
+    duel: (d) => showDuel(d),
+    clip: (c) => showClip(c),
   });
   load().catch((e) => console.error(e));
   window.addEventListener("resize", load);
