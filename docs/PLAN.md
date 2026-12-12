@@ -20,7 +20,7 @@ Diferențiere față de Freebeat / Cliptalk / Neural Frames (care fac clipuri *e
 1. **Upload**: piesă (mp3/wav) + 3–10 poze/clipuri cu artistul + (opțional) versuri.
 2. **Analiză (≈20s)**: detectăm BPM, structura, top 3 hook-uri de 7–15s, versuri cu timestamp.
 3. **Concepte (≈10s)**: LLM generează N concepte UGC (format + text overlay + caption + hashtag-uri + b-roll).
-4. **Render (≈1–2 min)**: Remotion randează 9:16 MP4 pentru fiecare concept.
+4. **Render (~25s/clip pe laptop, 2 în paralel)**: Remotion randează 9:16 MP4 pentru fiecare concept.
 5. **Galerie**: grid cu toate clipurile, play inline, download individual / ZIP, caption copiabil, oră recomandată de postare.
 6. **Metrici + valul următor**: introduci views/likes per clip (manual sau CSV); HookLab arată ce format/hook câștigă și generează valul 2 doar din variantele câștigătoare.
 
@@ -97,7 +97,7 @@ Diferențiere față de Freebeat / Cliptalk / Neural Frames (care fac clipuri *e
 1. **0:00–0:20 Problema**: „Un label are 200 de piese. Fiecare are nevoie de 30–50 de UGC-uri ca să aibă o șansă pe TikTok. Asta înseamnă oameni, zile, bani.”
 2. **0:20–1:40 Live**: upload piesă → hook-uri detectate (forma de undă cu hook-ul evidențiat) → 30 de concepte în câteva secunde → **pornim randarea doar pentru 4 concepte** (câte unul pe format, ~1.5 min pe laptop). Cât se randează, arătăm conceptele (text, caption, rationale). Apoi deschidem galeria pre-randată a aceleiași piese (30 de clipuri din seed) și dăm play la 3. Cele 4 clipuri live apar în galerie spre final.
 3. **1:40–2:20 Dovada**: „Am postat 5 clipuri aseară. Iată views-urile reale.” → Next wave generat din câștigători.
-4. **2:20–2:50 Business**: cost per clip (~cenți), timp (2 min vs. 2 zile), cum îl folosește un label de luni.
+4. **2:20–2:50 Business**: cost per clip (~cenți), timp (~13 min pentru 30 de clipuri pe un laptop vs. 2 zile de filmat și editat), cum îl folosește un label de luni.
 5. **2:50–3:00 Închidere**: „HookLab: hook-ul piesei tale, în 30 de feluri, fără o zi de filmare.”
 
 Backup: video înregistrat al demo-ului complet, în caz că pică wifi-ul sau render-ul.
