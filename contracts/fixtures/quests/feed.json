@@ -1,0 +1,32 @@
+[
+  {
+    "id": "f-1",
+    "kind": "completion",
+    "text": "🦈 Rechinu a urcat în roata panoramică (+50 XP)",
+    "created_at": "2027-07-09T20:12:04Z"
+  },
+  {
+    "id": "f-2",
+    "kind": "duel",
+    "text": "😎 Costi l-a provocat pe 🔥 Vlad2k la duel (miză 100 scoici)",
+    "created_at": "2027-07-09T20:11:40Z"
+  },
+  {
+    "id": "f-3",
+    "kind": "flash",
+    "text": "⚡ Quest flash: Roata în 15 minute, primii 100",
+    "created_at": "2027-07-09T20:10:00Z"
+  },
+  {
+    "id": "f-4",
+    "kind": "reward",
+    "text": "🌊 AnaMaria a luat Fast Lane la intrare",
+    "created_at": "2027-07-09T20:08:13Z"
+  },
+  {
+    "id": "f-5",
+    "kind": "level_up",
+    "text": "👽 NibiFan a ajuns la nivelul 7",
+    "created_at": "2027-07-09T20:05:55Z"
+  }
+]
