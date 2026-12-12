@@ -145,15 +145,17 @@ def test_concepts_sanitization_and_contract() -> None:
         assert "id" not in item
         assert "project_id" not in item
 
-    # POV broll should be repaired to a valid broll ID from the active index, hashtags stripped of '#'
+    # POV broll should be repaired to valid broll IDs (2 clips when available) from active index, hashtags stripped of '#'
     from broll import load_broll_index
 
     active_index = load_broll_index()
     valid_broll_ids = {item.id for item in active_index if item.kind == "broll"}
     valid_reaction_ids = {item.id for item in active_index if item.kind == "reaction"}
 
-    assert len(items[0]["broll"]) == 1
-    assert items[0]["broll"][0] in valid_broll_ids
+    expected_pov_min = min(3, max(1, len(valid_broll_ids)))
+    assert expected_pov_min <= len(items[0]["broll"]) <= 4
+    assert all(bid in valid_broll_ids for bid in items[0]["broll"])
+    assert len(set(items[0]["broll"])) == len(items[0]["broll"])
     assert all(not tag.startswith("#") for tag in items[0]["hashtags"])
 
     # reaction_split must have empty broll and valid reaction_face from the active index
