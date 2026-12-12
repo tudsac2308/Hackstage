@@ -1,170 +1,263 @@
 [
   {
-    "id": "broll_vibe_car_night_01",
-    "file": "assets/broll/broll_vibe_car_night_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "noapte",
-      "oras",
-      "masina",
-      "geam",
-      "iluminat"
-    ],
-    "duration": 7.0,
-    "source": "other"
-  },
-  {
-    "id": "broll_vibe_sunset_beach_01",
-    "file": "assets/broll/broll_vibe_sunset_beach_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "apus",
-      "mare",
-      "plaja",
-      "valuri",
-      "liniște"
-    ],
-    "duration": 7.0,
-    "source": "other"
-  },
-  {
-    "id": "broll_vibe_sea_sunset_waves_01",
-    "file": "assets/broll/broll_vibe_sea_sunset_waves_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "mare",
-      "valuri",
-      "apus",
-      "plaja",
-      "liniste"
-    ],
-    "duration": 7.0,
-    "source": "other"
-  },
-  {
-    "id": "broll_vibe_clip_02",
-    "file": "assets/broll/broll_vibe_clip_02.mp4",
+    "id": "gr_beach_concert_stage_crowd_01",
+    "file": "assets/broll/gr_beach_concert_stage_crowd_01.mp4",
     "kind": "broll",
     "tags": [
       "concert",
-      "lumini",
+      "public",
       "noapte",
-      "club",
+      "festival",
+      "energie",
+      "beachplease",
+      "vară",
+      "mulțime"
+    ],
+    "duration": 6.0,
+    "source": "other"
+  },
+  {
+    "id": "gr_beach_concert_crowd_lights_01",
+    "file": "assets/broll/gr_beach_concert_crowd_lights_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "concert",
+      "festival",
+      "lumini",
+      "public",
+      "atmosfera",
+      "beachplease",
+      "vară",
+      "mulțime",
       "energie"
     ],
-    "duration": 6.97,
+    "duration": 6.0,
     "source": "other"
   },
   {
-    "id": "real_walking_in_rain_01",
-    "file": "assets/broll/real_walking_in_rain_01.mp4",
+    "id": "gr_the_girl_windy_field_01",
+    "file": "assets/broll/gr_the_girl_windy_field_01.mp4",
     "kind": "broll",
     "tags": [
-      "oraș",
+      "copil",
+      "natura",
+      "melancolie",
+      "portret",
+      "peisaj",
+      "globalrecords",
+      "themotans",
       "noapte",
-      "ploaie",
-      "stradă",
-      "bocanci"
+      "emoție"
     ],
-    "duration": 6.47,
+    "duration": 6.0,
     "source": "other"
   },
   {
-    "id": "real_rain_night_drive_01",
-    "file": "assets/broll/real_rain_night_drive_01.mp4",
+    "id": "gr_the_femeie_pe_plaja_01",
+    "file": "assets/broll/gr_the_femeie_pe_plaja_01.mp4",
     "kind": "broll",
     "tags": [
-      "ploaie",
+      "plaja",
+      "mister",
+      "portret",
+      "cinematografic",
+      "stare",
+      "globalrecords",
+      "themotans",
+      "melancolie",
       "noapte",
-      "oraș",
-      "mașină",
-      "stradă"
+      "emoție"
     ],
-    "duration": 6.47,
+    "duration": 6.0,
     "source": "other"
   },
   {
-    "id": "real_concert_crowd_01",
-    "file": "assets/broll/real_concert_crowd_01.mp4",
+    "id": "gr_irina_retro_audio_deck_01",
+    "file": "assets/broll/gr_irina_retro_audio_deck_01.mp4",
     "kind": "broll",
+    "tags": [
+      "magnetofon",
+      "retro",
+      "vintage",
+      "audio",
+      "muzica",
+      "globalrecords",
+      "irinarimes",
+      "dor",
+      "nostalgie",
+      "cinema"
+    ],
+    "duration": 6.0,
+    "source": "other"
+  },
+  {
+    "id": "gr_irina_woman_on_bed_01",
+    "file": "assets/broll/gr_irina_woman_on_bed_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "portret",
+      "studiou",
+      "calm",
+      "estetic",
+      "interior",
+      "globalrecords",
+      "irinarimes",
+      "dor",
+      "nostalgie",
+      "cinema"
+    ],
+    "duration": 6.0,
+    "source": "other"
+  },
+  {
+    "id": "gr_inna_glamorous_lying_down_01",
+    "file": "assets/broll/gr_inna_glamorous_lying_down_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "glamour",
+      "stretching",
+      "stralucire",
+      "noapte",
+      "close_up",
+      "globalrecords",
+      "inna",
+      "neon",
+      "stil",
+      "club"
+    ],
+    "duration": 6.0,
+    "source": "other"
+  },
+  {
+    "id": "gr_inna_night_glitter_bed_01",
+    "file": "assets/broll/gr_inna_night_glitter_bed_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "noapte",
+      "intuneric",
+      "stralucire",
+      "mister",
+      "pat",
+      "globalrecords",
+      "inna",
+      "neon",
+      "stil",
+      "club"
+    ],
+    "duration": 6.0,
+    "source": "other"
+  },
+  {
+    "id": "gr_alina_pink_rope_forest_01",
+    "file": "assets/broll/gr_alina_pink_rope_forest_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "natura",
+      "padure",
+      "mister",
+      "verde",
+      "coarda_roz",
+      "globalrecords",
+      "alinaeremia",
+      "dragoste",
+      "apus",
+      "vară"
+    ],
+    "duration": 6.0,
+    "source": "other"
+  },
+  {
+    "id": "gr_alina_dancer_silhouette_01",
+    "file": "assets/broll/gr_alina_dancer_silhouette_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "silueta",
+      "dans",
+      "minimalist",
+      "alb_negru",
+      "mistic",
+      "globalrecords",
+      "alinaeremia",
+      "dragoste",
+      "apus",
+      "vară"
+    ],
+    "duration": 6.0,
+    "source": "other"
+  },
+  {
+    "id": "gr_react_artist_singing_live_01",
+    "file": "assets/broll/gr_react_artist_singing_live_01.mp4",
+    "kind": "reaction",
     "tags": [
       "concert",
-      "muzică",
-      "mulțime",
-      "lumină",
-      "noapte"
-    ],
-    "duration": 6.47,
-    "source": "other"
-  },
-  {
-    "id": "real_react_girl_headphones_beach_01",
-    "file": "assets/broll/real_react_girl_headphones_beach_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "plajă",
-      "apus",
-      "muzică",
-      "relaxare",
-      "mare"
-    ],
-    "duration": 6.5,
-    "source": "other"
-  },
-  {
-    "id": "real_react_woman_dancing_smoke_01",
-    "file": "assets/broll/real_react_woman_dancing_smoke_01.mp4",
-    "kind": "broll",
-    "tags": [
-      "dans",
-      "fum",
-      "lumină",
-      "studiou",
-      "noapte"
-    ],
-    "duration": 6.5,
-    "source": "other"
-  },
-  {
-    "id": "real_react_shocked_man_reaction_01",
-    "file": "assets/broll/real_react_shocked_man_reaction_01.mp4",
-    "kind": "reaction",
-    "tags": [
-      "șocat",
-      "reacție",
-      "surpriză",
-      "portret",
-      "expresiv"
-    ],
-    "duration": 6.1,
-    "source": "other"
-  },
-  {
-    "id": "real_react_shocked_face_reaction_01",
-    "file": "assets/broll/real_react_shocked_face_reaction_01.mp4",
-    "kind": "reaction",
-    "tags": [
-      "femeie",
-      "surprinsă",
+      "live",
+      "cantareata",
+      "noapte",
+      "emotie",
+      "globalrecords",
+      "themotans",
       "reacție",
       "studio",
-      "șoc"
+      "emoție"
     ],
-    "duration": 6.5,
+    "duration": 6.0,
     "source": "other"
   },
   {
-    "id": "real_react_surprised_man_phone_01",
-    "file": "assets/broll/real_react_surprised_man_phone_01.mp4",
+    "id": "gr_react_duet_live_performance_01",
+    "file": "assets/broll/gr_react_duet_live_performance_01.mp4",
     "kind": "reaction",
     "tags": [
-      "reactie",
-      "surpriza",
-      "telefon",
-      "interior",
-      "om"
+      "concert",
+      "live",
+      "muzica",
+      "interpretare",
+      "emotie",
+      "globalrecords",
+      "themotans",
+      "reacție",
+      "studio",
+      "emoție"
     ],
-    "duration": 6.5,
+    "duration": 6.0,
+    "source": "other"
+  },
+  {
+    "id": "gr_react_studio_singing_performan_01",
+    "file": "assets/broll/gr_react_studio_singing_performan_01.mp4",
+    "kind": "reaction",
+    "tags": [
+      "muzica",
+      "energie",
+      "studiou",
+      "interpretare",
+      "dinamic",
+      "globalrecords",
+      "irinarimes",
+      "reacție",
+      "voce",
+      "emoție"
+    ],
+    "duration": 6.0,
+    "source": "other"
+  },
+  {
+    "id": "gr_react_artist_singing_studio_01",
+    "file": "assets/broll/gr_react_artist_singing_studio_01.mp4",
+    "kind": "reaction",
+    "tags": [
+      "cantareata",
+      "studio",
+      "emotie",
+      "interpretare",
+      "voce",
+      "globalrecords",
+      "irinarimes",
+      "reacție",
+      "emoție"
+    ],
+    "duration": 6.0,
     "source": "other"
   }
 ]

@@ -2,18 +2,53 @@
 
 from __future__ import annotations
 
+import json
 import logging
+from pathlib import Path
 from typing import Optional
 
 from pydantic import BaseModel, Field
 
 from broll import load_broll_index, validate_broll_selection
+from config import BRAIN_DIR
 from gemini_client import generate_structured
 from models import BrollItem, ConceptDraft, ConceptStyle, Format, Hook, Project
 
 logger = logging.getLogger(__name__)
 
 ALL_FORMATS: list[Format] = ["pov", "lyric_slideshow", "meme_text", "reaction_split"]
+TRENDS_PATH: Path = BRAIN_DIR / "trends.json"
+
+
+def _load_trends_context() -> str:
+    """Load real crawled TikTok RO trends from trends.json if available."""
+    if not TRENDS_PATH.exists():
+        return ""
+    try:
+        data = json.loads(TRENDS_PATH.read_text(encoding="utf-8"))
+        patterns = data.get("patterns") or []
+        tone_rules = data.get("winning_tone_rules") or []
+        top_tags = data.get("top_hashtags") or []
+        total = data.get("total_posts_analyzed", 0)
+        if not patterns:
+            return ""
+
+        pat_lines = "\n".join(
+            f"- {p.get('name', '')}: {p.get('hook_structure', '')} ({p.get('why_it_works', '')})"
+            for p in patterns[:6]
+        )
+        tone_str = "; ".join(tone_rules[:5])
+        tags_str = ", ".join(top_tags[:12])
+        return (
+            f"\nDate REALE colectate de pe TikTok România ({total} postări analizate de pe Global Records, artiști RO, Beach Please, Selly):\n"
+            f"Pattern-uri care chiar fac views acum:\n{pat_lines}\n"
+            f"Reguli reale de ton: {tone_str}\n"
+            f"Hashtag-uri reale cu tracțiune în RO: {tags_str}\n"
+            "Adaptează STRICT unghiurile relevante pentru promovarea unei PIESE (autoironie, vulnerabilitate, culise, vibe, provocări muzicale — NU reduceri de bilete/promoții comerciale!) și explică în `rationale` legătura cu datele reale.\n"
+        )
+    except Exception as exc:
+        logger.warning("Failed to load trends.json: %s", exc)
+        return ""
 
 SYSTEM_PROMPT = """Ești un strateg de conținut TikTok specializat în UGC pentru muzică românească.
 Misiunea ta: să generezi concepte de clipuri scurte (7-15s) care par postate de oameni reali pe TikTok/Reels, NU de un label sau o agenție.
@@ -321,10 +356,12 @@ def generate_concepts(
         + [project.title, project.artist]
     )
 
+    trends_context = _load_trends_context()
+
     prompt = f"""Generează EXACT {n} concepte UGC diferite pentru această piesă.
 
 {build_song_summary(project, selected_hooks)}
-
+{trends_context}
 Formate permise (distribuie echilibrat cele {n} concepte între ele): {', '.join(allowed_formats)}
 Hook-uri permise: {', '.join(h.id for h in selected_hooks)}
 

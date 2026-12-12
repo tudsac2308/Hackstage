@@ -1,0 +1,336 @@
+{
+  "crawled_at": "2026-12-12T12:33:19.689484+00:00",
+  "accounts": [
+    "@globalrecords",
+    "@irinarimes",
+    "@themotans",
+    "@inna",
+    "@alinaeremia",
+    "@erika.isac",
+    "@beachplease",
+    "@selly"
+  ],
+  "total_posts_analyzed": 90,
+  "top_hashtags": [
+    "beachplease",
+    "inna",
+    "brussels",
+    "madatorricelli",
+    "biesialin",
+    "deadfresh",
+    "newalbum",
+    "vienna",
+    "rotterdam",
+    "romania",
+    "festival",
+    "music"
+  ],
+  "winning_tone_rules": [
+    "Folosirea de emoji-uri expresive și jucăușe (🤪, ❤️, 🤍) la finalul hook-ului pentru a seta tonul vizual.",
+    "Menținerea unei durate flexibile în funcție de scop: sub 15 secunde pentru vibe-uri și peste 30 de secunde pentru anunțuri sau opinii.",
+    "Crearea unui sentiment clar de urgență legat de timp sau prețuri (ex. expiră la 23:59).",
+    "Integrarea numelor de turnee, orașe sau festivaluri direct în caption pentru relevanță locală și internațională.",
+    "Adresarea directă către comunitate prin întrebări deschise sau mesaje de tip culise."
+  ],
+  "patterns": [
+    {
+      "name": "Urgentă și FOMO legat de bilete/prețuri",
+      "hook_structure": "nu-i aratati, va rog! Reducerea de 40% e valabila pana la 23:59!",
+      "why_it_works": "Generează mii de shares și salvări rapide datorită termenului limită strict și a reducerilor masive care forțează acțiunea imediată.",
+      "best_formats": [
+        "pov",
+        "meme_text"
+      ],
+      "example_accounts": [
+        "beachplease"
+      ]
+    },
+    {
+      "name": "Anunțuri de Lineup și Confirmări",
+      "hook_structure": "Ken Carson is coming BACK to Beach, Please! 2027 in Romania. Prices are going up at midnight!",
+      "why_it_works": "Atrage engagement masiv și discuții în secțiunea de comentarii prin aducerea de artiști internaționali de top pe piața locală.",
+      "best_formats": [
+        "lyric_slideshow",
+        "reaction_split"
+      ],
+      "example_accounts": [
+        "beachplease"
+      ]
+    },
+    {
+      "name": "Vibes de turneu și culise internaționale",
+      "hook_structure": "Need a ride?🤪",
+      "why_it_works": "A acumulat cel mai mare număr de vizualizări (peste 5.5 milioane) prin juxtapunerea personalității artistului cu o atmosferă din străinătate și emoji-uri jucăușe.",
+      "best_formats": [
+        "pov",
+        "reaction_split"
+      ],
+      "example_accounts": [
+        "inna"
+      ]
+    },
+    {
+      "name": "Autoironie și vulnerabilitate artistică",
+      "hook_structure": "e prea tristă pentru concerte",
+      "why_it_works": "Conectează emoțional publicul cu artistul printr-o confesiune relatable care generează o rată mare de share.",
+      "best_formats": [
+        "lyric_slideshow",
+        "pov"
+      ],
+      "example_accounts": [
+        "irinarimes"
+      ]
+    },
+    {
+      "name": "Provocări și colaborări creative între artiști",
+      "hook_structure": "Canta o piesa sub forma de colind",
+      "why_it_works": "Mixul dintre un format muzical cunoscut și o reinterpretare neașteptată stimulează distribuiri multiple în rândul fanilor.",
+      "best_formats": [
+        "reaction_split",
+        "pov"
+      ],
+      "example_accounts": [
+        "beachplease",
+        "irinarimes"
+      ]
+    },
+    {
+      "name": "Dezbateri și opinii pe teme de actualitate",
+      "hook_structure": "Parerea mea despre AI + 15.000 eur la bataie",
+      "why_it_works": "Combină o opinie puternică pe o temă virală cu unstimulent financiar, captând atenția și menținând utilizatorii pe un video mai lung.",
+      "best_formats": [
+        "pov",
+        "meme_text"
+      ],
+      "example_accounts": [
+        "selly"
+      ]
+    }
+  ],
+  "top_posts_sample": [
+    {
+      "account": "@inna",
+      "id": "7713694496235474198",
+      "url": "https://www.tiktok.com/@inna/video/7713694496235474198",
+      "views": 5500000,
+      "likes": 604300,
+      "shares": 30600,
+      "comments": 4625,
+      "engagement_pct": 12.82,
+      "duration": 19.0,
+      "description": "Need a ride?🤪",
+      "hashtags": [],
+      "viral_score": 0.8295
+    },
+    {
+      "account": "@inna",
+      "id": "7712530368460524822",
+      "url": "https://www.tiktok.com/@inna/video/7712530368460524822",
+      "views": 1100000,
+      "likes": 116000,
+      "shares": 11500,
+      "comments": 514,
+      "engagement_pct": 13.78,
+      "duration": 15.0,
+      "description": "Had fun walking in NY with these BEAUTIFUL hats❤️ @Lorena Pipenco",
+      "hashtags": [],
+      "viral_score": 0.3229
+    },
+    {
+      "account": "@selly",
+      "id": "7710237041560194326",
+      "url": "https://www.tiktok.com/@selly/video/7710237041560194326",
+      "views": 533300,
+      "likes": 84900,
+      "shares": 2341,
+      "comments": 234,
+      "engagement_pct": 17.32,
+      "duration": 30.0,
+      "description": "SUNTEM PESTE TOT ACASA",
+      "hashtags": [],
+      "viral_score": 0.3055
+    },
+    {
+      "account": "@selly",
+      "id": "7710650480090696963",
+      "url": "https://www.tiktok.com/@selly/video/7710650480090696963",
+      "views": 414800,
+      "likes": 36500,
+      "shares": 6579,
+      "comments": 301,
+      "engagement_pct": 13.7,
+      "duration": 64.0,
+      "description": "Ce parere aveti?",
+      "hashtags": [],
+      "viral_score": 0.2408
+    },
+    {
+      "account": "@inna",
+      "id": "7716891996698217750",
+      "url": "https://www.tiktok.com/@inna/video/7716891996698217750",
+      "views": 313200,
+      "likes": 29100,
+      "shares": 505,
+      "comments": 619,
+      "engagement_pct": 10.17,
+      "duration": 10.0,
+      "description": "…and that’s how I’m starting my day on tour🤣 #inna #brussels",
+      "hashtags": [
+        "inna",
+        "brussels"
+      ],
+      "viral_score": 0.1794
+    },
+    {
+      "account": "@beachplease",
+      "id": "7717333716225346838",
+      "url": "https://www.tiktok.com/@beachplease/video/7717333716225346838",
+      "views": 312800,
+      "likes": 45200,
+      "shares": 11100,
+      "comments": 120,
+      "engagement_pct": 25.17,
+      "duration": 13.0,
+      "description": "nu-i aratati, va rog! Reducerea de 40% e valabila pana la 23:59! #beachplease",
+      "hashtags": [
+        "beachplease"
+      ],
+      "viral_score": 0.387
+    },
+    {
+      "account": "@inna",
+      "id": "7713321934678674710",
+      "url": "https://www.tiktok.com/@inna/video/7713321934678674710",
+      "views": 281600,
+      "likes": 20900,
+      "shares": 456,
+      "comments": 398,
+      "engagement_pct": 8.19,
+      "duration": 39.0,
+      "description": "Jamming with the team on tourrrr🤪 This is LA after our show and I loved ittt",
+      "hashtags": [],
+      "viral_score": 0.1479
+    },
+    {
+      "account": "@selly",
+      "id": "7712838063864548630",
+      "url": "https://www.tiktok.com/@selly/video/7712838063864548630",
+      "views": 250300,
+      "likes": 13400,
+      "shares": 1126,
+      "comments": 207,
+      "engagement_pct": 6.87,
+      "duration": 202.0,
+      "description": "Parerea mea despre AI + 15.000 eur la bataie pentru cei mai buni",
+      "hashtags": [],
+      "viral_score": 0.1258
+    },
+    {
+      "account": "@selly",
+      "id": "7713699885698010390",
+      "url": "https://www.tiktok.com/@selly/video/7713699885698010390",
+      "views": 239100,
+      "likes": 17400,
+      "shares": 1917,
+      "comments": 74,
+      "engagement_pct": 9.74,
+      "duration": 27.0,
+      "description": "1 Decembrie, ora 19:00, eMAG, reduceri la @Nibiru si @Beach, Please! Festival!",
+      "hashtags": [],
+      "viral_score": 0.1646
+    },
+    {
+      "account": "@beachplease",
+      "id": "7718092531807931670",
+      "url": "https://www.tiktok.com/@beachplease/video/7718092531807931670",
+      "views": 227300,
+      "likes": 46500,
+      "shares": 6993,
+      "comments": 329,
+      "engagement_pct": 29.98,
+      "duration": 42.0,
+      "description": "Ken Carson is coming BACK to Beach, Please! 2027 in Romania. Prices are going up at midnight (in 5 hours)! #beachplease",
+      "hashtags": [
+        "beachplease"
+      ],
+      "viral_score": 0.3769
+    },
+    {
+      "account": "@irinarimes",
+      "id": "7711048773425728770",
+      "url": "https://www.tiktok.com/@irinarimes/video/7711048773425728770",
+      "views": 217300,
+      "likes": 25500,
+      "shares": 138,
+      "comments": 109,
+      "engagement_pct": 12.03,
+      "duration": 19.0,
+      "description": "🤍",
+      "hashtags": [],
+      "viral_score": 0.1941
+    },
+    {
+      "account": "@selly",
+      "id": "7713944516704619798",
+      "url": "https://www.tiktok.com/@selly/video/7713944516704619798",
+      "views": 203400,
+      "likes": 20900,
+      "shares": 744,
+      "comments": 104,
+      "engagement_pct": 11.47,
+      "duration": 7.0,
+      "description": "TikTok video #7713944516704619798",
+      "hashtags": [
+        "7713944516704619798"
+      ],
+      "viral_score": 0.1846
+    },
+    {
+      "account": "@beachplease",
+      "id": "7716881572753886486",
+      "url": "https://www.tiktok.com/@beachplease/video/7716881572753886486",
+      "views": 173100,
+      "likes": 11400,
+      "shares": 2357,
+      "comments": 204,
+      "engagement_pct": 10.91,
+      "duration": 102.0,
+      "description": "A message from SELLY 💚#beachplease",
+      "hashtags": [
+        "beachplease"
+      ],
+      "viral_score": 0.1732
+    },
+    {
+      "account": "@irinarimes",
+      "id": "7716978195181915414",
+      "url": "https://www.tiktok.com/@irinarimes/video/7716978195181915414",
+      "views": 169900,
+      "likes": 16400,
+      "shares": 2609,
+      "comments": 174,
+      "engagement_pct": 14.46,
+      "duration": 28.0,
+      "description": "@mayagiotea  si @bogdanselagea,  doamnelor și domnilor…. ne vedem vineri:))",
+      "hashtags": [],
+      "viral_score": 0.2225
+    },
+    {
+      "account": "@beachplease",
+      "id": "7717349887213309206",
+      "url": "https://www.tiktok.com/@beachplease/video/7717349887213309206",
+      "views": 156300,
+      "likes": 15400,
+      "shares": 4294,
+      "comments": 87,
+      "engagement_pct": 18.21,
+      "duration": 37.0,
+      "description": "Canta o piesa de la @MADATORRICELLI sub forma de colind #beachplease #madatorricelli",
+      "hashtags": [
+        "beachplease",
+        "madatorricelli"
+      ],
+      "viral_score": 0.2734
+    }
+  ]
+}
