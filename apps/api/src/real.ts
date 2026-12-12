@@ -4,7 +4,9 @@ import { createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync }
 import { extname, resolve } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { brain, BrainError } from "./brain.js";
+import { mediaDurationSec } from "./audio.js";
 import { fixtures } from "./fixtures.js";
+import { fitAnalysis } from "./hooks.js";
 import { newId, projectDir, store } from "./store.js";
 import type { Clip, Concept, Format, LyricLine, Metrics, Project } from "./types.js";
 
@@ -104,12 +106,17 @@ export async function realRoutes(app: FastifyInstance) {
     const lyricsPath = resolve(dir, "lyrics.txt");
     const lyricsText = existsSync(lyricsPath) ? readFileSync(lyricsPath, "utf8") : undefined;
 
+    // Real length keeps hooks inside the song (fixture hooks belong to another track).
+    const duration = await mediaDurationSec(audioPath);
+    let fromFixture = false;
     try {
       project.analysis = await brain.analyze(audioPath, lyricsText);
     } catch (e) {
       fallback(reply, e);
       project.analysis = fixtures.project().analysis;
+      fromFixture = true;
     }
+    if (project.analysis) project.analysis = fitAnalysis(project.analysis, duration, { fromFixture, lyricsText });
     project.status = project.analysis ? "analyzed" : "error";
     store.saveProject(project);
     return project;

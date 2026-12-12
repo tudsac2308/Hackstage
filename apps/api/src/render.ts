@@ -89,7 +89,12 @@ function updateClip(projectId: string, clipId: string, patch: Partial<Clip>) {
 export function createRenderQueue(log: FastifyBaseLogger) {
   const running = new Set<string>();
   let serveUrl: Promise<string> | null = null;
-  const frameConcurrency = Math.max(1, Math.floor(cpus().length / Math.max(1, config.renderConcurrency)));
+  const frameConcurrency =
+    config.renderFrameConcurrency ||
+    Math.max(1, Math.floor(cpus().length / Math.max(1, config.renderConcurrency)));
+  log.info(
+    `render: ${config.renderConcurrency} clips x ${frameConcurrency} frame threads, x264 ${config.renderX264Preset}`,
+  );
 
   const getServeUrl = () => {
     if (!serveUrl) {
@@ -131,6 +136,7 @@ export function createRenderQueue(log: FastifyBaseLogger) {
       audioCodec: "aac",
       outputLocation: tmpPath,
       concurrency: frameConcurrency,
+      x264Preset: config.renderX264Preset,
       onProgress: ({ progress }) => {
         const now = Date.now();
         if (now - lastWrite < 500) return; // throttle disk writes

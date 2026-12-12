@@ -22,4 +22,11 @@ export const config = {
   mock: (process.env.API_MOCK ?? "1") === "1",
   webOrigin: process.env.WEB_ORIGIN ?? "http://localhost:3000",
   renderConcurrency: Number(process.env.RENDER_CONCURRENCY ?? 2),
+  // 0 = split CPU threads evenly across parallel clips.
+  renderFrameConcurrency: Number(process.env.RENDER_FRAME_CONCURRENCY ?? 0),
+  renderX264Preset: (process.env.RENDER_X264_PRESET ?? "medium") as X264Preset,
 };
+
+type X264Preset =
+  | "ultrafast" | "superfast" | "veryfast" | "faster" | "fast"
+  | "medium" | "slow" | "slower" | "veryslow" | "placebo";
