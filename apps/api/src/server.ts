@@ -4,6 +4,7 @@ import fastifyStatic from "@fastify/static";
 import Fastify from "fastify";
 import { mkdirSync } from "node:fs";
 import { config } from "./config.js";
+import { realRoutes } from "./real.js";
 import { mockRoutes } from "./routes.js";
 
 mkdirSync(config.dataDir, { recursive: true });
@@ -27,7 +28,7 @@ app.setErrorHandler((err: { statusCode?: number; message?: string }, _req, reply
   reply.code(err.statusCode ?? 500).send({ error: err.message ?? "Eroare internă" });
 });
 
-await app.register(mockRoutes);
+await app.register(config.mock ? mockRoutes : realRoutes);
 
 await app.listen({ port: config.port, host: "0.0.0.0" });
 app.log.info(`HookLab API on :${config.port} (mock=${config.mock}, data=${config.dataDir})`);
