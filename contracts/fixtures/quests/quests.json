@@ -62,7 +62,7 @@
   {
     "id": "q-reactie-clip",
     "title": "Clipul tău de festival",
-    "description": "Filmează-ți reacția la refren și primești un clip TikTok gata de postat, cu piesa artistului.",
+    "description": "Urcă 2–3 poze sau un video scurt din festival și primești un clip TikTok gata de postat, pe refrenul piesei SOS.",
     "category": "social",
     "rarity": "epic",
     "verification": "clip",
@@ -77,7 +77,7 @@
     ],
     "completions": 96,
     "done": false,
-    "artist": "Lil Uzi Vert"
+    "artist": "5GANG"
   },
   {
     "id": "q-golden-sunset",

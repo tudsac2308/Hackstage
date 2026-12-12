@@ -9,6 +9,7 @@ import { config } from "./config.js";
 import { realRoutes } from "./real.js";
 import { createRenderQueue } from "./render.js";
 import { mockRoutes } from "./routes.js";
+import { clipRoutes } from "./quests/clip.js";
 import { questsRoutes } from "./quests/routes.js";
 
 mkdirSync(config.dataDir, { recursive: true });
@@ -45,6 +46,7 @@ if (renderQueue) app.decorate("renderQueue", renderQueue);
 
 await app.register(config.mock ? mockRoutes : realRoutes);
 await app.register(questsRoutes); // Beach, Please! Quests, always live
+await app.register(clipRoutes); // clip quest -> HookLab render (needs API_MOCK=0)
 
 await app.listen({ port: config.port, host: "0.0.0.0" });
 app.log.info(`HookLab API on :${config.port} (mock=${config.mock}, data=${config.dataDir})`);

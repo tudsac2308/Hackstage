@@ -150,7 +150,8 @@ Erori: `{ "error": "mesaj în română" }` cu 400/401/404/409.
 | POST | `/api/claim` | `{station_id, token}` | `{completion: Completion, quest: Quest, player: Player}` |
 | POST | `/api/quests/:id/photo` | multipart `photo` | `{completion, quest, player}` (completion poate fi `rejected` cu `reason`) |
 | POST | `/api/quests/:id/code` | `{code}` | `{completion, quest, player}` |
-| POST | `/api/quests/:id/clip` | multipart `files[]` | `{completion, quest, player, project_id}` — clipul apare apoi în `/api/projects/:id/clips` (HookLab) |
+| POST | `/api/quests/:id/clip` | multipart, 1–6 fișiere (jpg/png/webp/mp4/mov), orice nume de câmp | `{completion, quest, player, project_id, clip: Clip}` — punctele se dau imediat; clipul (format HookLab, `docs/CONTRACTS.md`) vine prin evenimentul `clip`. Cere API-ul pornit cu `API_MOCK=0` (altfel 503). |
+| GET | `/api/clips` | — | `{player_id, quest_id, project_id, clip_id, notified, created_at, clip: Clip \| null}[]` — clipurile jucătorului |
 
 Reguli: un quest o dată per jucător; `max_completions` respectat; fereastra `starts_at/ends_at` respectată.
 QR rotativ: `token = HMAC-SHA256(station_secret, floor(now/30))` primele 10 caractere hex; se acceptă fereastra curentă și cea precedentă.
@@ -201,6 +202,7 @@ Parametru opțional `?web=http://<IP>:3000` = adresa aplicației de jucător (im
 | `flash` | `Quest` | toate ecranele (banner + vibrație) |
 | `duel` | `Duel` | `/duel/:id` (filtrează pe id) |
 | `player` | `Player` | ecranul jucătorului (filtrează pe id; după claim/premiu/duel) |
+| `clip` | `{player_id, project_id, clip: Clip}` | ecranul jucătorului (filtrează pe player_id); `clip.video_url` e MP4-ul gata (sau `status: "error"`) |
 
 ## 3. Brain (`services/brain`, :8000) — P3
 
