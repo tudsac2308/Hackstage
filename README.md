@@ -29,3 +29,19 @@ cd apps/render; npm install; npm run studio   # sau: npm run still
 ```
 
 La primul `npm install` în `apps/render`, npm 11 poate cere aprobarea scriptului lui esbuild: `npm install-scripts approve esbuild`.
+
+## Seed pentru demo
+Pre-procesează piesele de demo, ca galeria să fie plină chiar dacă randarea live e lentă.
+
+1. Pune fiecare piesă într-un folder `data/seed/<slug>/`:
+   - `song.mp3` (sau .wav/.m4a)
+   - poze/clipuri cu artistul (`*.jpg`, `*.png`, `*.mp4`, orice nume)
+   - opțional `meta.json`: `{"title": "Piesa", "artist": "Artist"}`
+   - opțional `lyrics.txt`
+2. Pornește API-ul cu `API_MOCK=0` (și brain-ul, pentru analiză reală).
+3. Rulează:
+```powershell
+cd apps/api; npm run seed                     # 15 concepte pe piesă
+cd apps/api; npm run seed -- --n 20 --only piesa-mea --force
+```
+Piesele deja procesate sunt sărite; `--force` le reface.
