@@ -126,16 +126,17 @@ Zonele (inspirate din ce există la NIBIRU):
 | `/staff` | confirmă quest de skill pentru un jucător scanat, marchează vouchere folosite | P1 |
 | `/admin` | Quest Master: descrii situația, AI propune quests flash, aprobi și publici | P1 |
 
-P1 lucrează în `apps/web/src/ops/` (doar cele 4 ecrane de operare), restul `apps/web` rămâne al lui P2.
-Ecranele P1 refolosesc componentele și stilul lui P2.
+Ecranele de operare (P1) sunt pagini statice servite de API la `http://<host>:4000/ops/` (`apps/api/public/ops/`),
+ca să nu depindă de starea `apps/web`. Tot `apps/web` rămâne al lui P2.
+QR-urile se generează din API: `GET /api/qr?data=...` (SVG), deci web-ul nu are nevoie de bibliotecă de QR.
 
 ## 7. Cine ce face
-**P1 (Claude Code) — `apps/api`, `apps/web/src/ops/`, integrarea HookLab**
+**P1 (Claude Code) — `apps/api` (inclusiv ecranele de operare din `apps/api/public/ops/`), integrarea HookLab**
 1. Contractele + fixture-urile (`docs/QUESTS_CONTRACTS.md`, `contracts/fixtures/quests/`). ← gata la H+5.5
 2. API cu stare în memorie: jucători, quests, claim QR rotativ, cod, staff, ledger, clasament, SSE.
 3. Dueluri trivia, premii, vouchere, Quest Master (proxy spre brain + publicare flash).
 4. Seed demo: 25 quests, 8 premii, 300 de jucători falși cu XP distribuit realist.
-5. Ecranele `/screen`, `/station/:id`, `/staff`, `/admin`.
+5. Ecranele `/ops/screen.html`, `/ops/station.html`, `/ops/staff.html`, `/ops/admin.html`. ← gata
 6. Quest de clip: upload poze/video → clip HookLab cu piesa artistului → puncte.
 
 **P2 (Claude Pro) — `apps/web` (ecranele de jucător)**

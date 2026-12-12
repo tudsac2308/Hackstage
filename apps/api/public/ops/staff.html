@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Staff · Beach, Please! Quests</title>
+<link rel="stylesheet" href="ops.css" />
+<style>
+  .tabs { display: flex; gap: 8px; margin: 18px 0; }
+  .tabs button { flex: 1; }
+  .tabs .secondary.active { border-color: var(--green); color: var(--green); }
+  .who { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  .who .av { font-size: 44px; }
+  .who b { font: 400 28px var(--head); text-transform: uppercase; }
+  .big { font: 400 40px var(--head); text-transform: uppercase; margin: 6px 0; }
+  .ok { color: var(--green); }
+  .bad { color: #ff3b3b; }
+  .stack > * + * { margin-top: 14px; }
+  .row { display: flex; gap: 10px; }
+  .row > :first-child { flex: 1; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="logo">Beach, Please! <b>Staff</b></div>
+  <div class="tabs">
+    <button class="btn secondary" data-tab="confirm">Confirmă quest</button>
+    <button class="btn secondary" data-tab="voucher">Voucher</button>
+  </div>
+
+  <section id="confirm" class="card stack" hidden>
+    <div>
+      <label>Jucător (ID sau link din QR-ul de profil)</label>
+      <div class="row"><input id="player" placeholder="p-7f3a…" autocomplete="off" /><button class="btn" id="find">Caută</button></div>
+      <div id="who"></div>
+    </div>
+    <div>
+      <label>Quest de skill</label>
+      <select id="quest"></select>
+    </div>
+    <button class="btn" id="confirmBtn" disabled>Confirmă și dă punctele</button>
+    <div id="confirmResult"></div>
+  </section>
+
+  <section id="voucher" class="card stack" hidden>
+    <div>
+      <label>Cod voucher</label>
+      <div class="row"><input id="code" placeholder="BP-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase" /><button class="btn" id="look">Verifică</button></div>
+    </div>
+    <div id="voucherInfo"></div>
+  </section>
+
+  <p class="muted" style="margin-top:24px;font-size:13px">PIN-ul se ține pe acest dispozitiv. <a href="#" id="changePin">Schimbă PIN-ul</a></p>
+</div>
+
+<script type="module">
+  import { api, askPin, param, esc, toast } from "./ops.js";
+
+  askPin();
+  document.getElementById("changePin").onclick = (e) => (e.preventDefault(), askPin(true));
+
+  // ---- tabs ----
+  function tab(name) {
+    for (const s of ["confirm", "voucher"]) document.getElementById(s).hidden = s !== name;
+    document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+  }
+  document.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => tab(b.dataset.tab)));
+
+  // ---- confirm skill quest ----
+  const qSel = document.getElementById("quest");
+  const quests = (await api("/api/quests")).filter((q) => q.verification === "staff");
+  qSel.innerHTML = quests.map((q) => `<option value="${q.id}">${esc(q.title)} · +${q.xp} XP</option>`).join("");
+
+  let player = null;
+  // Accepts a raw id or any URL carrying ?player=, ?vs= or /p/<id>
+  function parsePlayer(v) {
+    v = v.trim();
+    try {
+      const u = new URL(v);
+      return u.searchParams.get("player") || u.searchParams.get("vs") || u.pathname.split("/").filter(Boolean).pop();
+    } catch {
+      return v;
+    }
+  }
+  async function findPlayer() {
+    const id = parsePlayer(document.getElementById("player").value);
+    const who = document.getElementById("who");
+    player = null;
+    document.getElementById("confirmBtn").disabled = true;
+    if (!id) return;
+    try {
+      player = await api(`/api/players/${encodeURIComponent(id)}`);
+      who.innerHTML = `<div class="who"><span class="av">${esc(player.avatar)}</span><div><b>${esc(player.nickname)}</b>
+        <div class="muted">Nivel ${player.level} · ${player.xp} XP · locul ${player.rank_day} azi</div></div></div>`;
+      document.getElementById("confirmBtn").disabled = false;
+    } catch (e) {
+      who.innerHTML = `<p class="bad">${esc(e.message)}</p>`;
+    }
+  }
+  document.getElementById("find").onclick = findPlayer;
+  document.getElementById("player").onkeydown = (e) => e.key === "Enter" && findPlayer();
+
+  document.getElementById("confirmBtn").onclick = async () => {
+    const out = document.getElementById("confirmResult");
+    try {
+      const r = await api("/api/staff/confirm", { method: "POST", body: { player_id: player.id, quest_id: qSel.value } });
+      out.innerHTML = `<div class="big ok">+${r.completion.xp} XP · +${r.completion.shells} scoici</div>
+        <p>${esc(r.player.nickname)} a terminat „${esc(r.quest.title)}”. Acum e pe locul ${r.player.rank_day}.</p>`;
+      toast("Quest confirmat");
+      navigator.vibrate?.(80);
+    } catch (e) {
+      out.innerHTML = `<p class="bad">${esc(e.message)}</p>`;
+    }
+  };
+
+  // ---- vouchers ----
+  async function lookVoucher() {
+    const code = document.getElementById("code").value.trim().toUpperCase();
+    const box = document.getElementById("voucherInfo");
+    if (!code) return;
+    try {
+      const v = await api(`/api/vouchers/${encodeURIComponent(code)}`);
+      const used = v.status === "used";
+      box.innerHTML = `<div class="big ${used ? "bad" : "ok"}">${used ? "Deja folosit" : "Valid"}</div>
+        <p><b>${esc(v.reward_name)}</b><br><span class="muted">${esc(v.player?.avatar ?? "")} ${esc(v.player?.nickname ?? "")} · ${esc(v.code)}</span></p>
+        ${used ? `<p class="muted">Folosit la ${new Date(v.used_at).toLocaleString("ro-RO")}</p>` : `<button class="btn" id="use">Dă premiul și marchează folosit</button>`}`;
+      document.getElementById("use")?.addEventListener("click", async () => {
+        try {
+          await api(`/api/vouchers/${encodeURIComponent(code)}/use`, { method: "POST" });
+          toast("Premiu dat");
+          navigator.vibrate?.(80);
+          lookVoucher();
+        } catch (e) {
+          toast(e.message, "err");
+        }
+      });
+    } catch (e) {
+      box.innerHTML = `<p class="bad">${esc(e.message)}</p>`;
+    }
+  }
+  document.getElementById("look").onclick = lookVoucher;
+  document.getElementById("code").onkeydown = (e) => e.key === "Enter" && lookVoucher();
+
+  // ---- deep links from QR codes: ?v=CODE or ?player=ID ----
+  if (param("v")) {
+    tab("voucher");
+    document.getElementById("code").value = param("v");
+    lookVoucher();
+  } else {
+    tab("confirm");
+    if (param("player")) {
+      document.getElementById("player").value = param("player");
+      findPlayer();
+    }
+  }
+</script>
+</body>
+</html>

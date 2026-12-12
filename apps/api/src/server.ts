@@ -3,6 +3,8 @@ import multipart from "@fastify/multipart";
 import fastifyStatic from "@fastify/static";
 import Fastify from "fastify";
 import { mkdirSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { config } from "./config.js";
 import { realRoutes } from "./real.js";
 import { createRenderQueue } from "./render.js";
@@ -23,6 +25,13 @@ await app.register(fastifyStatic, { root: config.assetsDir, prefix: "/files/asse
 await app.register(fastifyStatic, {
   root: config.dataDir,
   prefix: "/files/",
+  decorateReply: false,
+});
+
+// Operations screens for the Quests demo (big screen, station QR, staff, admin): /ops/*.html
+await app.register(fastifyStatic, {
+  root: resolve(dirname(fileURLToPath(import.meta.url)), "../public/ops"),
+  prefix: "/ops/",
   decorateReply: false,
 });
 
