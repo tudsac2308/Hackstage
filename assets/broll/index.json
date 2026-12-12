@@ -1,0 +1,84 @@
+[
+  {
+    "id": "broll_vibe_clip_01",
+    "file": "assets/broll/broll_vibe_clip_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "muzică",
+      "vibe",
+      "vertical",
+      "estetic"
+    ],
+    "duration": 7,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_rain_reflection_01",
+    "file": "assets/broll/broll_vibe_rain_reflection_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "noapte",
+      "ploaie",
+      "strada",
+      "cyberpunk",
+      "reflexie"
+    ],
+    "duration": 6.3,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_car_night_01",
+    "file": "assets/broll/broll_vibe_car_night_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "noapte",
+      "oras",
+      "masina",
+      "geam",
+      "iluminat"
+    ],
+    "duration": 7,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_sunset_beach_01",
+    "file": "assets/broll/broll_vibe_sunset_beach_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "apus",
+      "mare",
+      "plaja",
+      "valuri",
+      "liniște"
+    ],
+    "duration": 7,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_sea_sunset_waves_01",
+    "file": "assets/broll/broll_vibe_sea_sunset_waves_01.mp4",
+    "kind": "broll",
+    "tags": [
+      "mare",
+      "valuri",
+      "apus",
+      "plaja",
+      "liniste"
+    ],
+    "duration": 7,
+    "source": "other"
+  },
+  {
+    "id": "broll_vibe_clip_02",
+    "file": "assets/broll/broll_vibe_clip_02.mp4",
+    "kind": "broll",
+    "tags": [
+      "muzică",
+      "vibe",
+      "vertical",
+      "estetic"
+    ],
+    "duration": 6.97,
+    "source": "other"
+  }
+]
