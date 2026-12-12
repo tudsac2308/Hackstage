@@ -169,6 +169,11 @@ QR-urile se generează din API: `GET /api/qr?data=...` (SVG), deci web-ul nu are
 Nu se taie: bucla de bază, verificarea foto cu AI, clasamentul live pe ecranul mare, caruselul de zone + modul quest cu Nibi.
 
 ## 9. Demo (3 minute, juriul joacă)
+
+**Pornire:** din `apps/api`, `npm run demo -- --reset --sim` pornește brain + API + web, plus simulatorul,
+și afișează adresele pentru telefon, proiector (`/ops/screen.html`), Quest Master (`/ops/admin.html`) și totemuri (`/ops/station.html`).
+Laptopul și telefoanele trebuie să fie pe același Wi-Fi/hotspot.
+
 1. **Cârlig (15 s)**: „155.000 de oameni într-o zi. Fiecare are telefonul în mână. Noi îl facem controller.”
 2. **Juriul intră (30 s)**: QR pe ecran → pseudonim → un jurat scanează QR-ul rotativ de pe „totem”;
    numele lui urcă în clasamentul de pe proiector.

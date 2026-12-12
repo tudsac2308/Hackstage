@@ -2,6 +2,17 @@
 
 Urci o piesă și primești în 2 minute zeci de clipuri UGC gata de TikTok/Reels. HookLab învață din views ce merge și generează valul următor.
 
+## Beach, Please! Quests: demo într-o comandă
+
+```powershell
+cd apps/api
+npm install
+npm run demo -- --reset --sim
+```
+
+Pornește brain (:8000), API (:4000) și aplicația de jucător (:3000), apoi afișează adresele pentru telefoane și ecranele de operare.
+Planul e în `docs/QUESTS_PLAN.md`, iar contractele în `docs/QUESTS_CONTRACTS.md`.
+
 ## Start rapid pentru echipă
 1. Citește [docs/PLAN.md](docs/PLAN.md): ce construim, MVP, timeline, demo.
 2. Citește [docs/TEAM.md](docs/TEAM.md): cine ce face.
