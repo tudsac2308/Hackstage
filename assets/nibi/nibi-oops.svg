@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" role="img" aria-label="Nibi mascot - oops">
+  <defs>
+    <radialGradient id="nibiSkinOops" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#B8FF9E"/>
+      <stop offset="50%" stop-color="#69F542"/>
+      <stop offset="100%" stop-color="#00B834"/>
+    </radialGradient>
+    <radialGradient id="nibiGlowOops" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FACC15" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#00FF00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lensOops" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A2421"/>
+      <stop offset="55%" stop-color="#070A0D"/>
+      <stop offset="100%" stop-color="#132A1C"/>
+    </linearGradient>
+    <linearGradient id="hoodieOops" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#181F26"/>
+      <stop offset="100%" stop-color="#090C10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle warm-neon halo & shadow -->
+  <circle cx="122" cy="120" r="94" fill="url(#nibiGlowOops)"/>
+  <ellipse cx="124" cy="236" rx="52" ry="10" fill="#00FF00" fill-opacity="0.18"/>
+
+  <!-- Floating neon question mark badge -->
+  <g transform="translate(202 52) rotate(10)">
+    <circle cx="0" cy="0" r="22" fill="#0A0E12" stroke="#FACC15" stroke-width="3.5"/>
+    <path d="M-6 -6 C-6 -12, 6 -12, 6 -5 C6 0, 0 1, 0 6" stroke="#FACC15" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <circle cx="0" cy="13" r="2.6" fill="#00FF00"/>
+  </g>
+
+  <!-- Left arm scratching head -->
+  <path d="M84 166 C56 154, 46 124, 62 94" stroke="#05070A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M84 166 C56 154, 46 124, 62 94" stroke="url(#nibiSkinOops)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="64" cy="88" r="9" fill="#74F94D" stroke="#05070A" stroke-width="3.5"/>
+
+  <!-- Right arm out in shrug + festival wristband -->
+  <path d="M168 168 C186 174, 198 186, 206 196" stroke="#05070A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M168 168 C186 174, 198 186, 206 196" stroke="url(#nibiSkinOops)" stroke-width="10" stroke-linecap="round"/>
+  <g transform="translate(194 184) rotate(42)">
+    <rect x="-8" y="-5" width="16" height="10" rx="3" fill="#FF2E93" stroke="#05070A" stroke-width="2.5"/>
+    <line x1="-6" y1="0" x2="6" y2="0" stroke="#00FF00" stroke-width="2.5"/>
+  </g>
+
+  <!-- Torso / Hoodie -->
+  <path d="M80 158 C80 148, 168 148, 168 158 L174 214 C174 224, 162 230, 124 230 C86 230, 74 224, 74 214 Z" fill="url(#hoodieOops)" stroke="#05070A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M94 156 C108 168, 140 168, 154 156" stroke="#00FF00" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="124" cy="190" r="11" fill="#00FF00"/>
+  <ellipse cx="124" cy="190" rx="22" ry="6" transform="rotate(-16 124 190)" stroke="#74F94D" stroke-width="3" fill="none"/>
+  <circle cx="120" cy="187" r="2.5" fill="#05070A"/>
+
+  <!-- Feet -->
+  <ellipse cx="102" cy="228" rx="15" ry="9" fill="#0A0E12" stroke="#00FF00" stroke-width="3"/>
+  <ellipse cx="146" cy="228" rx="15" ry="9" fill="#0A0E12" stroke="#00FF00" stroke-width="3"/>
+
+  <!-- Tilted Head Group -->
+  <g transform="rotate(-9 124 112)">
+    <!-- Droopy left antenna & perked right antenna -->
+    <path d="M94 64 C80 48, 66 54, 58 60" stroke="#05070A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M94 64 C80 48, 66 54, 58 60" stroke="#5BF036" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="56" cy="61" r="9.5" fill="#00FF00" stroke="#05070A" stroke-width="4"/>
+
+    <path d="M154 62 C164 42, 174 34, 180 28" stroke="#05070A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M154 62 C164 42, 174 34, 180 28" stroke="#5BF036" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="182" cy="26" r="9.5" fill="#00FF00" stroke="#05070A" stroke-width="4"/>
+
+    <!-- Alien Head -->
+    <path d="M124 46 C170 46, 194 76, 188 114 C183 144, 154 164, 124 164 C94 164, 65 144, 60 114 C54 76, 78 46, 124 46 Z" fill="url(#nibiSkinOops)" stroke="#05070A" stroke-width="5.5" stroke-linejoin="round"/>
+    <ellipse cx="102" cy="68" rx="17" ry="7.5" transform="rotate(-18 102 68)" fill="#E2FFD6" fill-opacity="0.6"/>
+
+    <!-- Curious wide alien eye peeking over tilted sunglasses -->
+    <ellipse cx="152" cy="92" rx="11" ry="13" fill="#05070A"/>
+    <circle cx="155" cy="87" r="4" fill="#FFFFFF"/>
+    <circle cx="149" cy="96" r="2" fill="#00FF00"/>
+
+    <!-- Slightly askew sunglasses -->
+    <g transform="translate(0 7) rotate(6 124 104)">
+      <path d="M58 99 L68 98 M190 99 L180 98" stroke="#05070A" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M66 94 C68 86, 114 86, 118 96 C119 114, 104 124, 86 122 C70 120, 64 108, 66 94 Z" fill="url(#lensOops)" stroke="#05070A" stroke-width="4.5"/>
+      <path d="M182 94 C180 86, 134 86, 130 96 C129 114, 144 124, 162 122 C178 120, 184 108, 182 94 Z" fill="url(#lensOops)" stroke="#05070A" stroke-width="4.5"/>
+      <path d="M117 97 Q124 93 131 97" stroke="#00FF00" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M78 114 L96 92" stroke="#00FF00" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.8"/>
+      <path d="M144 114 L162 92" stroke="#00FF00" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.8"/>
+    </g>
+
+    <!-- Wavy "hmm / oops" mouth -->
+    <path d="M108 140 Q116 134 124 140 T140 140" stroke="#05070A" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>
