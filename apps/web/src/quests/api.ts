@@ -4,7 +4,7 @@
 // VITE_MOCK=1 -> fixtures only; VITE_MOCK=0 -> API only; unset -> API, and fall
 // back to fixtures if the API is down.
 import { ApiError, mock } from './mock';
-import type { CompletionResult, FeedItem, Leaderboard, Me, Player, Quest, Zone } from './types';
+import type { ClipRecord, CompletionResult, Duel, FeedItem, Leaderboard, Me, Player, Quest, Reward, Voucher, Zone } from './types';
 
 export { ApiError };
 
@@ -22,7 +22,9 @@ export function getMode(): Mode {
 
 export function onModeChange(fn: (m: Mode) => void) {
   listeners.add(fn);
-  return () => listeners.delete(fn);
+  return () => {
+    listeners.delete(fn);
+  };
 }
 
 function fallBackToMock() {
@@ -143,6 +145,43 @@ export const api = {
     call<Leaderboard>(() => http(`/api/leaderboard?scope=${scope}`), () => mock.leaderboard(getPlayerId())),
 
   feed: () => call<FeedItem[]>(() => http('/api/feed'), () => mock.feed()),
+
+  player: (id: string) =>
+    call<Player>(() => http(`/api/players/${encodeURIComponent(id)}`), () => mock.player(id)),
+
+  rewards: () => call<Reward[]>(() => http('/api/rewards'), () => mock.rewards()),
+
+  vouchers: () => call<Voucher[]>(() => http('/api/vouchers'), () => mock.vouchers(getPlayerId())),
+
+  redeem: (rewardId: string) =>
+    call<{ voucher: Voucher; player: Player }>(
+      () => http(`/api/rewards/${encodeURIComponent(rewardId)}/redeem`, { method: 'POST' }),
+      () => mock.redeem(getPlayerId(), rewardId),
+    ),
+
+  duels: () => call<Duel[]>(() => http('/api/duels?mine=1'), () => mock.duels(getPlayerId())),
+
+  duel: (id: string) => call<Duel>(() => http(`/api/duels/${encodeURIComponent(id)}`), () => mock.duel(id)),
+
+  createDuel: (opponent_id: string, stake: number) =>
+    call<Duel>(
+      () => http('/api/duels', { method: 'POST', body: json({ opponent_id, stake }) }),
+      () => mock.createDuel(getPlayerId(), opponent_id, stake),
+    ),
+
+  acceptDuel: (id: string) =>
+    call<Duel>(() => http(`/api/duels/${encodeURIComponent(id)}/accept`, { method: 'POST' }), () => mock.duel(id)),
+
+  declineDuel: (id: string) =>
+    call<Duel>(() => http(`/api/duels/${encodeURIComponent(id)}/decline`, { method: 'POST' }), () => mock.duel(id)),
+
+  answerDuel: (id: string, index: number, choice: number) =>
+    call<{ correct: boolean; duel: Duel }>(
+      () => http(`/api/duels/${encodeURIComponent(id)}/answer`, { method: 'POST', body: json({ index, choice }) }),
+      () => mock.answerDuel(getPlayerId(), id, index, choice),
+    ),
+
+  clips: () => call<ClipRecord[]>(() => http('/api/clips'), () => mock.clips(getPlayerId())),
 
   // Fixture mode only: completes a qr/staff quest without the station or staff phone.
   simulate: (id: string) => mock.simulate(getPlayerId(), id),

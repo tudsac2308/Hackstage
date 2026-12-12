@@ -4,8 +4,16 @@ import zonesFixture from '@fixtures/zones.json';
 import questsFixture from '@fixtures/quests.json';
 import leaderboardFixture from '@fixtures/leaderboard.json';
 import feedFixture from '@fixtures/feed.json';
+import rewardsFixture from '@fixtures/rewards.json';
+import duelFixture from '@fixtures/duel.json';
 import type {
+  Clip,
+  ClipRecord,
   CompletionResult,
+  Duel,
+  DuelSide,
+  Reward,
+  Voucher,
   FeedItem,
   Leaderboard,
   Me,
@@ -25,10 +33,24 @@ export class ApiError extends Error {
 const KEY = 'bpq-mock-v1';
 const FLASH_MINUTES = 15;
 
+type MockDuel = Duel & { correct: number[] };
+
 interface MockState {
   player: Me | null;
   extraCompletions: Record<string, number>;
   flashBase: number; // ms epoch when the fixture flash quest "started"
+  vouchers?: Voucher[];
+  stockUsed?: Record<string, number>;
+  duels?: Record<string, MockDuel>;
+}
+
+const mockClips: ClipRecord[] = [];
+
+// Answers to the fixture trivia (the API keeps these server-side).
+const TRIVIA_ANSWERS = [1, 1, 2, 0, 1];
+
+function live(name: string, data: unknown) {
+  window.dispatchEvent(new CustomEvent(`bpq:${name}`, { detail: data }));
 }
 
 function load(): MockState {
@@ -224,8 +246,24 @@ export const mock = {
   },
 
   async clip(playerId: string | null, questId: string): Promise<CompletionResult> {
-    await wait(1800);
-    return { ...complete(playerId, findQuest(questId), true, 'Clipul tău e în lucru.'), project_id: 'demo01' };
+    await wait(1200);
+    const r = complete(playerId, findQuest(questId), true, 'Am primit materialele. Montez clipul acum!');
+    const clip: Clip = { id: `c-${Math.random().toString(16).slice(2, 6)}`, project_id: 'demo01', status: 'rendering', progress: 0.1 };
+    mockClips.unshift({ player_id: r.player.id, quest_id: questId, project_id: 'demo01', clip_id: clip.id, created_at: new Date().toISOString(), clip });
+    // No renderer in fixture mode: pretend it finishes in a few seconds.
+    [0.45, 0.8].forEach((progress, i) =>
+      setTimeout(() => live('clip', { player_id: r.player.id, project_id: 'demo01', clip: { ...clip, progress } }), 1500 * (i + 1)),
+    );
+    setTimeout(() => {
+      const done: Clip = { ...clip, status: 'done', progress: 1 };
+      mockClips[0] = { ...mockClips[0], clip: done };
+      live('clip', { player_id: r.player.id, project_id: 'demo01', clip: done });
+    }, 5000);
+    return { ...r, project_id: 'demo01', clip };
+  },
+
+  async clips(playerId: string | null): Promise<ClipRecord[]> {
+    return mockClips.filter((c) => c.player_id === playerId);
   },
 
   // Demo-only shortcut: stands in for the staff phone or the station QR.
@@ -239,11 +277,137 @@ export const mock = {
     const p = state.player?.id === playerId ? state.player : null;
     if (!p) return lb;
     const me = { rank: p.rank_day, player_id: p.id, nickname: p.nickname, avatar: p.avatar, xp: p.xp };
-    return { ...lb, me };
+    const others = lb.top.filter((e) => e.xp > p.xp);
+    if (others.length < lb.top.length) {
+      // I made the visible top: insert me and re-rank.
+      const top = [...lb.top, me].sort((x, y) => y.xp - x.xp).slice(0, lb.top.length).map((e, i) => ({ ...e, rank: i + 1 }));
+      return { ...lb, top, me: top.find((e) => e.player_id === p.id), around_me: undefined };
+    }
+    const around = [
+      { ...me, rank: me.rank - 1, player_id: 'p-up', nickname: 'Sami', avatar: '🐙', xp: me.xp + 25 },
+      me,
+      { ...me, rank: me.rank + 1, player_id: 'p-down', nickname: 'Irina', avatar: '🌸', xp: Math.max(0, me.xp - 20) },
+    ];
+    return { ...lb, me, around_me: around };
   },
 
   async feed(): Promise<FeedItem[]> {
     return feedFixture as FeedItem[];
+  },
+
+  async player(id: string): Promise<Player> {
+    if (state.player?.id === id) return publicPlayer(state.player);
+    const lb = leaderboardFixture as Leaderboard;
+    const e = [...lb.top, ...(lb.around_me ?? [])].find((x) => x.player_id === id);
+    if (!e) throw new ApiError(404, 'Jucătorul nu există.');
+    return {
+      id: e.player_id,
+      nickname: e.nickname,
+      avatar: e.avatar,
+      xp: e.xp,
+      shells: 0,
+      level: levelFor(e.xp),
+      rank_day: e.rank,
+      rank_all: e.rank * 3,
+      created_at: new Date().toISOString(),
+    };
+  },
+
+  async rewards(): Promise<Reward[]> {
+    const used = state.stockUsed ?? {};
+    return (rewardsFixture as Reward[]).map((r) => ({ ...r, stock: Math.max(0, r.stock - (used[r.id] ?? 0)) }));
+  },
+
+  async vouchers(playerId: string | null): Promise<Voucher[]> {
+    return (state.vouchers ?? []).filter((v) => v.player_id === playerId);
+  },
+
+  async redeem(playerId: string | null, rewardId: string): Promise<{ voucher: Voucher; player: Player }> {
+    await wait(500);
+    const p = requirePlayer(playerId);
+    const r = (await mock.rewards()).find((x) => x.id === rewardId);
+    if (!r) throw new ApiError(404, 'Premiul nu există.');
+    if (r.tier !== 'shop') throw new ApiError(409, 'Premiul ăsta nu se cumpără, se câștigă.');
+    if (r.stock <= 0) throw new ApiError(409, 'S-a terminat stocul. Revino la următorul drop!');
+    if (p.shells < r.cost) throw new ApiError(409, `Îți mai trebuie ${r.cost - p.shells} scoici.`);
+    p.shells -= r.cost;
+    state.stockUsed = { ...(state.stockUsed ?? {}), [r.id]: (state.stockUsed?.[r.id] ?? 0) + 1 };
+    const part = () => Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, 'X');
+    const voucher: Voucher = {
+      code: `BP-${part()}-${part()}`,
+      reward_id: r.id,
+      reward_name: r.name,
+      player_id: p.id,
+      status: 'issued',
+      created_at: new Date().toISOString(),
+    };
+    state.vouchers = [voucher, ...(state.vouchers ?? [])];
+    save();
+    return { voucher, player: publicPlayer(p) };
+  },
+
+  async duels(playerId: string | null): Promise<Duel[]> {
+    return Object.values(state.duels ?? {})
+      .filter((d) => d.challenger.id === playerId || d.opponent.id === playerId)
+      .map(publicDuel)
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  },
+
+  async duel(id: string): Promise<Duel> {
+    const d = state.duels?.[id];
+    if (!d) throw new ApiError(404, 'Duelul nu există.');
+    return publicDuel(d);
+  },
+
+  // Fixture duels: the opponent is a bot that accepts and answers on its own.
+  async createDuel(playerId: string | null, opponentId: string, stake: number): Promise<Duel> {
+    await wait(300);
+    const p = requirePlayer(playerId);
+    if (opponentId === p.id) throw new ApiError(400, 'Nu te poți provoca singur.');
+    if (stake > p.shells) throw new ApiError(409, 'Nu ai destule scoici pentru miza asta.');
+    const opp = await mock.player(opponentId);
+    const me: DuelSide = { id: p.id, nickname: p.nickname, avatar: p.avatar };
+    const them: DuelSide = { id: opp.id, nickname: opp.nickname, avatar: opp.avatar };
+    const qs = (duelFixture as Duel).questions;
+    const d: MockDuel = {
+      id: `d-${Math.random().toString(16).slice(2, 6)}`,
+      challenger: me,
+      opponent: them,
+      stake,
+      status: 'pending',
+      questions: qs,
+      answers: { [me.id]: qs.map(() => null), [them.id]: qs.map(() => null) },
+      scores: { [me.id]: 0, [them.id]: 0 },
+      created_at: new Date().toISOString(),
+      correct: TRIVIA_ANSWERS,
+    };
+    p.shells -= stake;
+    state.duels = { ...(state.duels ?? {}), [d.id]: d };
+    save();
+    live('player', publicPlayer(p));
+    setTimeout(() => {
+      d.status = 'active';
+      save();
+      live('duel', publicDuel(d));
+      qs.forEach((_, i) =>
+        setTimeout(() => {
+          if (d.status !== 'active') return;
+          const choice = Math.random() < 0.6 ? d.correct[i] : (d.correct[i] + 1) % 4;
+          answer(d, them.id, i, choice);
+        }, (i + 1) * 2600 + Math.random() * 1200),
+      );
+    }, 1500);
+    return publicDuel(d);
+  },
+
+  async answerDuel(playerId: string | null, id: string, index: number, choice: number) {
+    const d = state.duels?.[id];
+    if (!d) throw new ApiError(404, 'Duelul nu există.');
+    if (d.status !== 'active') throw new ApiError(409, 'Duelul nu e activ.');
+    const p = requirePlayer(playerId);
+    if (d.answers[p.id]?.[index] !== null) throw new ApiError(409, 'Ai răspuns deja la întrebarea asta.');
+    const correct = answer(d, p.id, index, choice);
+    return { correct, duel: publicDuel(d) };
   },
 
   reset() {
@@ -251,3 +415,32 @@ export const mock = {
     save();
   },
 };
+
+function publicDuel(d: MockDuel): Duel {
+  const { correct: _correct, ...rest } = d;
+  return JSON.parse(JSON.stringify(rest));
+}
+
+function answer(d: MockDuel, who: string, index: number, choice: number): boolean {
+  d.answers[who][index] = choice;
+  const correct = d.correct[index] === choice;
+  if (correct) d.scores[who] += 1;
+  const finished = Object.values(d.answers).every((a) => a.every((x) => x !== null));
+  if (finished) {
+    d.status = 'done';
+    const [a, b] = [d.challenger.id, d.opponent.id];
+    d.winner_id = d.scores[a] === d.scores[b] ? null : d.scores[a] > d.scores[b] ? a : b;
+    const p = state.player;
+    if (p && (p.id === a || p.id === b)) {
+      if (d.winner_id === p.id) {
+        p.shells += d.stake * 2;
+        p.xp += 30;
+        p.level = levelFor(p.xp);
+      } else if (d.winner_id === null) p.shells += d.stake;
+      live('player', publicPlayer(p));
+    }
+  }
+  save();
+  live('duel', publicDuel(d));
+  return correct;
+}

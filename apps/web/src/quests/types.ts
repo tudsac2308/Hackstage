@@ -72,6 +72,7 @@ export interface CompletionResult {
   quest: Quest;
   player: Player;
   project_id?: string;
+  clip?: Clip;
 }
 
 export interface LeaderboardEntry {
@@ -115,4 +116,58 @@ export interface Voucher {
   status: 'issued' | 'used';
   created_at: string;
   used_at?: string;
+}
+
+export interface TriviaQuestion {
+  q: string;
+  options: string[];
+}
+
+export interface DuelSide {
+  id: string;
+  nickname: string;
+  avatar: string;
+}
+
+export interface Duel {
+  id: string;
+  challenger: DuelSide;
+  opponent: DuelSide;
+  stake: number;
+  status: 'pending' | 'active' | 'done' | 'declined';
+  questions: TriviaQuestion[];
+  answers: Record<string, (number | null)[]>;
+  scores: Record<string, number>;
+  winner_id?: string | null;
+  created_at: string;
+}
+
+/** HookLab clip (docs/CONTRACTS.md); the quest of type "clip" produces one. */
+export interface Clip {
+  id: string;
+  concept_id?: string;
+  project_id: string;
+  status: 'queued' | 'rendering' | 'done' | 'error';
+  progress: number;
+  video_url?: string;
+  thumb_url?: string;
+  error?: string;
+}
+
+/** GET /api/clips */
+export interface ClipRecord {
+  player_id: string;
+  quest_id: string;
+  project_id: string;
+  clip_id: string;
+  notified?: boolean;
+  created_at: string;
+  clip: Clip | null;
+}
+
+/** SSE "clip" */
+export interface ClipEvent {
+  player_id: string;
+  project_id: string;
+  clip: Clip;
 }

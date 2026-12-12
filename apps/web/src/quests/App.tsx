@@ -10,6 +10,11 @@ import { ZoneScreen } from './screens/ZoneScreen';
 import { QuestMode } from './screens/QuestMode';
 import { Claim } from './screens/Claim';
 import { ComingSoon, MeScreen } from './screens/Placeholders';
+import { LeaderboardScreen } from './screens/LeaderboardScreen';
+import { ShopScreen } from './screens/ShopScreen';
+import { DuelHub, DuelNew, DuelRoom } from './screens/DuelScreens';
+import { ClipToast, InviteToast } from './InviteToast';
+import { LevelUp } from './LevelUp';
 
 // P1's operator screens live in src/ops/ (Screen.tsx, Station.tsx, Staff.tsx, Admin.tsx),
 // each with a default export. They are picked up automatically when the files exist.
@@ -73,9 +78,11 @@ function PlayerRoutes({ path, signedIn }: { path: string; signedIn: boolean }) {
   if ((p = match('/zone/:id', path))) return <ZoneScreen key={p.id} id={p.id} />;
   if ((p = match('/quest/:id', path))) return <QuestMode key={p.id} id={p.id} />;
   if (path === '/me') return <MeScreen />;
-  if (path.startsWith('/leaderboard')) return <ComingSoon title="Clasament" line="Clasamentul live vine diseară." />;
-  if (path.startsWith('/duel')) return <ComingSoon title="Duel" line="Duelurile trivia vin diseară." />;
-  if (path.startsWith('/shop')) return <ComingSoon title="Shop" line="Premiile și voucherele vin diseară." />;
+  if (path === '/leaderboard') return <LeaderboardScreen />;
+  if (path === '/shop') return <ShopScreen />;
+  if (path === '/duel') return <DuelHub />;
+  if (path === '/duel/new') return <DuelNew />;
+  if ((p = match('/duel/:id', path))) return <DuelRoom key={p.id} id={p.id} />;
   return <ComingSoon title="404" line="Pagina asta nu există." />;
 }
 
@@ -86,6 +93,9 @@ export default function QuestsApp() {
         <LayoutGroup>
           <Routes />
         </LayoutGroup>
+        <InviteToast />
+        <ClipToast />
+        <LevelUp />
       </div>
     </GameProvider>
   );

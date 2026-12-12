@@ -6,6 +6,7 @@ import { useGame } from '../game';
 import { Nibi } from '../Nibi';
 import { Qr, staffUrlFor } from '../Qr';
 import { QuestResult } from '../QuestResult';
+import { ClipPanel } from '../ClipPanel';
 import { back, navigate } from '../router';
 import type { CompletionResult, Quest } from '../types';
 import { RARITY, RarityPill, RewardChips, SHELL, Spinner, useCountdown, VERIFY } from '../ui';
@@ -149,6 +150,11 @@ export function QuestMode({ id }: { id: string }) {
             }}
             secondaryLabel="Harta"
             onSecondary={() => navigate(zone ? `/home?zone=${zone.id}` : '/home', { replace: true })}
+            extra={
+              quest.verification === 'clip' && result.completion.status === 'approved' ? (
+                <ClipPanel initial={result.clip} projectId={result.project_id} />
+              ) : undefined
+            }
           />
         ) : (
           <>
@@ -425,7 +431,7 @@ function Verify({
 
   if (quest.verification === 'clip') {
     const onFiles = (e: ChangeEvent<HTMLInputElement>) => {
-      const files = Array.from(e.target.files ?? []);
+      const files = Array.from(e.target.files ?? []).slice(0, 6);
       e.target.value = '';
       if (files.length) run(() => api.clip(quest.id, files));
     };
@@ -435,7 +441,9 @@ function Verify({
         <button onClick={() => fileRef.current?.click()} disabled={busy} className="btn-neon w-full py-4 text-2xl">
           {busy ? <Spinner className="h-6 w-6 border-black/30 border-t-black" /> : <><Clapperboard className="h-6 w-6" /> Urcă poze sau video</>}
         </button>
-        {quest.artist && <p className="mt-2 text-center text-xs text-white/50">Clipul iese cu piesa lui {quest.artist}.</p>}
+        <p className="mt-2 text-center text-xs text-white/50">
+          1–6 poze sau video scurte{quest.artist ? `. Clipul iese cu piesa lui ${quest.artist}` : ''}.
+        </p>
       </div>
     );
   }

@@ -1,7 +1,7 @@
 // Shared player state: who I am, zones, quests, the live flash quest, SSE.
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { api, ApiError, getMode, getPlayerId, onModeChange, setPlayerId } from './api';
-import type { CompletionResult, FeedItem, Me, Player, Quest, Zone } from './types';
+import type { ClipEvent, CompletionResult, Duel, FeedItem, Me, Player, Quest, Zone } from './types';
 
 interface Game {
   ready: boolean;
@@ -11,6 +11,10 @@ interface Game {
   quests: Quest[];
   flash: Quest | null;
   feed: FeedItem[];
+  invite: Duel | null;
+  dismissInvite: () => void;
+  clipReady: ClipEvent | null;
+  dismissClip: () => void;
   signIn: (p: Player) => Promise<void>;
   signOut: () => void;
   refresh: () => Promise<void>;
@@ -31,6 +35,24 @@ export function isActiveFlash(q: Quest, now = Date.now()) {
   if (q.ends_at && Date.parse(q.ends_at) <= now) return false;
   if (q.max_completions && q.completions >= q.max_completions) return false;
   return true;
+}
+
+const LIVE_EVENTS = ['leaderboard', 'feed', 'flash', 'duel', 'player', 'clip'] as const;
+export type LiveEvent = (typeof LIVE_EVENTS)[number];
+
+/** Fixture mode and the SSE stream both publish here, so screens listen in one way. */
+export function publishLive(name: LiveEvent, data: unknown) {
+  window.dispatchEvent(new CustomEvent(`bpq:${name}`, { detail: data }));
+}
+
+export function useLive<T>(name: LiveEvent, fn: (data: T) => void) {
+  const ref = useRef(fn);
+  ref.current = fn;
+  useEffect(() => {
+    const h = (e: Event) => ref.current((e as CustomEvent<T>).detail);
+    window.addEventListener(`bpq:${name}`, h);
+    return () => window.removeEventListener(`bpq:${name}`, h);
+  }, [name]);
 }
 
 export function vibrate(pattern: number | number[]) {
@@ -95,34 +117,52 @@ export function GameProvider({ children }: { children: ReactNode }) {
     api.feed().then(setFeed).catch(() => undefined);
   }, [mode]);
 
-  // Live events from the API (not in fixture mode).
+  // Live events from the API: re-published on window (fixture mode publishes directly).
   useEffect(() => {
     if (mode !== 'api' || typeof EventSource === 'undefined') return;
     const es = new EventSource('/api/events');
-    const parse = <T,>(e: MessageEvent): T | null => {
-      try {
-        return JSON.parse(e.data) as T;
-      } catch {
-        return null;
-      }
-    };
-    es.addEventListener('flash', (e) => {
-      const q = parse<Quest>(e as MessageEvent);
-      if (!q) return;
-      setQuests((qs) => [q, ...qs.filter((x) => x.id !== q.id)]);
-      vibrate([200, 80, 200]);
-    });
-    es.addEventListener('player', (e) => {
-      const p = parse<Player>(e as MessageEvent);
-      if (!p) return;
-      setPlayer((me) => (me && me.id === p.id ? { ...me, ...p } : me));
-    });
-    es.addEventListener('feed', (e) => {
-      const f = parse<FeedItem>(e as MessageEvent);
-      if (f) setFeed((items) => [f, ...items].slice(0, 30));
-    });
+    for (const name of LIVE_EVENTS) {
+      es.addEventListener(name, (e) => {
+        try {
+          publishLive(name, JSON.parse((e as MessageEvent).data));
+        } catch {
+          /* ignore malformed event */
+        }
+      });
+    }
     return () => es.close();
   }, [mode]);
+
+  useLive<Quest>('flash', (q) => {
+    setQuests((qs) => [q, ...qs.filter((x) => x.id !== q.id)]);
+    vibrate([200, 80, 200]);
+  });
+  useLive<Player>('player', (p) => {
+    setPlayer((me) => (me && me.id === p.id ? { ...me, ...p } : me));
+  });
+  useLive<FeedItem>('feed', (f) => setFeed((items) => [f, ...items].slice(0, 30)));
+
+  // A friend challenged me: surface it on every screen.
+  const [invite, setInvite] = useState<Duel | null>(null);
+  useLive<Duel>('duel', (d) => {
+    if (!player) return;
+    if (d.opponent.id === player.id && d.status === 'pending') {
+      setInvite(d);
+      vibrate([80, 60, 80, 60, 200]);
+    } else if (invite && d.id === invite.id && d.status !== 'pending') setInvite(null);
+  });
+  const dismissInvite = useCallback(() => setInvite(null), []);
+
+  // My clip finished rendering (or failed): tell me wherever I am.
+  const [clipReady, setClipReady] = useState<ClipEvent | null>(null);
+  useLive<ClipEvent>('clip', (e) => {
+    if (!player || e.player_id !== player.id) return;
+    if (e.clip.status === 'done' || e.clip.status === 'error') {
+      setClipReady(e);
+      vibrate([60, 40, 160]);
+    }
+  });
+  const dismissClip = useCallback(() => setClipReady(null), []);
 
   const signIn = useCallback(
     async (p: Player) => {
@@ -158,8 +198,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const flash = useMemo(() => quests.find((q) => isActiveFlash(q, now)) ?? null, [quests, now]);
 
   const value = useMemo<Game>(
-    () => ({ ready, mode, player, zones, quests, flash, feed, signIn, signOut, refresh, applyResult }),
-    [ready, mode, player, zones, quests, flash, feed, signIn, signOut, refresh, applyResult],
+    () => ({ ready, mode, player, zones, quests, flash, feed, invite, dismissInvite, clipReady, dismissClip, signIn, signOut, refresh, applyResult }),
+    [ready, mode, player, zones, quests, flash, feed, invite, dismissInvite, clipReady, dismissClip, signIn, signOut, refresh, applyResult],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

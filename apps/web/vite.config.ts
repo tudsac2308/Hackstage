@@ -33,6 +33,8 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
         // Quests fixtures live at the repo root (contracts/), shared with apps/api.
         '@fixtures': path.resolve(__dirname, '../../contracts/fixtures/quests'),
+        // P3's Nibi drawings.
+        '@nibi': path.resolve(__dirname, '../../assets/nibi'),
       },
     },
     server: {
