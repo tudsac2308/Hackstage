@@ -187,9 +187,7 @@ export async function questsRoutes(app: FastifyInstance) {
     return result(complete(p, q, v.ok, v.reason), q, p.id);
   });
 
-  app.post("/api/quests/:id/clip", async () => {
-    throw new GameError(501, "Quest-ul de clip vine în curând.");
-  });
+  // POST /api/quests/:id/clip lives in ./clip.ts (HookLab render pipeline).
 
   // ---------- stations, staff, admin ----------
 
