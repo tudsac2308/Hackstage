@@ -7,13 +7,15 @@ import { config } from "./config.js";
 import { realRoutes } from "./real.js";
 import { createRenderQueue } from "./render.js";
 import { mockRoutes } from "./routes.js";
+import { questsRoutes } from "./quests/routes.js";
 
 mkdirSync(config.dataDir, { recursive: true });
 mkdirSync(config.assetsDir, { recursive: true });
 
 const app = Fastify({ logger: { level: "info" } });
 
-await app.register(cors, { origin: [config.webOrigin] });
+// Phones reach the API through the web dev proxy, but LAN/tunnel origins vary during the demo.
+await app.register(cors, { origin: true });
 await app.register(multipart, { limits: { fileSize: 200 * 1024 * 1024, files: 30 } });
 
 // /files/{project_id}/... -> data/, /files/assets/... -> assets/
@@ -33,6 +35,7 @@ const renderQueue = config.mock ? undefined : createRenderQueue(app.log);
 if (renderQueue) app.decorate("renderQueue", renderQueue);
 
 await app.register(config.mock ? mockRoutes : realRoutes);
+await app.register(questsRoutes); // Beach, Please! Quests, always live
 
 await app.listen({ port: config.port, host: "0.0.0.0" });
 app.log.info(`HookLab API on :${config.port} (mock=${config.mock}, data=${config.dataDir})`);

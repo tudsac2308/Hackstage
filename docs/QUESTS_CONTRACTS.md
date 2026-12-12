@@ -164,6 +164,8 @@ QR rotativ: `token = HMAC-SHA256(station_secret, floor(now/30))` primele 10 cara
 | POST | `/api/vouchers/:code/use` | — | `Voucher` (409 dacă e deja folosit) |
 | POST | `/api/admin/quest-master` | `{situation}` | `{proposals: Quest[]}` (nepublicate, `flash: true`) |
 | POST | `/api/admin/quests` | `Quest` (fără `completions`) | `Quest` publicat + eveniment `flash` |
+| GET | `/api/admin/codes` | — | `{quest_id, title, code}[]` — codurile de afișat pe ecranul scenei / la stand |
+| POST | `/api/admin/reset` | — | `{ok: true}` — reîncarcă seed-ul (pentru repetiții de demo) |
 
 ### Clasament, dueluri, premii
 | Metodă | Rută | Body | Răspuns |
