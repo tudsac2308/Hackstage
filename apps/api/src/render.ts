@@ -71,6 +71,7 @@ export function buildRenderProps(project: Project, concept: Concept) {
     photos: project.photos.map(absUrl),
     broll: pick(concept.broll),
     reaction_face: concept.reaction_face ? pick([concept.reaction_face])[0] : undefined,
+    bpm: project.analysis?.bpm,
     style: concept.style,
   };
 }

@@ -147,6 +147,7 @@ interface RenderProps {
   photos: string[];              // lyric_slideshow, reaction_split
   broll: string[];               // căi fișiere
   reaction_face?: string;
+  bpm?: number;                  // din analysis.bpm; tăieturi pe beat
   style: Concept["style"];
 }
 // Compoziție: 720x1280, 30fps, durata = (hook.end - hook.start) * 30 cadre

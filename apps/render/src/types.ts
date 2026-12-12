@@ -18,6 +18,7 @@ export interface RenderProps {
   photos: string[];
   broll: string[];
   reaction_face?: string;
+  bpm?: number; // cuts on the beat when present
   style: {
     font: "tiktok" | "serif" | "handwritten";
     text_position: "top" | "center" | "bottom";

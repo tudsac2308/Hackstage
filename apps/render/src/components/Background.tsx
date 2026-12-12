@@ -37,7 +37,11 @@ const Media: React.FC<{ src: string; offsetFrames: number }> = ({ src, offsetFra
 
 // Cuts through the given media in segments of at most MAX_SEGMENT_SEC,
 // cycling the list so short b-roll never runs out. Falls back to a gradient.
-export const Background: React.FC<{ sources: string[]; dim?: number }> = ({ sources, dim = 0.25 }) => {
+export const Background: React.FC<{ sources: string[]; dim?: number; segmentSec?: number }> = ({
+  sources,
+  dim = 0.25,
+  segmentSec,
+}) => {
   const { fps, durationInFrames } = useVideoConfig();
 
   if (!sources.length) {
@@ -48,7 +52,9 @@ export const Background: React.FC<{ sources: string[]; dim?: number }> = ({ sour
     );
   }
 
-  const segment = Math.min(MAX_SEGMENT_SEC * fps, Math.ceil(durationInFrames / sources.length));
+  const segment = segmentSec
+    ? Math.max(1, Math.round(segmentSec * fps))
+    : Math.min(MAX_SEGMENT_SEC * fps, Math.ceil(durationInFrames / sources.length));
   const count = Math.ceil(durationInFrames / segment);
 
   return (

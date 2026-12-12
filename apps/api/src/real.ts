@@ -1,3 +1,4 @@
+import { ZipArchive } from "archiver";
 import type { FastifyInstance, FastifyReply } from "fastify";
 import { createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { extname, resolve } from "node:path";
@@ -202,9 +203,42 @@ export async function realRoutes(app: FastifyInstance) {
     return store.getClips(req.params.id);
   });
 
-  app.get("/api/projects/:id/zip", async (_req, reply) =>
-    err(reply, 501, "Descărcarea ZIP vine în curând"),
-  );
+  // Finished clips + captions.txt (caption and hashtags per file, ready to paste).
+  app.get<{ Params: { id: string } }>("/api/projects/:id/zip", async (req, reply) => {
+    const project = store.getProject(req.params.id);
+    if (!project) return err(reply, 404, "Proiectul nu există");
+    const concepts = new Map(store.getConcepts(project.id).map((c) => [c.id, c]));
+    const done = store
+      .getClips(project.id)
+      .filter((c) => c.status === "done" && existsSync(resolve(projectDir(project.id), "clips", `${c.id}.mp4`)));
+    if (!done.length) return err(reply, 409, "Niciun clip gata de descărcat");
+
+    const slug = `${project.artist}-${project.title}`
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/[^A-Za-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .toLowerCase() || project.id;
+
+    const archive = new ZipArchive({ zlib: { level: 0 } }); // mp4 is already compressed
+    archive.on("warning", (w: Error) => app.log.warn(w));
+    archive.on("error", (e: Error) => app.log.error(e));
+
+    const captions: string[] = [];
+    done.forEach((clip, i) => {
+      const c = concepts.get(clip.concept_id);
+      const name = `${String(i + 1).padStart(2, "0")}-${c?.format ?? "clip"}-${clip.id}.mp4`;
+      archive.file(resolve(projectDir(project.id), "clips", `${clip.id}.mp4`), { name });
+      if (c) captions.push(`${name}\n${c.caption}\n${c.hashtags.map((h) => `#${h}`).join(" ")}\n`);
+    });
+    archive.append(captions.join("\n"), { name: "captions.txt" });
+    void archive.finalize();
+
+    return reply
+      .header("content-type", "application/zip")
+      .header("content-disposition", `attachment; filename="hooklab-${slug}.zip"`)
+      .send(archive);
+  });
 
   app.put<{ Params: { id: string }; Body: Partial<Metrics> }>(
     "/api/clips/:id/metrics",
