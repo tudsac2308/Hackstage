@@ -161,6 +161,7 @@ QR rotativ: `token = HMAC-SHA256(station_secret, floor(now/30))` primele 10 cara
 | GET | `/api/stations` | — | `{id, name, quest_id}[]` |
 | GET | `/api/stations/:id/token` | — | `{token, url, expires_in}` — `url` = `/claim?s=<id>&t=<token>` |
 | POST | `/api/staff/confirm` | `{player_id, quest_id}` | `{completion, quest, player}` |
+| GET | `/api/vouchers/:code` | — | `Voucher & {player: {id, nickname, avatar}}` |
 | POST | `/api/vouchers/:code/use` | — | `Voucher` (409 dacă e deja folosit) |
 | POST | `/api/admin/quest-master` | `{situation}` | `{proposals: Quest[]}` (nepublicate, `flash: true`) |
 | POST | `/api/admin/quests` | `Quest` (fără `completions`) | `Quest` publicat + eveniment `flash` |
@@ -181,6 +182,14 @@ QR rotativ: `token = HMAC-SHA256(station_secret, floor(now/30))` primele 10 cara
 | GET | `/api/rewards` | — | `Reward[]` |
 | POST | `/api/rewards/:id/redeem` | — | `{voucher: Voucher, player: Player}` (409 fără scoici/stoc) |
 | GET | `/api/vouchers` | — | `Voucher[]` ale jucătorului |
+
+### QR (fără PIN)
+`GET /api/qr?data=<text>&dark=000000&light=ffffff` → `image/svg+xml`. Web-ul nu are nevoie de bibliotecă de QR:
+`<img src="/api/qr?data=${encodeURIComponent(url)}">`. Voucherele folosesc URL-ul `http://<host>:4000/ops/staff.html?v=<CODE>`.
+
+### Ecrane de operare (P1, servite de API)
+`/ops/screen.html` (proiector), `/ops/station.html?id=<station>` (QR rotativ), `/ops/staff.html`, `/ops/admin.html`, `/ops/` (index).
+Parametru opțional `?web=http://<IP>:3000` = adresa aplicației de jucător (implicit același host, portul 3000).
 
 ### Evenimente live (SSE)
 `GET /api/events` → `text/event-stream`. Fiecare mesaj: `event: <nume>` + `data: <JSON>`.

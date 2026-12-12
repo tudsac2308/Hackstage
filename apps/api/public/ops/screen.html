@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ecran mare · Beach, Please! Quests</title>
+<link rel="stylesheet" href="ops.css" />
+<style>
+  body { height: 100vh; overflow: hidden; background: radial-gradient(120% 80% at 50% -10%, #062b06 0%, #000 55%); }
+  .wrap { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: auto 1fr; gap: 2.2vw; height: 100vh; padding: 2.2vw 2.6vw; }
+  header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+  header .title { font-size: 4.2vw; }
+  header .title b { color: var(--green); font-weight: 400; }
+  .live { display: flex; align-items: center; gap: .6vw; font: 800 1.1vw var(--body); letter-spacing: .1em; }
+  .dot { width: .9vw; height: .9vw; border-radius: 50%; background: #ff2b2b; box-shadow: 0 0 1vw #ff2b2b; animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  .board { min-height: 0; overflow: hidden; }
+  .board h2, .side h2 { font-size: 2.1vw; margin: 0 0 1vw; }
+  .rows { position: relative; }
+  .row {
+    position: absolute; left: 0; right: 0; height: var(--rh, 6.6vh); display: grid; align-items: center;
+    grid-template-columns: 4.2vw 4vw 1fr auto; gap: 1vw; padding: 0 1.4vw;
+    border-bottom: 1px solid var(--line); transition: transform .7s cubic-bezier(.2,.8,.2,1), background .6s;
+  }
+  .row .rank { font: 400 2.6vw var(--head); color: var(--muted); }
+  .row:nth-child(-n+3) .rank { color: var(--green); }
+  .row .av { font-size: 2.6vw; }
+  .row .nick { font: 800 1.9vw var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .xp { font: 400 2.3vw var(--head); }
+  .row .xp small { font: 600 .9vw var(--body); color: var(--muted); margin-left: .3vw; }
+  .row.bump { background: rgba(0,255,0,.14); }
+  .row.r1 { background: linear-gradient(90deg, rgba(0,255,0,.12), transparent); }
+
+  .side { display: grid; grid-template-rows: 1fr auto; gap: 2vw; min-height: 0; }
+  .feed { overflow: hidden; min-height: 0; }
+  .item {
+    display: flex; gap: 1vw; align-items: baseline; padding: 1.1vh 0; border-bottom: 1px solid var(--line);
+    font: 600 1.35vw var(--body); animation: slide .5s cubic-bezier(.2,.8,.2,1);
+  }
+  .item time { color: var(--muted); font: 600 .95vw var(--body); min-width: 4vw; }
+  .item.flash { color: var(--green); }
+  .item.level_up { color: var(--legendary); }
+  @keyframes slide { from { transform: translateX(6vw); opacity: 0; } }
+
+  .join { display: flex; gap: 1.6vw; align-items: center; }
+  .join img { width: 13vw; height: 13vw; border-radius: 1vw; background: #fff; padding: .5vw; }
+  .join .head { font-size: 3vw; }
+  .join .url { font: 600 1.1vw var(--body); color: var(--muted); margin-top: .6vw; word-break: break-all; }
+
+  .flash {
+    position: fixed; inset: auto 0 0 0; transform: translateY(110%); transition: transform .6s cubic-bezier(.2,.8,.2,1);
+    background: var(--green); color: #000; padding: 1.6vw 2.6vw; display: flex; align-items: center; gap: 2vw; z-index: 10;
+  }
+  .flash.on { transform: translateY(0); }
+  body.flash-on .wrap { padding-bottom: 11vw; }
+  .flash .tag { font: 400 2.2vw var(--head); background: #000; color: var(--green); padding: .3vw 1vw; }
+  .flash .t { font: 400 3vw var(--head); text-transform: uppercase; flex: 1; }
+  .flash .d { font: 600 1.2vw var(--body); }
+  .flash .cd { font: 400 4vw var(--head); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title head">Beach, Please! <b>Quests</b></div>
+    <div class="live"><span class="dot"></span>LIVE · NIBIRU, COSTINEȘTI</div>
+  </header>
+
+  <section class="board">
+    <h2 class="head">Clasamentul zilei</h2>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="side">
+    <div class="feed">
+      <h2 class="head">Ce se întâmplă acum</h2>
+      <div id="feed"></div>
+    </div>
+    <div class="join card">
+      <img id="joinQr" alt="QR pentru intrare în joc" />
+      <div>
+        <div class="head">Scanează<br /><span class="green">și intră în joc</span></div>
+        <div class="url" id="joinUrl"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="flash" id="flash">
+  <span class="tag">FLASH</span>
+  <div style="flex:1">
+    <div class="t" id="flashTitle"></div>
+    <div class="d" id="flashDesc"></div>
+  </div>
+  <div class="cd" id="flashCd"></div>
+</div>
+
+<script type="module">
+  import { api, events, qrSrc, esc, WEB, countdown } from "./ops.js";
+
+  document.getElementById("joinQr").src = qrSrc(WEB + "/");
+  document.getElementById("joinUrl").textContent = WEB.replace(/^https?:\/\//, "");
+
+  // ---- leaderboard with animated reordering ----
+  const rowsEl = document.getElementById("rows");
+  const boardEl = document.querySelector(".board");
+  // Row height follows the space left in the board (shrinks while the flash banner is up).
+  const rowH = () => Math.min(window.innerHeight * 0.066, (boardEl.clientHeight - boardEl.querySelector("h2").offsetHeight - 12) / 10);
+  let lastTop = [];
+  const nodes = new Map(); // player_id -> element
+  const lastXp = new Map();
+
+  function renderBoard(top) {
+    lastTop = top;
+    rowsEl.style.setProperty("--rh", `${rowH()}px`);
+    rowsEl.style.height = `${rowH() * 10}px`;
+    const seen = new Set();
+    top.slice(0, 10).forEach((e, i) => {
+      let el = nodes.get(e.player_id);
+      if (!el) {
+        el = document.createElement("div");
+        el.className = "row";
+        el.style.transform = `translateY(${rowH() * 11}px)`;
+        rowsEl.append(el);
+        nodes.set(e.player_id, el);
+        requestAnimationFrame(() => (el.style.transform = `translateY(${i * rowH()}px)`));
+      }
+      el.innerHTML = `<span class="rank">${i + 1}</span><span class="av">${esc(e.avatar)}</span>
+        <span class="nick">${esc(e.nickname)}</span><span class="xp">${e.xp.toLocaleString("ro-RO")}<small>XP</small></span>`;
+      el.style.transform = `translateY(${i * rowH()}px)`;
+      el.classList.toggle("r1", i === 0);
+      if (lastXp.has(e.player_id) && lastXp.get(e.player_id) !== e.xp) {
+        el.classList.add("bump");
+        setTimeout(() => el.classList.remove("bump"), 1400);
+      }
+      lastXp.set(e.player_id, e.xp);
+      seen.add(e.player_id);
+    });
+    for (const [id, el] of nodes) {
+      if (!seen.has(id)) {
+        el.style.transform = `translateY(${rowH() * 11}px)`;
+        setTimeout(() => el.remove(), 700);
+        nodes.delete(id);
+      }
+    }
+  }
+
+  // ---- feed ----
+  const feedEl = document.getElementById("feed");
+  const hhmm = (iso) => new Date(iso).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+  function addFeed(item, prepend = true) {
+    const el = document.createElement("div");
+    el.className = `item ${item.kind}`;
+    el.innerHTML = `<time>${hhmm(item.created_at)}</time><span>${esc(item.text)}</span>`;
+    prepend ? feedEl.prepend(el) : feedEl.append(el);
+    while (feedEl.children.length > 14) feedEl.lastChild.remove();
+  }
+
+  // ---- flash banner ----
+  let flash = null;
+  const flashEl = document.getElementById("flash");
+  function showFlash(q) {
+    if (!q?.ends_at || Date.parse(q.ends_at) < Date.now()) return;
+    flash = q;
+    document.getElementById("flashTitle").textContent = q.title.replace(/^FLASH:\s*/i, "");
+    document.getElementById("flashDesc").textContent = q.description;
+    flashEl.classList.add("on");
+    document.body.classList.add("flash-on");
+    setTimeout(() => renderBoard(lastTop), 650);
+  }
+  setInterval(() => {
+    if (!flash) return;
+    if (Date.parse(flash.ends_at) < Date.now()) {
+      flash = null;
+      flashEl.classList.remove("on");
+      document.body.classList.remove("flash-on");
+      setTimeout(() => renderBoard(lastTop), 650);
+    } else document.getElementById("flashCd").textContent = countdown(flash.ends_at);
+  }, 250);
+
+  async function load() {
+    const [lb, feed, quests] = await Promise.all([api("/api/leaderboard?scope=day"), api("/api/feed"), api("/api/quests")]);
+    renderBoard(lb.top);
+    feedEl.innerHTML = "";
+    feed.slice(0, 14).forEach((f) => addFeed(f, false));
+    showFlash(quests.find((q) => q.flash));
+  }
+
+  events({
+    leaderboard: (d) => renderBoard(d.top),
+    feed: (f) => addFeed(f),
+    flash: (q) => showFlash(q),
+  });
+  load().catch((e) => console.error(e));
+  window.addEventListener("resize", load);
+</script>
+</body>
+</html>

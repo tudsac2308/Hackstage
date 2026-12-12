@@ -1,4 +1,5 @@
 import type { FastifyInstance, FastifyRequest } from "fastify";
+import QRCode from "qrcode";
 import { randomBytes } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { extname, resolve } from "node:path";
@@ -453,6 +454,29 @@ export async function questsRoutes(app: FastifyInstance) {
   app.get("/api/vouchers", async (req) => {
     const p = me(req);
     return state.vouchers.filter((v) => v.player_id === p.id);
+  });
+
+  app.get<{ Params: { code: string } }>("/api/vouchers/:code", async (req) => {
+    staff(req);
+    const v = state.vouchers.find((x) => x.code === req.params.code.toUpperCase());
+    if (!v) throw new GameError(404, "Voucherul nu există.");
+    const p = findPlayer(v.player_id);
+    return { ...v, player: p ? playerRef(p) : null };
+  });
+
+  // QR codes as SVG, so web clients need no QR library: <img src="/api/qr?data=...">
+  app.get<{ Querystring: { data?: string; dark?: string; light?: string } }>("/api/qr", async (req, reply) => {
+    const data = req.query.data ?? "";
+    if (!data || data.length > 1000) throw new GameError(400, "Parametrul data lipsește sau e prea lung.");
+    const hex = (v: string | undefined, d: string) => (v && /^[0-9a-f]{6}$/i.test(v) ? `#${v}` : d);
+    const svg = await QRCode.toString(data, {
+      type: "svg",
+      margin: 1,
+      errorCorrectionLevel: "M",
+      color: { dark: hex(req.query.dark, "#000000"), light: hex(req.query.light, "#ffffff") },
+    });
+    reply.header("content-type", "image/svg+xml").header("cache-control", "public, max-age=3600");
+    return svg;
   });
 
   app.post<{ Params: { code: string } }>("/api/vouchers/:code/use", async (req) => {
