@@ -22,6 +22,9 @@
       ],
       "@fixtures/*": [
         "../../contracts/fixtures/quests/*"
+      ],
+      "@nibi/*": [
+        "../../assets/nibi/*"
       ]
     },
     "allowImportingTsExtensions": true,

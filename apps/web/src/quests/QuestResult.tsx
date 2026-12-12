@@ -1,5 +1,5 @@
 // The "quest complete" / "try again" moment, shared by quest mode and /claim.
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { Confetti, FlyingRewards } from './Celebration';
 import { vibrate } from './game';
@@ -13,12 +13,14 @@ export function QuestResult({
   primaryLabel,
   onSecondary,
   secondaryLabel,
+  extra,
 }: {
   result: CompletionResult;
   onPrimary: () => void;
   primaryLabel: string;
   onSecondary?: () => void;
   secondaryLabel?: string;
+  extra?: ReactNode;
 }) {
   const ok = result.completion.status === 'approved';
 
@@ -65,6 +67,8 @@ export function QuestResult({
           </p>
         </motion.div>
       )}
+
+      {extra && <div className="mt-6 w-full max-w-sm">{extra}</div>}
 
       <div className="mt-auto flex w-full max-w-sm flex-col gap-3 pt-8">
         <button onClick={onPrimary} className="btn-neon w-full py-4 text-2xl">

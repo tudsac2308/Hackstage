@@ -1,6 +1,11 @@
-import { useGame } from '../game';
+import { useEffect, useState } from 'react';
+import { api } from '../api';
+import { ClipView } from '../ClipPanel';
+import type { ClipRecord } from '../types';
+import { useGame, useLive } from '../game';
 import { Nibi } from '../Nibi';
 import { Qr, staffUrlFor } from '../Qr';
+import { duelUrlFor } from './DuelScreens';
 import { navigate } from '../router';
 import { levelProgress, SHELL, Shell } from '../ui';
 
@@ -18,6 +23,13 @@ export function ComingSoon({ title, line }: { title: string; line: string }) {
 
 export function MeScreen() {
   const { player, signOut } = useGame();
+  const [qrFor, setQrFor] = useState<'duel' | 'staff'>('duel');
+  const [clips, setClips] = useState<ClipRecord[]>([]);
+  const loadClips = () => {
+    api.clips().then(setClips).catch(() => undefined);
+  };
+  useEffect(loadClips, []);
+  useLive('clip', loadClips);
   if (!player) return null;
   const { level, toNext } = levelProgress(player.xp);
   return (
@@ -29,10 +41,23 @@ export function MeScreen() {
           Nivel {level} · încă {toNext} XP până la nivelul {level + 1}
         </p>
 
-        <div className="mt-6">
-          <Qr value={staffUrlFor(player.id)} size={200} />
+        <div className="mt-5 grid w-full grid-cols-2 rounded-full bg-coal p-1 ring-1 ring-line">
+          {(['duel', 'staff'] as const).map((k) => (
+            <button
+              key={k}
+              onClick={() => setQrFor(k)}
+              className={`font-title rounded-full py-2 text-lg ${qrFor === k ? 'bg-neon text-black' : 'text-white/60'}`}
+            >
+              {k === 'duel' ? 'Pentru duel' : 'Pentru staff'}
+            </button>
+          ))}
         </div>
-        <p className="mt-3 text-sm text-white/60">QR-ul tău, pentru staff și pentru dueluri.</p>
+        <div className="mt-5">
+          <Qr value={qrFor === 'duel' ? duelUrlFor(player.id) : staffUrlFor(player.id)} size={200} />
+        </div>
+        <p className="mt-3 text-sm text-white/60">
+          {qrFor === 'duel' ? 'Un prieten îl scanează cu camera și te provoacă.' : 'Arată-l staff-ului la quests de sport și skill.'}
+        </p>
 
         <div className="mt-6 grid w-full grid-cols-3 gap-2">
           {[
@@ -46,6 +71,17 @@ export function MeScreen() {
             </div>
           ))}
         </div>
+
+        {clips.length > 0 && (
+          <div className="mt-8 w-full text-left">
+            <p className="text-xs font-bold uppercase tracking-widest text-white/45">Clipurile mele</p>
+            <div className="mt-2 flex flex-col gap-3">
+              {clips.map((c) => (
+                <ClipView key={c.clip_id} clip={c.clip} />
+              ))}
+            </div>
+          </div>
+        )}
 
         <button
           onClick={() => {
