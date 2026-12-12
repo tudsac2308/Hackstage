@@ -1,0 +1,7 @@
+[
+  { "id": "city_night_01", "file": "assets/broll/city_night_01.mp4", "kind": "broll", "tags": ["oraș", "noapte", "neon", "singurătate"], "duration": 6.0, "source": "veo" },
+  { "id": "car_window_rain_02", "file": "assets/broll/car_window_rain_02.mp4", "kind": "broll", "tags": ["ploaie", "mașină", "melancolie"], "duration": 7.0, "source": "pexels" },
+  { "id": "beach_sunset_03", "file": "assets/broll/beach_sunset_03.mp4", "kind": "broll", "tags": ["vară", "mare", "apus", "nostalgie"], "duration": 8.0, "source": "pexels" },
+  { "id": "bedroom_night_01", "file": "assets/broll/bedroom_night_01.mp4", "kind": "broll", "tags": ["cameră", "noapte", "telefon", "dor"], "duration": 6.0, "source": "veo" },
+  { "id": "reaction_shock_01", "file": "assets/broll/reaction_shock_01.mp4", "kind": "reaction", "tags": ["șoc", "surpriză", "căști"], "duration": 5.0, "source": "veo" }
+]

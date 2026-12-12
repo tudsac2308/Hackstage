@@ -1,0 +1,36 @@
+[
+  {
+    "id": "k1",
+    "concept_id": "c1",
+    "project_id": "demo01",
+    "status": "done",
+    "progress": 1,
+    "video_url": "/files/demo01/clips/k1.mp4",
+    "thumb_url": "/files/demo01/clips/k1.jpg",
+    "metrics": { "views": 12400, "likes": 1830, "shares": 210, "comments": 96, "avg_watch_pct": 0.71, "updated_at": "2026-12-13T06:00:00Z" }
+  },
+  {
+    "id": "k2",
+    "concept_id": "c2",
+    "project_id": "demo01",
+    "status": "done",
+    "progress": 1,
+    "video_url": "/files/demo01/clips/k2.mp4",
+    "thumb_url": "/files/demo01/clips/k2.jpg",
+    "metrics": { "views": 3100, "likes": 240, "shares": 12, "comments": 9, "avg_watch_pct": 0.48, "updated_at": "2026-12-13T06:00:00Z" }
+  },
+  {
+    "id": "k3",
+    "concept_id": "c3",
+    "project_id": "demo01",
+    "status": "rendering",
+    "progress": 0.45
+  },
+  {
+    "id": "k4",
+    "concept_id": "c4",
+    "project_id": "demo01",
+    "status": "queued",
+    "progress": 0
+  }
+]

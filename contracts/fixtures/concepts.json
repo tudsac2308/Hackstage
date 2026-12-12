@@ -1,0 +1,55 @@
+[
+  {
+    "id": "c1",
+    "project_id": "demo01",
+    "wave": 1,
+    "format": "pov",
+    "hook_id": "h1",
+    "overlay_text": ["POV: e 3 dimineața și încă îi verifici story-urile"],
+    "caption": "de ce mă fac așa 😭🎧",
+    "hashtags": ["fyp", "pov", "muzicaromaneasca", "dor"],
+    "broll": ["city_night_01", "car_window_rain_02"],
+    "style": { "font": "tiktok", "text_position": "center", "theme": "dark" },
+    "rationale": "POV relatabil pe tema dorului, se potrivește cu refrenul melancolic."
+  },
+  {
+    "id": "c2",
+    "project_id": "demo01",
+    "wave": 1,
+    "format": "lyric_slideshow",
+    "hook_id": "h1",
+    "overlay_text": [],
+    "caption": "versul ăsta 💔",
+    "hashtags": ["lyrics", "fyp", "piesenoi"],
+    "broll": [],
+    "style": { "font": "serif", "text_position": "bottom", "theme": "dark" },
+    "rationale": "Versurile refrenului sunt citabile; slideshow-ul cu artistul construiește recunoaștere."
+  },
+  {
+    "id": "c3",
+    "project_id": "demo01",
+    "wave": 1,
+    "format": "meme_text",
+    "hook_id": "h1",
+    "overlay_text": ["dă tag cuiva care a plecat", "și a luat vara cu el"],
+    "caption": "tag-uiește-l 👇",
+    "hashtags": ["tag", "fyp", "relatable"],
+    "broll": ["beach_sunset_03"],
+    "style": { "font": "tiktok", "text_position": "top", "theme": "light" },
+    "rationale": "Format „tag someone” cu text din versuri: împinge share-uri și comentarii."
+  },
+  {
+    "id": "c4",
+    "project_id": "demo01",
+    "wave": 1,
+    "format": "reaction_split",
+    "hook_id": "h2",
+    "overlay_text": ["când auzi drop-ul prima dată"],
+    "caption": "nu mă așteptam 🤯",
+    "hashtags": ["reaction", "fyp", "drop"],
+    "broll": [],
+    "reaction_face": "reaction_shock_01",
+    "style": { "font": "tiktok", "text_position": "top", "theme": "dark" },
+    "rationale": "Reacție la drop: retenție mare pe primele 3 secunde."
+  }
+]

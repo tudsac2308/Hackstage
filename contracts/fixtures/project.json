@@ -1,0 +1,40 @@
+{
+  "id": "demo01",
+  "title": "Artist Demo – Piesa Demo",
+  "artist": "Artist Demo",
+  "created_at": "2026-12-12T10:00:00Z",
+  "audio_url": "/files/demo01/song.mp3",
+  "photos": ["/files/demo01/photos/1.jpg", "/files/demo01/photos/2.jpg", "/files/demo01/photos/3.jpg"],
+  "status": "analyzed",
+  "analysis": {
+    "duration": 192.4,
+    "bpm": 104,
+    "mood": ["melancolic", "nostalgic", "dansabil"],
+    "themes": ["dragoste pierdută", "nopți de vară", "dor"],
+    "language": "ro",
+    "waveform": [0.1, 0.15, 0.2, 0.3, 0.35, 0.4, 0.38, 0.42, 0.5, 0.55, 0.6, 0.72, 0.8, 0.85, 0.9, 0.88, 0.7, 0.5, 0.45, 0.4],
+    "lyrics": [
+      {
+        "start": 52.1,
+        "end": 55.8,
+        "text": "Și dacă pleci, ia vara cu tine",
+        "words": [
+          { "start": 52.1, "end": 52.4, "text": "Și" },
+          { "start": 52.4, "end": 52.8, "text": "dacă" },
+          { "start": 52.8, "end": 53.5, "text": "pleci," },
+          { "start": 53.5, "end": 53.9, "text": "ia" },
+          { "start": 53.9, "end": 54.6, "text": "vara" },
+          { "start": 54.6, "end": 55.0, "text": "cu" },
+          { "start": 55.0, "end": 55.8, "text": "tine" }
+        ]
+      },
+      { "start": 55.8, "end": 59.6, "text": "Că eu rămân cu nopțile goale" },
+      { "start": 59.6, "end": 63.2, "text": "Și cu un nume pe care nu-l mai spun" }
+    ],
+    "hooks": [
+      { "id": "h1", "start": 52.0, "end": 64.0, "score": 0.92, "label": "refren", "lyrics": "Și dacă pleci, ia vara cu tine / Că eu rămân cu nopțile goale / Și cu un nume pe care nu-l mai spun" },
+      { "id": "h2", "start": 118.5, "end": 128.0, "score": 0.78, "label": "drop", "lyrics": "" },
+      { "id": "h3", "start": 14.0, "end": 23.0, "score": 0.61, "label": "intro vocal", "lyrics": "Am păstrat tricoul tău" }
+    ]
+  }
+}

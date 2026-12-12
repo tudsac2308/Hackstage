@@ -1,0 +1,25 @@
+{
+  "insight": {
+    "winners": [
+      { "concept_id": "c1", "why": "POV-ul pe tema dorului are retenție 71% și de 4× mai multe views decât media." }
+    ],
+    "best_format": "pov",
+    "best_hook_id": "h1",
+    "summary": "Refrenul (h1) în format POV câștigă clar. Lyric slideshow-ul pierde publicul după 2 secunde. Valul 2 dublează POV-urile pe h1, cu unghiuri noi de relatabilitate."
+  },
+  "concepts": [
+    {
+      "id": "c5",
+      "project_id": "demo01",
+      "wave": 2,
+      "format": "pov",
+      "hook_id": "h1",
+      "overlay_text": ["POV: ai șters pozele dar nu și playlist-ul vostru"],
+      "caption": "de ce încă o ascult 🥲",
+      "hashtags": ["fyp", "pov", "dor", "muzicaromaneasca"],
+      "broll": ["bedroom_night_01"],
+      "style": { "font": "tiktok", "text_position": "center", "theme": "dark" },
+      "rationale": "Variantă a câștigătorului c1, alt detaliu relatabil."
+    }
+  ]
+}
