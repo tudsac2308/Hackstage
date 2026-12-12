@@ -1,34 +1,28 @@
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill } from "remotion";
+import { Background } from "./components/Background";
+import { HookAudio } from "./components/HookAudio";
+import { Overlay } from "./components/Overlay";
+import { Pov } from "./formats/Pov";
 import type { RenderProps } from "./types";
 
-// Placeholder: shows format + overlay text so the pipeline can be tested end-to-end.
-// Real templates (pov, lyric_slideshow, meme_text, reaction_split) replace this in Pas 3–4.
-export const HookClip: React.FC<RenderProps> = (props) => {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const dark = props.style.theme === "dark";
+// Until the dedicated templates land (Pas 4), other formats render as a
+// generic background + text clip so the pipeline never breaks.
+const Generic: React.FC<RenderProps> = (props) => (
+  <AbsoluteFill>
+    <Background sources={[...props.broll, ...props.photos]} />
+    <Overlay
+      lines={props.overlay_text.length ? props.overlay_text : props.lyrics.slice(0, 2).map((l) => l.text)}
+      style={props.style}
+    />
+    <HookAudio src={props.audio_src} startSec={props.hook.start} />
+  </AbsoluteFill>
+);
 
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: dark ? "#0b0b0f" : "#f5f5f5",
-        color: dark ? "#fff" : "#111",
-        fontFamily: "Arial, Helvetica, sans-serif",
-        justifyContent: "center",
-        alignItems: "center",
-        padding: 48,
-        textAlign: "center",
-      }}
-    >
-      <div style={{ fontSize: 28, opacity: 0.6, marginBottom: 24 }}>{props.format}</div>
-      {props.overlay_text.map((line, i) => (
-        <div key={i} style={{ fontSize: 56, fontWeight: 800, lineHeight: 1.15 }}>
-          {line}
-        </div>
-      ))}
-      <div style={{ position: "absolute", bottom: 48, fontSize: 24, opacity: 0.5 }}>
-        {(frame / fps).toFixed(1)}s / {(durationInFrames / fps).toFixed(1)}s
-      </div>
-    </AbsoluteFill>
-  );
+export const HookClip: React.FC<RenderProps> = (props) => {
+  switch (props.format) {
+    case "pov":
+      return <Pov {...props} />;
+    default:
+      return <Generic {...props} />;
+  }
 };

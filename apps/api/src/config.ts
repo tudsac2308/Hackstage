@@ -14,7 +14,8 @@ const fromRoot = (p: string) => (isAbsolute(p) ? p : resolve(REPO_ROOT, p));
 export const config = {
   port: Number(process.env.API_PORT ?? 4000),
   dataDir: fromRoot(process.env.HOOKLAB_DATA_DIR ?? "./data"),
-  assetsDir: fromRoot("./assets"),
+  assetsDir: fromRoot(process.env.HOOKLAB_ASSETS_DIR ?? "./assets"),
+  renderEntry: fromRoot("./apps/render/src/index.ts"),
   fixturesDir: fromRoot("./contracts/fixtures"),
   brainUrl: process.env.BRAIN_URL ?? "http://localhost:8000",
   // API_MOCK=1 (default for now): every route answers from contracts/fixtures.
