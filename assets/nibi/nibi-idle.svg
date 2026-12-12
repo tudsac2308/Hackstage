@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" role="img" aria-label="Nibi mascot - idle">
+  <defs>
+    <radialGradient id="nibiSkinIdle" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#B8FF9E"/>
+      <stop offset="48%" stop-color="#69F542"/>
+      <stop offset="100%" stop-color="#00C838"/>
+    </radialGradient>
+    <radialGradient id="nibiGlowIdle" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00FF00" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#00FF00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lensIdle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A2421"/>
+      <stop offset="55%" stop-color="#070A0D"/>
+      <stop offset="100%" stop-color="#132A1C"/>
+    </linearGradient>
+    <linearGradient id="hoodieIdle" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#181F26"/>
+      <stop offset="100%" stop-color="#090C10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ambient neon halo & ground shadow -->
+  <circle cx="128" cy="118" r="96" fill="url(#nibiGlowIdle)"/>
+  <ellipse cx="128" cy="236" rx="54" ry="10" fill="#00FF00" fill-opacity="0.22"/>
+
+  <!-- Antennae -->
+  <path d="M98 62 C88 40, 74 34, 68 28" stroke="#05070A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M98 62 C88 40, 74 34, 68 28" stroke="#5BF036" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="66" cy="26" r="10" fill="#00FF00" stroke="#05070A" stroke-width="4"/>
+  <circle cx="63" cy="23" r="3" fill="#E8FFDF"/>
+
+  <path d="M158 62 C168 40, 182 34, 188 28" stroke="#05070A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M158 62 C168 40, 182 34, 188 28" stroke="#5BF036" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="190" cy="26" r="10" fill="#00FF00" stroke="#05070A" stroke-width="4"/>
+  <circle cx="187" cy="23" r="3" fill="#E8FFDF"/>
+
+  <!-- Left arm resting -->
+  <path d="M84 166 C66 174, 58 192, 64 206" stroke="#05070A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M84 166 C66 174, 58 192, 64 206" stroke="url(#nibiSkinIdle)" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Right arm waving + festival wristband -->
+  <path d="M172 164 C194 156, 206 138, 212 118" stroke="#05070A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M172 164 C194 156, 206 138, 212 118" stroke="url(#nibiSkinIdle)" stroke-width="10" stroke-linecap="round"/>
+  <!-- Festival wristband on waving wrist -->
+  <g transform="translate(205 130) rotate(22)">
+    <rect x="-8" y="-5" width="16" height="10" rx="3" fill="#FF2E93" stroke="#05070A" stroke-width="2.5"/>
+    <line x1="-6" y1="0" x2="6" y2="0" stroke="#00FF00" stroke-width="2.5"/>
+    <path d="M7 2 L15 7 M7 -1 L16 1" stroke="#FF2E93" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- Waving alien hand (3 cute fingers) -->
+  <circle cx="214" cy="112" r="9" fill="#74F94D" stroke="#05070A" stroke-width="3.5"/>
+  <path d="M208 106 L205 97 M214 103 L215 94 M220 106 L225 99" stroke="#05070A" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M208 106 L205 97 M214 103 L215 94 M220 106 L225 99" stroke="#8BFF6B" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Torso / Festival Hoodie -->
+  <path d="M84 156 C84 146, 172 146, 172 156 L178 214 C178 224, 166 230, 128 230 C90 230, 78 224, 78 214 Z" fill="url(#hoodieIdle)" stroke="#05070A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Neon hoodie collar trim -->
+  <path d="M98 154 C112 166, 144 166, 158 154" stroke="#00FF00" stroke-width="4" stroke-linecap="round"/>
+  <!-- NIBIRU ringed planet badge on chest -->
+  <circle cx="128" cy="190" r="11" fill="#00FF00"/>
+  <ellipse cx="128" cy="190" rx="22" ry="6" transform="rotate(-16 128 190)" stroke="#74F94D" stroke-width="3" fill="none"/>
+  <circle cx="124" cy="187" r="2.5" fill="#05070A"/>
+
+  <!-- Little feet -->
+  <ellipse cx="106" cy="228" rx="15" ry="9" fill="#0A0E12" stroke="#00FF00" stroke-width="3"/>
+  <ellipse cx="150" cy="228" rx="15" ry="9" fill="#0A0E12" stroke="#00FF00" stroke-width="3"/>
+
+  <!-- Alien Head (classic rounded inverted-pear shape) -->
+  <path d="M128 46 C174 46, 198 76, 192 114 C187 144, 158 164, 128 164 C98 164, 69 144, 64 114 C58 76, 82 46, 128 46 Z" fill="url(#nibiSkinIdle)" stroke="#05070A" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Forehead specular highlight -->
+  <ellipse cx="106" cy="68" rx="18" ry="8" transform="rotate(-18 106 68)" fill="#E2FFD6" fill-opacity="0.65"/>
+
+  <!-- Sleek Y2K Festival Sunglasses -->
+  <g>
+    <!-- Bridge & arms -->
+    <path d="M62 99 L72 98 M194 99 L184 98" stroke="#05070A" stroke-width="6" stroke-linecap="round"/>
+    <!-- Left lens -->
+    <path d="M70 94 C72 86, 118 86, 122 96 C123 114, 108 124, 90 122 C74 120, 68 108, 70 94 Z" fill="url(#lensIdle)" stroke="#05070A" stroke-width="4.5"/>
+    <!-- Right lens -->
+    <path d="M186 94 C184 86, 138 86, 134 96 C133 114, 148 124, 166 122 C182 120, 188 108, 186 94 Z" fill="url(#lensIdle)" stroke="#05070A" stroke-width="4.5"/>
+    <!-- Neon bridge -->
+    <path d="M121 97 Q128 93 135 97" stroke="#00FF00" stroke-width="4" stroke-linecap="round"/>
+    <!-- Crisp diagonal neon lens reflections -->
+    <path d="M82 115 L100 92" stroke="#00FF00" stroke-width="4" stroke-linecap="round" stroke-opacity="0.9"/>
+    <path d="M95 117 L109 99" stroke="#74F94D" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
+    <path d="M146 115 L164 92" stroke="#00FF00" stroke-width="4" stroke-linecap="round" stroke-opacity="0.9"/>
+    <path d="M159 117 L173 99" stroke="#74F94D" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
+  </g>
+
+  <!-- Friendly confident smile + cheek glow -->
+  <ellipse cx="86" cy="132" rx="8" ry="4" fill="#00B838" fill-opacity="0.45"/>
+  <ellipse cx="170" cy="132" rx="8" ry="4" fill="#00B838" fill-opacity="0.45"/>
+  <path d="M108 136 Q128 151 148 135" stroke="#05070A" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

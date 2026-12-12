@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" role="img" aria-label="Nibi mascot - happy">
+  <defs>
+    <radialGradient id="nibiSkinHappy" cx="42%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#CEFFB8"/>
+      <stop offset="46%" stop-color="#74F94D"/>
+      <stop offset="100%" stop-color="#00D43C"/>
+    </radialGradient>
+    <radialGradient id="nibiGlowHappy" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#00FF00" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#74F94D" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#00FF00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lensHappy" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E2D24"/>
+      <stop offset="55%" stop-color="#070A0D"/>
+      <stop offset="100%" stop-color="#153A22"/>
+    </linearGradient>
+    <linearGradient id="hoodieHappy" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#181F26"/>
+      <stop offset="100%" stop-color="#090C10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Big celebration neon aura & jump shadow -->
+  <circle cx="128" cy="114" r="106" fill="url(#nibiGlowHappy)"/>
+  <ellipse cx="128" cy="240" rx="44" ry="8" fill="#00FF00" fill-opacity="0.28"/>
+
+  <!-- Neon celebration sparkles -->
+  <g fill="#00FF00">
+    <path d="M36 68 L40 56 L44 68 L56 72 L44 76 L40 88 L36 76 L24 72 Z"/>
+    <path d="M216 54 L219 44 L222 54 L232 57 L222 60 L219 70 L216 60 L206 57 Z"/>
+  </g>
+  <g fill="#FACC15">
+    <path d="M128 14 L131 6 L134 14 L142 17 L134 20 L131 28 L128 20 L120 17 Z"/>
+    <circle cx="48" cy="126" r="4.5"/>
+    <circle cx="212" cy="128" r="4.5"/>
+  </g>
+  <circle cx="28" cy="100" r="3.5" fill="#FF2E93"/>
+  <circle cx="228" cy="94" r="3.5" fill="#FF2E93"/>
+
+  <!-- Antennae bouncing outward -->
+  <path d="M96 54 C84 32, 68 28, 60 22" stroke="#05070A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M96 54 C84 32, 68 28, 60 22" stroke="#74F94D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="58" cy="20" r="11" fill="#00FF00" stroke="#05070A" stroke-width="4"/>
+  <circle cx="55" cy="17" r="3.5" fill="#F2FFEC"/>
+
+  <path d="M160 54 C172 32, 188 28, 196 22" stroke="#05070A" stroke-width="10" stroke-linecap="round"/>
+  <path d="M160 54 C172 32, 188 28, 196 22" stroke="#74F94D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="198" cy="20" r="11" fill="#00FF00" stroke="#05070A" stroke-width="4"/>
+  <circle cx="195" cy="17" r="3.5" fill="#F2FFEC"/>
+
+  <!-- Both arms raised in triumph -->
+  <path d="M84 156 C60 144, 48 122, 46 96" stroke="#05070A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M84 156 C60 144, 48 122, 46 96" stroke="url(#nibiSkinHappy)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="46" cy="90" r="9.5" fill="#74F94D" stroke="#05070A" stroke-width="3.5"/>
+
+  <path d="M172 156 C196 144, 208 122, 210 96" stroke="#05070A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M172 156 C196 144, 208 122, 210 96" stroke="url(#nibiSkinHappy)" stroke-width="10" stroke-linecap="round"/>
+  <!-- Festival wristband glowing on raised right wrist -->
+  <g transform="translate(206 112) rotate(10)">
+    <rect x="-8" y="-5" width="16" height="10" rx="3" fill="#FF2E93" stroke="#05070A" stroke-width="2.5"/>
+    <line x1="-6" y1="0" x2="6" y2="0" stroke="#00FF00" stroke-width="2.5"/>
+    <path d="M7 2 L16 6 M7 -1 L16 -2" stroke="#FF2E93" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <circle cx="210" cy="90" r="9.5" fill="#74F94D" stroke="#05070A" stroke-width="3.5"/>
+
+  <!-- Torso (slightly lifted off ground in a jump) -->
+  <path d="M84 148 C84 138, 172 138, 172 148 L178 202 C178 212, 166 218, 128 218 C90 218, 78 212, 78 202 Z" fill="url(#hoodieHappy)" stroke="#05070A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M98 146 C112 158, 144 158, 158 146" stroke="#00FF00" stroke-width="4" stroke-linecap="round"/>
+  <!-- NIBIRU ringed planet badge -->
+  <circle cx="128" cy="180" r="11" fill="#00FF00"/>
+  <ellipse cx="128" cy="180" rx="22" ry="6" transform="rotate(-16 128 180)" stroke="#74F94D" stroke-width="3" fill="none"/>
+  <circle cx="124" cy="177" r="2.5" fill="#05070A"/>
+
+  <!-- Jumping feet angled happily -->
+  <ellipse cx="102" cy="218" rx="15" ry="9" transform="rotate(-18 102 218)" fill="#0A0E12" stroke="#00FF00" stroke-width="3"/>
+  <ellipse cx="154" cy="218" rx="15" ry="9" transform="rotate(18 154 218)" fill="#0A0E12" stroke="#00FF00" stroke-width="3"/>
+
+  <!-- Alien Head -->
+  <path d="M128 38 C174 38, 198 68, 192 106 C187 136, 158 156, 128 156 C98 156, 69 136, 64 106 C58 68, 82 38, 128 38 Z" fill="url(#nibiSkinHappy)" stroke="#05070A" stroke-width="5.5" stroke-linejoin="round"/>
+  <ellipse cx="106" cy="60" rx="18" ry="8" transform="rotate(-18 106 60)" fill="#ECFFE4" fill-opacity="0.72"/>
+
+  <!-- Sunglasses with glowing star-shine -->
+  <g>
+    <path d="M62 91 L72 90 M194 91 L184 90" stroke="#05070A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M70 86 C72 78, 118 78, 122 88 C123 106, 108 116, 90 114 C74 112, 68 100, 70 86 Z" fill="url(#lensHappy)" stroke="#05070A" stroke-width="4.5"/>
+    <path d="M186 86 C184 78, 138 78, 134 88 C133 106, 148 116, 166 114 C182 112, 188 100, 186 86 Z" fill="url(#lensHappy)" stroke="#05070A" stroke-width="4.5"/>
+    <path d="M121 89 Q128 85 135 89" stroke="#00FF00" stroke-width="4" stroke-linecap="round"/>
+    <!-- Star sparkles reflected in both lenses -->
+    <path d="M96 90 L98 96 L104 98 L98 100 L96 106 L94 100 L88 98 L94 96 Z" fill="#00FF00"/>
+    <path d="M160 90 L162 96 L168 98 L162 100 L160 106 L158 100 L152 98 L158 96 Z" fill="#00FF00"/>
+  </g>
+
+  <!-- Big joyful open grin -->
+  <path d="M102 124 Q128 128 154 124 C152 144, 140 150, 128 150 C116 150, 104 144, 102 124 Z" fill="#05070A" stroke="#05070A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M114 143 Q128 136 142 143 Q128 149 114 143 Z" fill="#FF2E93"/>
+  <path d="M108 126 Q128 130 148 126" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
