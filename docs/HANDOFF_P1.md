@@ -30,12 +30,15 @@ Citește înainte de orice: `AGENTS.md`, `docs/QUESTS_PLAN.md`, `docs/QUESTS_CON
 |---|---|---|
 | Quests API (Fastify, stare în memorie + `data/quests/state.json`) | `apps/api/src/quests/` | toate rutele din contract, SSE `/api/events`, QR rotativ HMAC 30 s, ledger scoici, 300 jucători falși |
 | Quest de clip (HookLab) | `apps/api/src/quests/clip.ts` | testat: clip MP4 în ~36 s, eveniment `clip`, cere `API_MOCK=0` |
-| Ecrane de operare | `apps/api/public/ops/` → `http://<IP>:4000/ops/` | screen (proiector), station (QR), staff (confirmă quest/voucher), admin (Quest Master) |
+| Ecrane de operare | `apps/api/public/ops/` → `http://<IP>:4000/ops/` | screen (proiector, cu duel live și clipuri gata), station (QR), staff (confirmă quest/voucher), admin (Quest Master) |
 | QR ca SVG | `GET /api/qr?data=...` | gata |
 | Simulator demo | `npm run quests:sim` (din `apps/api`) | gata |
 | Launcher demo | `npm run demo -- --reset --sim` (din `apps/api`) | pornește brain + API + web, afișează adresele |
 | AI (P3) | `services/brain/quests_ai.py` | `/verify-photo` ~2,8 s, `/quest-master` ~3,8 s, `/trivia` ~1,4 s, cu Gemini real |
-| App jucător (P2) | `apps/web/src/quests/` (Vite + React) | onboarding, hartă/zone, quest mode cu Nibi, claim QR merg cu API-ul real |
+| App jucător (P2) | `apps/web/src/quests/` (Vite + React) | onboarding, quest mode cu Nibi, claim QR, dueluri, shop merg cu API-ul real |
+| Harta open-world (P1) | `apps/web/src/quests/map/`, `screens/MapView.tsx` | pan/zoom/pinch, pin-uri zone + quest-uri, ceață pe zone blocate, radar, rută, straturi, quest-uri flash |
+| Repetiție demo (17:20) | §9 pașii 2–7 | toți trec prin API cu brain real; poza greșită respinsă, flash ajunge pe telefon, duel + clip pe ecranul mare |
+| Artiști trivia | `QUESTS_ARTISTS` în `.env` | configurabil, documentat în `.env.example` |
 
 PIN staff implicit `1234` (`STAFF_PIN` în `.env`). Coduri secrete seed: `q-cod-scena` = `NIBIRU27`, `q-lidl-snack` = `LIDL50`.
 
@@ -50,13 +53,12 @@ Brain-ul are nevoie de `services/brain/.venv` cu dependențele (`uv pip install 
 
 ## Ce faci în continuare (în ordine)
 
-1. **Repetiția demo-ului (cel mai important).** Urmează scenariul de 3 minute din `docs/QUESTS_PLAN.md` §9 cap-coadă, cu `npm run demo -- --reset --sim`, ecranul mare deschis în browser și aplicația pe telefon (sau browser în mod mobil). Notează orice pas care nu merge și repară ce ține de API sau de ecranele de operare. Ce ține de web sau brain → scrie mesajul pentru P2 sau P3.
-2. **Artiștii pentru trivia:** în `apps/api/src/quests/brain.ts` lista e fixă (`Lil Uzi Vert, Yeat, Swae Lee, Trippie Redd, Ken Carson`). Fă-o configurabilă (de exemplu `QUESTS_ARTISTS` în `.env`, separat prin virgulă, cu lista actuală ca implicită) și documenteaz-o în `.env.example`.
-3. **Integrează ce urcă P2 și P3.** Verifică des (la ~30 min) cu `git fetch --all --prune` și `git log --oneline main..origin/<branch>` pentru fiecare branch `p2/*` și `p3/*`. La merge:
+1. **Repetiția demo-ului pe telefoane reale.** Prin API e verificată; rămâne de rulat §9 din `docs/QUESTS_PLAN.md` cu 2 telefoane pe același Wi-Fi și proiectorul. Atenție: `npm run demo` încălzește AI-ul la pornire, așa că pornește-l cu 1–2 minute înainte. Ce ține de web sau brain → scrie mesajul pentru P2 sau P3.
+2. **Integrează ce urcă P2 și P3.** Verifică des (la ~30 min) cu `git fetch --all --prune` și `git log --oneline main..origin/<branch>` pentru fiecare branch `p2/*` și `p3/*`. La merge:
    - păstrează versiunea din main pentru `docs/QUESTS_*.md` și `contracts/fixtures/quests/*` dacă branch-ul lor are copii vechi;
-   - de la P3 ia doar codul, fără clipuri `gr_*`/`real_*`, crawler sau `trends.json` (`git checkout origin/<branch> -- <fișiere>` pe un branch `p1/merge-...`);
+   - de la P3 ia doar codul, fără clipuri `gr_*`/`real_*`, crawler sau `trends.json` (`git checkout origin/<branch> -- <fișiere>` pe un branch `p1/merge-...`). `p3/brain` și `p3/quests-brain` au doar commit-uri vechi cu clipuri: nu le merge;
    - rulează `npm run build` în `apps/web` și `pytest tests/test_quests.py` în `services/brain` înainte de merge.
-4. **Dacă rămâne timp:** pe ecranul mare (`apps/api/public/ops/screen.html`), arată în feed clipurile gata (evenimentul `clip`) cu thumbnail-ul (`clip.thumb_url`).
+3. **Netestat încă:** cumpărarea unei recompense din aplicație, quest-ul de clip din aplicație (upload de pe telefon), pinch pe telefon real, modul de noapte al hărții.
 
 **Freeze la H+18 (13 dec 05:00):** după ora asta doar fix-uri de bug-uri, fără funcții noi.
 
