@@ -1,0 +1,132 @@
+[
+  {
+    "id": "sponsor-village",
+    "name": "Sponsor Village",
+    "tagline": "Încearcă, gustă, câștigă",
+    "order": -3,
+    "map": {
+      "x": 12,
+      "y": 62,
+      "size": "m"
+    },
+    "color": "#E11D48",
+    "emoji": "🎪",
+    "unlock_level": 2,
+    "quest_count": 2,
+    "done_count": 0,
+    "sponsor": "Coca-Cola, OPPO, Orange"
+  },
+  {
+    "id": "food-promenade",
+    "name": "Food Promenade",
+    "tagline": "30+ restaurante pe plajă",
+    "order": -2,
+    "map": {
+      "x": 24,
+      "y": 30,
+      "size": "m"
+    },
+    "color": "#F97316",
+    "emoji": "🍔",
+    "unlock_level": 1,
+    "quest_count": 2,
+    "done_count": 1,
+    "sponsor": "Lidl"
+  },
+  {
+    "id": "golden-circle",
+    "name": "Golden Circle",
+    "tagline": "Cel mai bun view din festival",
+    "order": -1,
+    "map": {
+      "x": 38,
+      "y": 50,
+      "size": "l"
+    },
+    "color": "#FACC15",
+    "emoji": "👑",
+    "unlock_level": 3,
+    "quest_count": 1,
+    "done_count": 0
+  },
+  {
+    "id": "main-stage",
+    "name": "Main Stage",
+    "tagline": "Inima festivalului",
+    "order": 0,
+    "map": {
+      "x": 55,
+      "y": 42,
+      "size": "xl"
+    },
+    "color": "#00FF00",
+    "emoji": "🎤",
+    "unlock_level": 1,
+    "quest_count": 4,
+    "done_count": 1
+  },
+  {
+    "id": "lunapark",
+    "name": "Lunapark",
+    "tagline": "Roata, karting, tiroliană",
+    "order": 1,
+    "map": {
+      "x": 72,
+      "y": 26,
+      "size": "l"
+    },
+    "color": "#A855F7",
+    "emoji": "🎡",
+    "unlock_level": 1,
+    "quest_count": 4,
+    "done_count": 1
+  },
+  {
+    "id": "sport-arena",
+    "name": "Sport Arena",
+    "tagline": "Baschet și padel la mare",
+    "order": 2,
+    "map": {
+      "x": 80,
+      "y": 58,
+      "size": "m"
+    },
+    "color": "#3B82F6",
+    "emoji": "🏀",
+    "unlock_level": 1,
+    "quest_count": 2,
+    "done_count": 0
+  },
+  {
+    "id": "muzeul-planetelor",
+    "name": "Muzeul Planetelor",
+    "tagline": "Acasă la Nibi",
+    "order": 3,
+    "map": {
+      "x": 64,
+      "y": 76,
+      "size": "m"
+    },
+    "color": "#06B6D4",
+    "emoji": "🪐",
+    "unlock_level": 2,
+    "quest_count": 1,
+    "done_count": 0
+  },
+  {
+    "id": "eco-camp",
+    "name": "Eco Camp",
+    "tagline": "Camping, reciclare, hidratare",
+    "order": 4,
+    "map": {
+      "x": 36,
+      "y": 84,
+      "size": "m"
+    },
+    "color": "#22C55E",
+    "emoji": "🌱",
+    "unlock_level": 1,
+    "quest_count": 1,
+    "done_count": 0
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "scope": "day",
+  "top": [
+    {
+      "rank": 1,
+      "player_id": "p-0001",
+      "nickname": "NibiFan",
+      "avatar": "👽",
+      "xp": 4820
+    },
+    {
+      "rank": 2,
+      "player_id": "p-0002",
+      "nickname": "Costi",
+      "avatar": "😎",
+      "xp": 4310
+    },
+    {
+      "rank": 3,
+      "player_id": "p-0003",
+      "nickname": "AnaMaria",
+      "avatar": "🌊",
+      "xp": 3990
+    },
+    {
+      "rank": 4,
+      "player_id": "p-0004",
+      "nickname": "Vlad2k",
+      "avatar": "🔥",
+      "xp": 3720
+    },
+    {
+      "rank": 5,
+      "player_id": "p-0005",
+      "nickname": "Bianca",
+      "avatar": "💚",
+      "xp": 3500
+    },
+    {
+      "rank": 6,
+      "player_id": "p-0006",
+      "nickname": "Teo",
+      "avatar": "🎧",
+      "xp": 3290
+    },
+    {
+      "rank": 7,
+      "player_id": "p-0007",
+      "nickname": "Mara",
+      "avatar": "🦋",
+      "xp": 3010
+    },
+    {
+      "rank": 8,
+      "player_id": "p-0008",
+      "nickname": "Dragos",
+      "avatar": "🏀",
+      "xp": 2875
+    },
+    {
+      "rank": 9,
+      "player_id": "p-0009",
+      "nickname": "Ioana",
+      "avatar": "🌴",
+      "xp": 2760
+    },
+    {
+      "rank": 10,
+      "player_id": "p-0010",
+      "nickname": "Rares",
+      "avatar": "⚡",
+      "xp": 2610
+    }
+  ],
+  "me": {
+    "rank": 37,
+    "player_id": "p-7f3a",
+    "nickname": "Rechinu",
+    "avatar": "🦈",
+    "xp": 1340
+  },
+  "around_me": [
+    {
+      "rank": 35,
+      "player_id": "p-0035",
+      "nickname": "Sami",
+      "avatar": "🐙",
+      "xp": 1395
+    },
+    {
+      "rank": 36,
+      "player_id": "p-0036",
+      "nickname": "Luca",
+      "avatar": "🎯",
+      "xp": 1360
+    },
+    {
+      "rank": 37,
+      "player_id": "p-7f3a",
+      "nickname": "Rechinu",
+      "avatar": "🦈",
+      "xp": 1340
+    },
+    {
+      "rank": 38,
+      "player_id": "p-0038",
+      "nickname": "Irina",
+      "avatar": "🌸",
+      "xp": 1310
+    },
+    {
+      "rank": 39,
+      "player_id": "p-0039",
+      "nickname": "Matei",
+      "avatar": "🚀",
+      "xp": 1290
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+[
+  {
+    "id": "q-cod-scena",
+    "title": "Codul secret de pe scenă",
+    "description": "În pauza dintre seturi apare un cod pe ecranele Main Stage. Prinde-l înainte să dispară.",
+    "category": "artisti",
+    "rarity": "rare",
+    "verification": "code",
+    "xp": 120,
+    "shells": 80,
+    "zone_id": "main-stage",
+    "spot": "Ecranele Main Stage",
+    "guide": [
+      "Salut, sunt Nibi! Ecranele mari ascund un cod.",
+      "Apare doar 3 minute între seturi. Fii cu ochii pe ele!",
+      "Scrie codul aici și scoicile sunt ale tale."
+    ],
+    "completions": 812,
+    "done": false
+  },
+  {
+    "id": "q-primele-10",
+    "title": "Fii acolo din primul minut",
+    "description": "Scanează QR-ul de la totemul din fața scenei în primele 10 minute ale setului Yeat.",
+    "category": "artisti",
+    "rarity": "epic",
+    "verification": "qr",
+    "xp": 250,
+    "shells": 150,
+    "zone_id": "main-stage",
+    "spot": "Totemul din fața scenei",
+    "guide": [
+      "Yeat urcă pe scenă curând!",
+      "Totemul verde din fața scenei are un QR care se schimbă la 30 de secunde.",
+      "Scanează-l cu camera telefonului și ai intrat în istorie."
+    ],
+    "completions": 143,
+    "done": false,
+    "artist": "Yeat",
+    "station_id": "st-main",
+    "max_completions": 500
+  },
+  {
+    "id": "q-poza-afis",
+    "title": "Poză cu afișul 2027",
+    "description": "Fă o poză cu afișul oficial Beach, Please! 2027.",
+    "category": "social",
+    "rarity": "common",
+    "verification": "photo",
+    "xp": 50,
+    "shells": 30,
+    "zone_id": "main-stage",
+    "spot": "Intrarea principală",
+    "guide": [
+      "Afișul cu line-up-ul e la intrare, nu ai cum să-l ratezi.",
+      "Fă o poză în care se vede clar afișul. AI-ul meu o verifică imediat."
+    ],
+    "completions": 2210,
+    "done": true,
+    "photo_prompt": "Poza conține un afiș sau un banner Beach, Please! (logo, line-up sau numele festivalului)."
+  },
+  {
+    "id": "q-reactie-clip",
+    "title": "Clipul tău de festival",
+    "description": "Filmează-ți reacția la refren și primești un clip TikTok gata de postat, cu piesa artistului.",
+    "category": "social",
+    "rarity": "epic",
+    "verification": "clip",
+    "xp": 250,
+    "shells": 150,
+    "zone_id": "main-stage",
+    "spot": "Oriunde în fața scenei",
+    "guide": [
+      "Asta e preferatul meu: tu filmezi, eu montez.",
+      "Urcă 2–3 poze sau un video scurt cu reacția ta.",
+      "Primești clipul cu piesa artistului, gata de TikTok."
+    ],
+    "completions": 96,
+    "done": false,
+    "artist": "Lil Uzi Vert"
+  },
+  {
+    "id": "q-golden-sunset",
+    "title": "Apusul din Golden Circle",
+    "description": "Prinde apusul din Golden Circle și fă o poză cu scena în fundal.",
+    "category": "explorare",
+    "rarity": "legendary",
+    "verification": "photo",
+    "xp": 500,
+    "shells": 300,
+    "zone_id": "golden-circle",
+    "spot": "Golden Circle",
+    "guide": [
+      "Puțini ajung aici. Tu ești unul dintre ei.",
+      "Așteaptă apusul și fă o poză cu scena în spate.",
+      "Legendary înseamnă 500 XP. Merită fiecare secundă."
+    ],
+    "completions": 12,
+    "done": false,
+    "photo_prompt": "Poza arată un apus sau cer de seară și o scenă de festival în fundal."
+  },
+  {
+    "id": "q-roata",
+    "title": "Urcă în roata panoramică",
+    "description": "Vezi tot NIBIRU de sus. Scanează QR-ul de la intrarea în roată.",
+    "category": "explorare",
+    "rarity": "common",
+    "verification": "qr",
+    "xp": 50,
+    "shells": 30,
+    "zone_id": "lunapark",
+    "spot": "Roata panoramică",
+    "guide": [
+      "De sus se vede tot festivalul. Și marea!",
+      "Scanează QR-ul de la intrarea în roată și te-am bifat."
+    ],
+    "completions": 3410,
+    "done": true,
+    "station_id": "st-roata"
+  },
+  {
+    "id": "q-karting",
+    "title": "Tur de karting sub 60 s",
+    "description": "Fă un tur de karting sub 60 de secunde. Staff-ul confirmă timpul.",
+    "category": "sport",
+    "rarity": "rare",
+    "verification": "staff",
+    "xp": 120,
+    "shells": 80,
+    "zone_id": "lunapark",
+    "spot": "Pista de karting",
+    "guide": [
+      "Vrum vrum! Sub 60 de secunde și ești pe podium.",
+      "Arată-i staff-ului QR-ul tău din tab-ul Eu după tur."
+    ],
+    "completions": 388,
+    "done": false
+  },
+  {
+    "id": "q-tiroliana",
+    "title": "Zbor pe tiroliană",
+    "description": "Coboară pe tiroliană deasupra festivalului.",
+    "category": "explorare",
+    "rarity": "rare",
+    "verification": "qr",
+    "xp": 120,
+    "shells": 80,
+    "zone_id": "lunapark",
+    "spot": "Tiroliana",
+    "guide": [
+      "Ții minte cum e să zbori? Eu da, vin din spațiu.",
+      "Scanează QR-ul de la plecare și pornește."
+    ],
+    "completions": 1204,
+    "done": false,
+    "station_id": "st-tiroliana"
+  },
+  {
+    "id": "q-triple",
+    "title": "3 aruncări de 3 puncte",
+    "description": "Bagă 3 aruncări de trei puncte pe terenul de baschet. Staff-ul confirmă.",
+    "category": "sport",
+    "rarity": "rare",
+    "verification": "staff",
+    "xp": 120,
+    "shells": 80,
+    "zone_id": "sport-arena",
+    "spot": "Terenul de baschet",
+    "guide": [
+      "Hai să vedem aruncarea aia!",
+      "3 triple și staff-ul îți scanează QR-ul de profil."
+    ],
+    "completions": 421,
+    "done": false
+  },
+  {
+    "id": "q-padel",
+    "title": "Un set de padel",
+    "description": "Joacă un set de padel cu crew-ul tău.",
+    "category": "sport",
+    "rarity": "common",
+    "verification": "staff",
+    "xp": 50,
+    "shells": 30,
+    "zone_id": "sport-arena",
+    "spot": "Terenurile de padel",
+    "guide": [
+      "Padel la mare? Nu există ceva mai de vară.",
+      "Staff-ul confirmă după set."
+    ],
+    "completions": 960,
+    "done": false
+  },
+  {
+    "id": "q-coca-cola",
+    "title": "Coca-Cola Zero rece",
+    "description": "Gustă o Coca-Cola Zero la standul Coca-Cola și scanează QR-ul de pe tejghea.",
+    "category": "parteneri",
+    "rarity": "common",
+    "verification": "qr",
+    "xp": 50,
+    "shells": 30,
+    "zone_id": "sponsor-village",
+    "spot": "Standul Coca-Cola",
+    "guide": [
+      "E cald, știu. Standul Coca-Cola are ceva rece pentru tine.",
+      "Scanează QR-ul de pe tejghea."
+    ],
+    "completions": 5120,
+    "done": false,
+    "sponsor": "Coca-Cola",
+    "station_id": "st-cocacola",
+    "max_completions": 1000
+  },
+  {
+    "id": "q-oppo-selfie",
+    "title": "Selfie la OPPO Photo Spot",
+    "description": "Fă un selfie la OPPO Photo Spot, cu ecranul gigant în spate.",
+    "category": "parteneri",
+    "rarity": "rare",
+    "verification": "photo",
+    "xp": 120,
+    "shells": 80,
+    "zone_id": "sponsor-village",
+    "spot": "OPPO Photo Spot",
+    "guide": [
+      "Zâmbește! OPPO are cel mai tare spot de poze.",
+      "Fă un selfie în care se vede brandingul OPPO."
+    ],
+    "completions": 1733,
+    "done": false,
+    "sponsor": "OPPO",
+    "photo_prompt": "Selfie în care se vede un stand sau branding OPPO."
+  },
+  {
+    "id": "q-lidl-snack",
+    "title": "Gustarea de pe Promenadă",
+    "description": "Ia o gustare de la Lidl pe Food Promenade.",
+    "category": "parteneri",
+    "rarity": "common",
+    "verification": "code",
+    "xp": 50,
+    "shells": 30,
+    "zone_id": "food-promenade",
+    "spot": "Standul Lidl",
+    "guide": [
+      "Foame? Și mie, dar eu mănânc doar praf de stele.",
+      "Codul e pe bonul de la standul Lidl."
+    ],
+    "completions": 2890,
+    "done": false,
+    "sponsor": "Lidl"
+  },
+  {
+    "id": "q-hidratare",
+    "title": "Bea apă, rămâi în joc",
+    "description": "Umple-ți sticla la un punct de hidratare.",
+    "category": "comunitate",
+    "rarity": "common",
+    "verification": "qr",
+    "xp": 50,
+    "shells": 30,
+    "zone_id": "food-promenade",
+    "spot": "Punctul de hidratare",
+    "guide": [
+      "Regula numărul 1 la festival: bea apă!",
+      "Scanează QR-ul de la punctul de hidratare."
+    ],
+    "completions": 4011,
+    "done": true,
+    "station_id": "st-apa"
+  },
+  {
+    "id": "q-muzeu",
+    "title": "Găsește-l pe Nibi în muzeu",
+    "description": "Statuia mea e ascunsă în Muzeul Planetelor. Fă o poză cu ea.",
+    "category": "explorare",
+    "rarity": "epic",
+    "verification": "photo",
+    "xp": 250,
+    "shells": 150,
+    "zone_id": "muzeul-planetelor",
+    "spot": "Muzeul Planetelor",
+    "guide": [
+      "Muzeul Planetelor e casa mea!",
+      "Undeva printre planete e o statuie cu mine. Găsește-o și fă o poză."
+    ],
+    "completions": 77,
+    "done": false,
+    "photo_prompt": "Poza arată o statuie sau figurină de extraterestru într-o expoziție despre planete."
+  },
+  {
+    "id": "q-reciclare",
+    "title": "5 pahare la reciclare",
+    "description": "Du 5 pahare la punctul de reciclare din Eco Camp.",
+    "category": "comunitate",
+    "rarity": "common",
+    "verification": "staff",
+    "xp": 50,
+    "shells": 30,
+    "zone_id": "eco-camp",
+    "spot": "Punctul de reciclare",
+    "guide": [
+      "Planeta mea e curată. Hai s-o păstrăm și pe a ta.",
+      "Staff-ul de la reciclare îți confirmă paharele."
+    ],
+    "completions": 1566,
+    "done": false
+  },
+  {
+    "id": "q-flash-roata",
+    "title": "FLASH: Roata în 15 minute",
+    "description": "Food Promenade e aglomerată. Primii 100 care ajung la roata panoramică iau bonus dublu.",
+    "category": "explorare",
+    "rarity": "rare",
+    "verification": "qr",
+    "xp": 240,
+    "shells": 160,
+    "zone_id": "lunapark",
+    "spot": "Roata panoramică",
+    "guide": [
+      "Alertă flash! Ai 15 minute.",
+      "Lasă coada de la mâncare și fugi la roată. Primii 100 iau bonus dublu!"
+    ],
+    "completions": 34,
+    "done": false,
+    "flash": true,
+    "station_id": "st-roata",
+    "max_completions": 100,
+    "starts_at": "2027-07-09T19:00:00Z",
+    "ends_at": "2027-07-09T19:15:00Z"
+  }
+]
