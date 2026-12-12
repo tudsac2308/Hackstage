@@ -19,9 +19,13 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@fixtures/*": [
+        "../../contracts/fixtures/quests/*"
       ]
     },
     "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
     "noEmit": true
   },
   "exclude": ["dist"]

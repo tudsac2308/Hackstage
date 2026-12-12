@@ -1,0 +1,77 @@
+[
+  {
+    "id": "r-badge-explorer",
+    "name": "Badge Explorator",
+    "description": "Pentru cine a vizitat toate zonele.",
+    "tier": "guaranteed",
+    "cost": 0,
+    "stock": 999999,
+    "emoji": "🧭"
+  },
+  {
+    "id": "r-cola",
+    "name": "Coca-Cola Zero rece",
+    "description": "O doză rece la orice stand Coca-Cola.",
+    "tier": "shop",
+    "cost": 300,
+    "stock": 412,
+    "sponsor": "Coca-Cola",
+    "emoji": "🥤"
+  },
+  {
+    "id": "r-meniu",
+    "name": "Meniu complet pe Promenadă",
+    "description": "Un meniu la alegere de la standul Lidl.",
+    "tier": "shop",
+    "cost": 800,
+    "stock": 38,
+    "sponsor": "Lidl",
+    "emoji": "🍔"
+  },
+  {
+    "id": "r-fastlane",
+    "name": "Fast Lane la intrare",
+    "description": "Intri fără coadă o seară.",
+    "tier": "shop",
+    "cost": 1000,
+    "stock": 25,
+    "emoji": "⚡"
+  },
+  {
+    "id": "r-merch",
+    "name": "Tricou Quests (nu se vinde)",
+    "description": "Merch exclusiv, doar pentru jucători.",
+    "tier": "shop",
+    "cost": 1500,
+    "stock": 60,
+    "emoji": "👕"
+  },
+  {
+    "id": "r-powerbank",
+    "name": "Powerbank OPPO",
+    "description": "Ca să nu rămâi fără baterie până la headliner.",
+    "tier": "shop",
+    "cost": 1200,
+    "stock": 15,
+    "sponsor": "OPPO",
+    "emoji": "🔋"
+  },
+  {
+    "id": "r-golden",
+    "name": "Upgrade Golden Circle",
+    "description": "O seară în Golden Circle. Top 50 al zilei.",
+    "tier": "competitive",
+    "cost": 0,
+    "stock": 40,
+    "emoji": "👑"
+  },
+  {
+    "id": "r-soundcheck",
+    "name": "Acces la soundcheck",
+    "description": "Vezi soundcheck-ul unui artist. Top 10 + un quest legendary.",
+    "tier": "competitive",
+    "cost": 0,
+    "stock": 5,
+    "emoji": "🎧"
+  }
+]

@@ -31,9 +31,17 @@ export default defineConfig(() => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
+        // Quests fixtures live at the repo root (contracts/), shared with apps/api.
+        '@fixtures': path.resolve(__dirname, '../../contracts/fixtures/quests'),
       },
     },
     server: {
+      // Phones on the laptop's IP call same-origin /api; Vite forwards it to apps/api.
+      proxy: {
+        '/api': { target: process.env.API_PROXY_TARGET ?? 'http://localhost:4000', changeOrigin: true },
+        '/files': { target: process.env.API_PROXY_TARGET ?? 'http://localhost:4000', changeOrigin: true },
+      },
+      fs: { allow: [path.resolve(__dirname, '../..')] },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
