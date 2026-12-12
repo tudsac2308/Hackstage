@@ -4,7 +4,7 @@
 
 ## 1. Ce construim (pitch într-o frază)
 
-**HookLab: urci o piesă, primești în 2 minute 30 de clipuri UGC gata de postat pe TikTok/Reels, iar HookLab învață din views ce merge și generează valul următor.**
+**HookLab: urci o piesă, primești 30 de clipuri UGC gata de postat pe TikTok/Reels (concepte în secunde, clipuri în minute), iar HookLab învață din views ce merge și generează valul următor.**
 
 Atacă direct „Jackpot”-ul organizatorilor: *UGC-style videos for artists and their songs, made automatically for TikTok and Instagram.*
 
@@ -95,18 +95,24 @@ Diferențiere față de Freebeat / Cliptalk / Neural Frames (care fac clipuri *e
 ## 6. Demo (3 minute)
 
 1. **0:00–0:20 Problema**: „Un label are 200 de piese. Fiecare are nevoie de 30–50 de UGC-uri ca să aibă o șansă pe TikTok. Asta înseamnă oameni, zile, bani.”
-2. **0:20–1:40 Live**: upload piesă → hook-uri detectate (forma de undă cu hook-ul evidențiat) → 30 de concepte → galerie care se umple cu clipuri. Dăm play la 3 dintre ele.
+2. **0:20–1:40 Live**: upload piesă → hook-uri detectate (forma de undă cu hook-ul evidențiat) → 30 de concepte în câteva secunde → **pornim randarea doar pentru 4 concepte** (câte unul pe format, ~1.5 min pe laptop). Cât se randează, arătăm conceptele (text, caption, rationale). Apoi deschidem galeria pre-randată a aceleiași piese (30 de clipuri din seed) și dăm play la 3. Cele 4 clipuri live apar în galerie spre final.
 3. **1:40–2:20 Dovada**: „Am postat 5 clipuri aseară. Iată views-urile reale.” → Next wave generat din câștigători.
 4. **2:20–2:50 Business**: cost per clip (~cenți), timp (2 min vs. 2 zile), cum îl folosește un label de luni.
-5. **2:50–3:00 Închidere**: „HookLab: hook-ul piesei tale, în 30 de feluri, în 2 minute.”
+5. **2:50–3:00 Închidere**: „HookLab: hook-ul piesei tale, în 30 de feluri, fără o zi de filmare.”
 
 Backup: video înregistrat al demo-ului complet, în caz că pică wifi-ul sau render-ul.
+
+**Timpi măsurați** (12 dec., laptop P1: i7-11370H, 8 thread-uri; clipuri de 12s cu b-roll video):
+- Analiză + concepte: ~5s pe piesă.
+- Randare: ~25s pe clip, 2 clipuri în paralel → 4 clipuri ≈ 1.5 min, 30 de clipuri ≈ 13 min. Mai multe clipuri în paralel sau preset x264 mai rapid nu ajută (blocajul e desenarea frame-urilor în Chrome).
+- Înainte de demo: `npm run seed -- --n 30` pe piesele de demo, cu cel puțin 30 de minute înainte. API-ul rămâne pornit, ca galeria să fie servită local.
+- În pitch nu promitem „30 de clipuri în 2 minute” pe laptop. Spunem: „conceptele sunt instant; randarea e paralelizabilă: pe laptop ~25s/clip, în cloud toate clipurile rulează simultan”. Asta din urmă e o estimare, nu am măsurat-o.
 
 ## 7. Riscuri
 
 | Risc | Ce facem |
 |---|---|
-| Render-ul Remotion e lent | Randări de 7–15s, 720×1280, concurență 2–4; pre-randăm pentru demo |
+| Render-ul Remotion e lent | Confirmat: ~25s/clip pe laptopul P1. Pre-randăm galeria cu seed-ul; live randăm doar 4 clipuri |
 | Gemini greșește timestamp-urile | librosa decide hook-ul, Gemini doar etichetează; versuri editabile în UI |
 | Clipurile arată „AI slop” | Fonturi și stiluri TikTok native, text scurt, b-roll real (Pexels) > b-roll generat |
 | Drepturi pe piese/poze | Folosim piese cu acordul organizatorilor (întrebăm pe Discord); menționăm asta în pitch |
