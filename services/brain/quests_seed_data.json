@@ -3,10 +3,10 @@
     "festival": "Beach, Please! 2027",
     "resort": "NIBIRU, Costinești",
     "mascot": "Nibi",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "quest_count": 25,
     "reward_count": 8,
-    "trivia_backup_count": 32
+    "trivia_backup_count": 50
   },
   "quests": [
     {
@@ -571,164 +571,304 @@
   ],
   "trivia_backup": [
     {
+      "topic": "festival",
       "q": "În ce stațiune de la Marea Neagră are loc Beach, Please!?",
       "options": ["Mamaia", "Costinești", "Vama Veche", "Eforie Nord"],
       "answer": 1
     },
     {
+      "topic": "festival",
       "q": "Cum se numește resortul tematic care găzduiește Beach, Please! 2027?",
       "options": ["NIBIRU", "Neptun", "Saturn", "Olimp"],
       "answer": 0
     },
     {
-      "q": "Care dintre acești artiști este în line-up-ul Beach, Please! 2027?",
-      "options": ["Coldplay", "Ed Sheeran", "Lil Uzi Vert", "Adele"],
-      "answer": 2
-    },
-    {
-      "q": "Ce artist din label-ul Opium urcă pe scenă la Beach, Please! 2027?",
-      "options": ["Post Malone", "Bad Bunny", "The Weeknd", "Ken Carson"],
-      "answer": 3
-    },
-    {
-      "q": "Care este celebrul hit din 2017 care l-a consacrat pe Lil Uzi Vert?",
-      "options": ["XO Tour Llif3", "Sicko Mode", "God's Plan", "Humble"],
-      "answer": 0
-    },
-    {
-      "q": "Cu cine a lansat Swae Lee piesa „Sunflower” din Spider-Verse?",
-      "options": ["Drake", "Post Malone", "Future", "Travis Scott"],
-      "answer": 1
-    },
-    {
-      "q": "Ce album futurist al lui Yeat a debutat pe locul 2 în Billboard 200 în 2024?",
-      "options": ["Astroworld", "Utopia", "2093", "Rodeo"],
-      "answer": 2
-    },
-    {
-      "q": "Din ce duo hip-hop celebru face parte Swae Lee alături de Slim Jxmmi?",
-      "options": ["Migos", "OutKast", "Run The Jewels", "Rae Sremmurd"],
-      "answer": 3
-    },
-    {
-      "q": "Ce piesă a lui Trippie Redd cu Playboi Carti a explodat global pe TikTok?",
-      "options": ["Miss The Rage", "Goosebumps", "Lucid Dreams", "Magnolia"],
-      "answer": 0
-    },
-    {
+      "topic": "festival",
       "q": "Câte zile durează festivalul Beach, Please!?",
-      "options": ["2 zile", "5 zile", "3 zile", "7 zile"],
+      "options": ["2 zile", "3 zile", "5 zile", "7 zile"],
+      "answer": 2
+    },
+    {
+      "topic": "festival",
+      "q": "În ce lună are loc festivalul Beach, Please!?",
+      "options": ["Iunie", "Iulie", "August", "Septembrie"],
       "answer": 1
     },
     {
+      "topic": "festival",
+      "q": "Care este vârsta minimă de acces la Beach, Please!?",
+      "options": ["12 ani", "14 ani", "16 ani", "18 ani"],
+      "answer": 1
+    },
+    {
+      "topic": "festival",
+      "q": "Cine a fost headliner-ul mega-viral al ediției Beach, Please! 2024?",
+      "options": ["Travis Scott", "Eminem", "Ed Sheeran", "Coldplay"],
+      "answer": 0
+    },
+    {
+      "topic": "festival",
       "q": "Care este culoarea neon emblematică a brandingului Beach, Please!?",
       "options": ["Maro", "Galben pal", "Verde neon", "Gri perlat"],
       "answer": 2
     },
     {
+      "topic": "festival",
       "q": "Ce atracție din Lunapark oferă panoramă peste întreg NIBIRU?",
       "options": ["Piscina olimpică", "Pârtia de schi", "Submarinul", "Roata panoramică"],
       "answer": 3
     },
     {
+      "topic": "festival",
       "q": "Care este moneda din Beach, Please! Quests pe care o schimbi pe premii?",
       "options": ["Scoici", "Bilete de tren", "Fise de bowling", "Pene"],
       "answer": 0
     },
     {
-      "q": "Cum se numește extraterestrul-ghid care te ajută în Beach, Please! Quests?",
+      "topic": "festival",
+      "q": "Cum se numește extraterestrul-ghid din Beach, Please! Quests?",
       "options": ["Zorg", "Nibi", "Bubu", "Rex"],
       "answer": 1
     },
     {
+      "topic": "festival",
       "q": "Ce raritate de quest îți oferă cel mai mare bonus (500 XP)?",
       "options": ["Common", "Rare", "Epic", "Legendary"],
       "answer": 3
     },
     {
+      "topic": "festival",
       "q": "Ce zonă din NIBIRU reunește cele peste 30 de restaurante de pe plajă?",
       "options": ["Eco Camp", "Sport Arena", "Food Promenade", "Muzeul Planetelor"],
       "answer": 2
     },
     {
-      "q": "Ce album din 2023 l-a propulsat pe Ken Carson în topurile mondiale?",
-      "options": ["A Great Chaos", "Pink Tape", "Life's a Trip", "Up 2 Më"],
-      "answer": 0
-    },
-    {
+      "topic": "festival",
       "q": "Ce sport cu rachetă poți juca împreună cu crew-ul la Sport Arena?",
       "options": ["Curling", "Padel", "Hochei pe gheață", "Polo pe apă"],
       "answer": 1
     },
     {
-      "q": "Ce sunet inconfundabil apare frecvent în piesele lui Yeat?",
-      "options": ["Acordeonul", "Harpa", "Clopotul (Bell)", "Vioara clasică"],
-      "answer": 2
-    },
-    {
-      "q": "Pe ce album al lui Lil Uzi Vert se regăsește hitul „Just Wanna Rock”?",
-      "options": ["Graduation", "Rodeo", "Die Lit", "Pink Tape"],
+      "topic": "festival",
+      "q": "Ce zonă din NIBIRU este dedicată campingului, reciclării și hidratării?",
+      "options": ["Lunapark", "Sponsor Village", "Golden Circle", "Eco Camp"],
       "answer": 3
     },
     {
-      "q": "În ce oraș american s-a născut Lil Uzi Vert?",
-      "options": ["Philadelphia", "Miami", "Seattle", "Denver"],
-      "answer": 0
-    },
-    {
-      "q": "Cum se numește albumul de debut din 2018 al lui Trippie Redd?",
-      "options": ["Eternal Atake", "Life's a Trip", "SremmLife", "Lyfë"],
-      "answer": 1
-    },
-    {
-      "q": "Ce piesă a lui Yeat a devenit mega-virală pe TikTok datorită filmului Minions?",
-      "options": ["Black Beatles", "Taking a Walk", "Rich Minion", "Money Longer"],
-      "answer": 2
-    },
-    {
-      "q": "Ce hit al lui Rae Sremmurd (Swae Lee) a ajuns pe locul 1 în Billboard Hot 100?",
-      "options": ["Dark Knight Dummo", "Fighting My Demons", "20 Min", "Black Beatles"],
-      "answer": 3
-    },
-    {
-      "q": "Câte zone principale are harta NIBIRU din Beach, Please! Quests?",
-      "options": ["8 zone", "3 zone", "15 zone", "2 zone"],
-      "answer": 0
-    },
-    {
+      "topic": "festival",
       "q": "Unde este ascunsă statuia lui Nibi în festival?",
       "options": ["În Golden Circle", "În Muzeul Planetelor", "Pe pista de karting", "La intrarea principală"],
       "answer": 1
     },
     {
+      "topic": "festival",
+      "q": "Câte zone principale are harta NIBIRU din Beach, Please! Quests?",
+      "options": ["8 zone", "3 zone", "15 zone", "2 zone"],
+      "answer": 0
+    },
+    {
+      "topic": "festival",
+      "q": "La ce interval se rotește codul QR anti-fraudă de la stațiile din festival?",
+      "options": ["24 de ore", "10 minute", "1 oră", "30 de secunde"],
+      "answer": 3
+    },
+    {
+      "topic": "festival",
       "q": "Cât bonus de XP primești când câștigi un duel 1v1 Trivia?",
       "options": ["5 XP", "10 XP", "30 XP", "500 XP"],
       "answer": 2
     },
     {
-      "q": "La ce interval se rotește token-ul QR anti-fraudă de la stațiile din festival?",
-      "options": ["24 de ore", "10 minute", "1 oră", "30 de secunde"],
-      "answer": 3
+      "topic": "festival",
+      "q": "Care dintre acești artiști este confirmat în line-up-ul Beach, Please! 2027?",
+      "options": ["Coldplay", "Ed Sheeran", "Lil Uzi Vert", "Adele"],
+      "answer": 2
     },
     {
-      "q": "Ce artist din line-up-ul 2027 a lansat albumul „Eternal Atake”?",
-      "options": ["Lil Uzi Vert", "Trippie Redd", "Swae Lee", "Ken Carson"],
-      "answer": 0
-    },
-    {
-      "q": "Ce artist din line-up-ul 2027 a scos piesa „Taking a Walk”?",
-      "options": ["Yeat", "Trippie Redd", "Ken Carson", "Swae Lee"],
-      "answer": 1
-    },
-    {
+      "topic": "festival",
       "q": "Care este prima regulă a lui Nibi când petreci 5 zile pe plajă la festival?",
       "options": ["Să stai fără telefon", "Să nu dormi deloc", "Să bei apă și să te hidratezi", "Să porți geacă de iarnă"],
       "answer": 2
     },
     {
-      "q": "Ce zonă din NIBIRU este dedicată campingului, reciclării și hidratării?",
-      "options": ["Lunapark", "Sponsor Village", "Golden Circle", "Eco Camp"],
+      "topic": "Lil Uzi Vert",
+      "q": "Care este celebrul hit din 2017 care l-a consacrat pe Lil Uzi Vert?",
+      "options": ["XO Tour Llif3", "Sicko Mode", "God's Plan", "Humble"],
+      "answer": 0
+    },
+    {
+      "topic": "Lil Uzi Vert",
+      "q": "Ce album al lui Lil Uzi Vert din 2020 a debutat pe locul 1 în Billboard 200?",
+      "options": ["Eternal Atake", "Astroworld", "Whole Lotta Red", "Rodeo"],
+      "answer": 0
+    },
+    {
+      "topic": "Lil Uzi Vert",
+      "q": "Pe ce album din 2023 al lui Lil Uzi Vert se află hitul „Just Wanna Rock”?",
+      "options": ["Graduation", "Rodeo", "Die Lit", "Pink Tape"],
       "answer": 3
+    },
+    {
+      "topic": "Lil Uzi Vert",
+      "q": "În ce oraș american s-a născut Lil Uzi Vert?",
+      "options": ["Philadelphia", "Miami", "Seattle", "Denver"],
+      "answer": 0
+    },
+    {
+      "topic": "Lil Uzi Vert",
+      "q": "Ce piesă Jersey Club a lui Lil Uzi Vert a devenit un mega-trend de dans pe TikTok?",
+      "options": ["Just Wanna Rock", "Sunflower", "Miss The Rage", "Black Beatles"],
+      "answer": 0
+    },
+    {
+      "topic": "Lil Uzi Vert",
+      "q": "Cum se numește albumul de debut din 2017 al lui Lil Uzi Vert (cu „XO Tour Llif3”)?",
+      "options": ["Luv Is Rage 2", "Life's a Trip", "SremmLife", "A Great Chaos"],
+      "answer": 0
+    },
+    {
+      "topic": "Lil Uzi Vert",
+      "q": "Ce mixtape celebru din 2016 al lui Lil Uzi Vert include piesa „Money Longer”?",
+      "options": ["Lil Uzi Vert vs. the World", "2093", "Project X", "Up 2 Më"],
+      "answer": 0
+    },
+    {
+      "topic": "Yeat",
+      "q": "Ce album futurist al lui Yeat a debutat pe locul 2 în Billboard 200 în 2024?",
+      "options": ["Astroworld", "Utopia", "2093", "Rodeo"],
+      "answer": 2
+    },
+    {
+      "topic": "Yeat",
+      "q": "Cum se numește albumul din 2021 care l-a propulsat pe Yeat (cu „Gët Busy”)?",
+      "options": ["Up 2 Më", "Pink Tape", "SremmLife", "Life's a Trip"],
+      "answer": 0
+    },
+    {
+      "topic": "Yeat",
+      "q": "Ce sunet inconfundabil apare frecvent în piesele lui Yeat?",
+      "options": ["Acordeonul", "Harpa", "Clopotul (Bell)", "Vioara clasică"],
+      "answer": 2
+    },
+    {
+      "topic": "Yeat",
+      "q": "Ce piesă a lui Yeat a devenit mega-virală pe TikTok datorită filmului Minions?",
+      "options": ["Black Beatles", "Taking a Walk", "Rich Minion", "Money Longer"],
+      "answer": 2
+    },
+    {
+      "topic": "Yeat",
+      "q": "Ce album din 2022 al lui Yeat a intrat direct în Top 10 Billboard 200?",
+      "options": ["2 Alivë", "Eternal Atake", "A Great Chaos", "SremmLife"],
+      "answer": 0
+    },
+    {
+      "topic": "Yeat",
+      "q": "Cu cine a colaborat Yeat pe piesa „Flawlëss” de pe EP-ul „Lyfë”?",
+      "options": ["Lil Uzi Vert", "Ed Sheeran", "Bruno Mars", "The Weeknd"],
+      "answer": 0
+    },
+    {
+      "topic": "Yeat",
+      "q": "Pe albumul cărui artist a apărut Yeat în 2023 cu hitul „IDGAF”?",
+      "options": ["Drake", "Eminem", "Kendrick Lamar", "J. Cole"],
+      "answer": 0
+    },
+    {
+      "topic": "Swae Lee",
+      "q": "Din ce duo hip-hop celebru face parte Swae Lee alături de Slim Jxmmi?",
+      "options": ["Migos", "OutKast", "Run The Jewels", "Rae Sremmurd"],
+      "answer": 3
+    },
+    {
+      "topic": "Swae Lee",
+      "q": "Cu cine a lansat Swae Lee piesa „Sunflower” din Spider-Verse?",
+      "options": ["Drake", "Post Malone", "Future", "Travis Scott"],
+      "answer": 1
+    },
+    {
+      "topic": "Swae Lee",
+      "q": "Ce hit al lui Rae Sremmurd (Swae Lee) a ajuns pe locul 1 în Billboard Hot 100?",
+      "options": ["Dark Knight Dummo", "Fighting My Demons", "20 Min", "Black Beatles"],
+      "answer": 3
+    },
+    {
+      "topic": "Swae Lee",
+      "q": "Pe ce hit global al lui French Montana cântă Swae Lee refrenul celebru?",
+      "options": ["Unforgettable", "God's Plan", "Goosebumps", "Lucid Dreams"],
+      "answer": 0
+    },
+    {
+      "topic": "Swae Lee",
+      "q": "Din coloana sonoră a cărui film animat face parte piesa „Sunflower”?",
+      "options": ["Spider-Man: Into the Spider-Verse", "Frozen", "Toy Story", "Shrek"],
+      "answer": 0
+    },
+    {
+      "topic": "Swae Lee",
+      "q": "Cum se numește albumul de debut din 2015 al duo-ului Rae Sremmurd?",
+      "options": ["SremmLife", "Pink Tape", "2093", "A Great Chaos"],
+      "answer": 0
+    },
+    {
+      "topic": "Trippie Redd",
+      "q": "Ce piesă a lui Trippie Redd cu Playboi Carti a explodat global pe TikTok?",
+      "options": ["Miss The Rage", "Goosebumps", "Lucid Dreams", "Magnolia"],
+      "answer": 0
+    },
+    {
+      "topic": "Trippie Redd",
+      "q": "Cum se numește albumul de debut din 2018 al lui Trippie Redd?",
+      "options": ["Eternal Atake", "Life's a Trip", "SremmLife", "Lyfë"],
+      "answer": 1
+    },
+    {
+      "topic": "Trippie Redd",
+      "q": "Cu cine a lansat Trippie Redd hitul „Dark Knight Dummo”?",
+      "options": ["Travis Scott", "Post Malone", "Drake", "Eminem"],
+      "answer": 0
+    },
+    {
+      "topic": "Trippie Redd",
+      "q": "Ce piesă celebră a lui Trippie Redd se află pe albumul „Life's a Trip”?",
+      "options": ["Taking a Walk", "Just Wanna Rock", "Rich Minion", "Fighting My Demons"],
+      "answer": 0
+    },
+    {
+      "topic": "Trippie Redd",
+      "q": "Ce mixtape al lui Trippie Redd din 2019 a ajuns pe locul 1 în Billboard 200?",
+      "options": ["A Love Letter to You 4", "Up 2 Më", "SremmLife", "Project X"],
+      "answer": 0
+    },
+    {
+      "topic": "Ken Carson",
+      "q": "Din ce label / colectiv fondat de Playboi Carti face parte Ken Carson?",
+      "options": ["Opium", "Cactus Jack", "OVO Sound", "Dreamville"],
+      "answer": 0
+    },
+    {
+      "topic": "Ken Carson",
+      "q": "Ce album din 2023 l-a propulsat pe Ken Carson în topurile mondiale?",
+      "options": ["A Great Chaos", "Pink Tape", "Life's a Trip", "Up 2 Më"],
+      "answer": 0
+    },
+    {
+      "topic": "Ken Carson",
+      "q": "Care este piesa de deschidere virală de pe albumul „A Great Chaos” al lui Ken Carson?",
+      "options": ["Fighting My Demons", "Sunflower", "Taking a Walk", "Rich Minion"],
+      "answer": 0
+    },
+    {
+      "topic": "Ken Carson",
+      "q": "Din ce oraș american provine Ken Carson?",
+      "options": ["Atlanta", "Seattle", "Boston", "Denver"],
+      "answer": 0
+    },
+    {
+      "topic": "Ken Carson",
+      "q": "Cum se numește albumul din 2022 al lui Ken Carson, lansat înainte de „A Great Chaos”?",
+      "options": ["X", "2093", "Eternal Atake", "SremmLife"],
+      "answer": 0
     }
   ]
 }
