@@ -8,6 +8,7 @@
     "start": "tsx src/server.ts",
     "seed": "tsx scripts/seed-demo.ts",
     "showcase": "tsx scripts/render-showcase.ts",
+    "quests:sim": "tsx scripts/quests-sim.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
